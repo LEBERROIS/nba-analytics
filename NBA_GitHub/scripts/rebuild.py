@@ -72,7 +72,9 @@ if user is None: print("  Aucune saisie antérieure trouvée.")
 
 # ---------- 1) données ----------
 if not SKIP_EXPORT:
-    step("Téléchargement des matchs (NBA.com via nba_api)"); run("export_nba.py")
+    step("Téléchargement des matchs (NBA.com via nba_api)")
+    if not run("export_nba.py", fatal=False):
+        step("NBA.com ne répond pas : source de secours ESPN (non officielle)"); run("export_nba_espn.py")
 else: step("Export des matchs ignoré (--skip-export)")
 if not SKIP_ABS:
     step("Rapport officiel de blessures NBA"); 
