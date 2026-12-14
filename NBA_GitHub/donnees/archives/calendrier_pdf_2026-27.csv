@@ -1,0 +1,1201 @@
+N,Jour,Date,T1,sep,T2,Local,ET,Reste,Neutre,Ext,Dom,Paris
+1,Tue,2026-10-20,Boston,at,Detroit,3:00 PM,3:00 PM,NBC/PCK,False,BOS,DET,2026-10-20 21:00:00
+2,Tue,2026-10-20,Philadelphia,at,New York,7:00 PM,7:00 PM,NBC/PCK   R,False,PHI,NYK,2026-10-21 01:00:00
+3,Tue,2026-10-20,Oklahoma City,at,San Antonio,8:30 PM,9:30 PM,NBC/PCK,False,OKC,SAS,2026-10-21 03:30:00
+85,Wed,2026-10-21,Atlanta,at,Orlando,7:00 PM,7:00 PM,,False,ATL,ORL,2026-10-22 01:00:00
+86,Wed,2026-10-21,Milwaukee,at,Washington,7:00 PM,7:00 PM,,False,MIL,WAS,2026-10-22 01:00:00
+87,Wed,2026-10-21,Charlotte,at,Brooklyn,7:30 PM,7:30 PM,,False,CHA,BKN,2026-10-22 01:30:00
+4,Wed,2026-10-21,Minnesota,at,Miami,7:30 PM,7:30 PM,ESPN,False,MIN,MIA,2026-10-22 01:30:00
+88,Wed,2026-10-21,Chicago,at,Toronto,7:30 PM,7:30 PM,,False,CHI,TOR,2026-10-22 01:30:00
+89,Wed,2026-10-21,Utah,at,Memphis,7:00 PM,8:00 PM,,False,UTA,MEM,2026-10-22 02:00:00
+90,Wed,2026-10-21,Indiana,at,New Orleans,7:00 PM,8:00 PM,,False,IND,NOP,2026-10-22 02:00:00
+91,Wed,2026-10-21,Dallas,at,Houston,7:30 PM,8:30 PM,,False,DAL,HOU,2026-10-22 02:30:00
+5,Wed,2026-10-21,Golden State,at,LA Lakers,7:00 PM,10:00 PM,ESPN,False,GSW,LAL,2026-10-22 04:00:00
+92,Wed,2026-10-21,Phoenix,at,Portland,7:00 PM,10:00 PM,,False,PHX,POR,2026-10-22 04:00:00
+93,Wed,2026-10-21,Sacramento,at,LA Clippers,7:30 PM,10:30 PM,,False,SAC,LAC,2026-10-22 04:30:00
+6,Thu,2026-10-22,Cleveland,at,Philadelphia,7:00 PM,7:00 PM,ESPN,False,CLE,PHI,2026-10-23 01:00:00
+7,Thu,2026-10-22,Denver,at,Oklahoma City,8:30 PM,9:30 PM,ESPN,False,DEN,OKC,2026-10-23 03:30:00
+8,Fri,2026-10-23,New York,at,Boston,7:00 PM,7:00 PM,Prime,False,NYK,BOS,2026-10-24 01:00:00
+94,Fri,2026-10-23,Atlanta,at,Charlotte,7:00 PM,7:00 PM,,False,ATL,CHA,2026-10-24 01:00:00
+95,Fri,2026-10-23,Dallas,at,Indiana,7:00 PM,7:00 PM,,False,DAL,IND,2026-10-24 01:00:00
+96,Fri,2026-10-23,Minnesota,at,Orlando,7:00 PM,7:00 PM,,False,MIN,ORL,2026-10-24 01:00:00
+97,Fri,2026-10-23,Toronto,at,Washington,7:00 PM,7:00 PM,,False,TOR,WAS,2026-10-24 01:00:00
+98,Fri,2026-10-23,Detroit,at,Miami,8:00 PM,8:00 PM,,False,DET,MIA,2026-10-24 02:00:00
+99,Fri,2026-10-23,Chicago,at,Milwaukee,7:00 PM,8:00 PM,,False,CHI,MIL,2026-10-24 02:00:00
+9,Fri,2026-10-23,Houston,at,San Antonio,8:30 PM,9:30 PM,Prime        A,False,HOU,SAS,2026-10-24 03:30:00
+100,Fri,2026-10-23,New Orleans,at,Utah,7:30 PM,9:30 PM,,False,NOP,UTA,2026-10-24 03:30:00
+101,Fri,2026-10-23,Memphis,at,Golden State,7:00 PM,10:00 PM,,False,MEM,GSW,2026-10-24 04:00:00
+102,Fri,2026-10-23,LA Clippers,at,LA Lakers,7:00 PM,10:00 PM,,False,LAC,LAL,2026-10-24 04:00:00
+103,Fri,2026-10-23,Portland,at,Sacramento,7:00 PM,10:00 PM,,False,POR,SAC,2026-10-24 04:00:00
+104,Sat,2026-10-24,Miami,at,Charlotte,6:00 PM,6:00 PM,,False,MIA,CHA,2026-10-25 00:00:00
+105,Sat,2026-10-24,Brooklyn,at,Cleveland,7:30 PM,7:30 PM,,False,BKN,CLE,2026-10-25 01:30:00
+106,Sat,2026-10-24,Milwaukee,at,Philadelphia,7:30 PM,7:30 PM,,False,MIL,PHI,2026-10-25 01:30:00
+107,Sat,2026-10-24,Houston,at,Atlanta,8:00 PM,8:00 PM,,False,HOU,ATL,2026-10-25 02:00:00
+108,Sat,2026-10-24,Washington,at,Chicago,7:00 PM,8:00 PM,,False,WAS,CHI,2026-10-25 02:00:00
+109,Sat,2026-10-24,San Antonio,at,Dallas,7:00 PM,8:00 PM,,False,SAS,DAL,2026-10-25 02:00:00
+110,Sat,2026-10-24,New Orleans,at,Denver,7:00 PM,9:00 PM,,False,NOP,DEN,2026-10-25 02:00:00
+111,Sat,2026-10-24,Golden State,at,Phoenix,7:00 PM,10:00 PM,,False,GSW,PHX,2026-10-25 03:00:00
+112,Sun,2026-10-25,LA Lakers,at,Utah,3:00 PM,5:00 PM,,False,LAL,UTA,2026-10-25 22:00:00
+113,Sun,2026-10-25,Indiana,at,Brooklyn,6:00 PM,6:00 PM,,False,IND,BKN,2026-10-25 23:00:00
+114,Sun,2026-10-25,Orlando,at,New York,7:00 PM,7:00 PM,,False,ORL,NYK,2026-10-26 00:00:00
+115,Sun,2026-10-25,Toronto,at,Minnesota,6:00 PM,7:00 PM,,False,TOR,MIN,2026-10-26 00:00:00
+116,Sun,2026-10-25,LA Clippers,at,Oklahoma City,6:00 PM,7:00 PM,,False,LAC,OKC,2026-10-26 00:00:00
+117,Sun,2026-10-25,Detroit,at,Philadelphia,7:30 PM,7:30 PM,,False,DET,PHI,2026-10-26 00:30:00
+118,Sun,2026-10-25,Memphis,at,Sacramento,6:00 PM,9:00 PM,,False,MEM,SAC,2026-10-26 02:00:00
+119,Mon,2026-10-26,Washington,at,Charlotte,7:00 PM,7:00 PM,,False,WAS,CHA,2026-10-27 00:00:00
+120,Mon,2026-10-26,Minnesota,at,Cleveland,7:00 PM,7:00 PM,,False,MIN,CLE,2026-10-27 00:00:00
+121,Mon,2026-10-26,Chicago,at,Boston,7:30 PM,7:30 PM,,False,CHI,BOS,2026-10-27 00:30:00
+122,Mon,2026-10-26,Dallas,at,Miami,7:30 PM,7:30 PM,,False,DAL,MIA,2026-10-27 00:30:00
+123,Mon,2026-10-26,Indiana,at,Milwaukee,7:00 PM,8:00 PM,,False,IND,MIL,2026-10-27 01:00:00
+124,Mon,2026-10-26,Phoenix,at,Oklahoma City,7:00 PM,8:00 PM,,False,PHX,OKC,2026-10-27 01:00:00
+125,Mon,2026-10-26,Atlanta,at,Houston,7:30 PM,8:30 PM,,False,ATL,HOU,2026-10-27 01:30:00
+126,Mon,2026-10-26,Memphis,at,Utah,7:00 PM,9:00 PM,,False,MEM,UTA,2026-10-27 02:00:00
+127,Mon,2026-10-26,Golden State,at,Denver,8:00 PM,10:00 PM,PCK/NBCSN,False,GSW,DEN,2026-10-27 03:00:00
+128,Tue,2026-10-27,Brooklyn,at,Boston,7:30 PM,7:30 PM,,False,BKN,BOS,2026-10-28 00:30:00
+129,Tue,2026-10-27,Detroit,at,New York,8:00 PM,8:00 PM,NBC/PCK,False,DET,NYK,2026-10-28 01:00:00
+130,Tue,2026-10-27,Sacramento,at,San Antonio,7:00 PM,8:00 PM,,False,SAC,SAS,2026-10-28 01:00:00
+131,Tue,2026-10-27,Portland,at,LA Lakers,8:00 PM,11:00 PM,NBC/PCK,False,POR,LAL,2026-10-28 04:00:00
+132,Wed,2026-10-28,Miami,at,Atlanta,7:00 PM,7:00 PM,,False,MIA,ATL,2026-10-29 00:00:00
+133,Wed,2026-10-28,Washington,at,Cleveland,7:00 PM,7:00 PM,,False,WAS,CLE,2026-10-29 00:00:00
+134,Wed,2026-10-28,Charlotte,at,Detroit,7:00 PM,7:00 PM,,False,CHA,DET,2026-10-29 00:00:00
+135,Wed,2026-10-28,Philadelphia,at,Indiana,7:00 PM,7:00 PM,ESPN,False,PHI,IND,2026-10-29 00:00:00
+136,Wed,2026-10-28,Orlando,at,Toronto,7:30 PM,7:30 PM,,False,ORL,TOR,2026-10-29 00:30:00
+137,Wed,2026-10-28,New York,at,Chicago,7:00 PM,8:00 PM,,False,NYK,CHI,2026-10-29 01:00:00
+138,Wed,2026-10-28,Houston,at,Milwaukee,7:00 PM,8:00 PM,,False,HOU,MIL,2026-10-29 01:00:00
+139,Wed,2026-10-28,Golden State,at,Minnesota,7:00 PM,8:00 PM,,False,GSW,MIN,2026-10-29 01:00:00
+140,Wed,2026-10-28,Denver,at,New Orleans,7:00 PM,8:00 PM,,False,DEN,NOP,2026-10-29 01:00:00
+141,Wed,2026-10-28,San Antonio,at,Utah,7:00 PM,9:00 PM,,False,SAS,UTA,2026-10-29 02:00:00
+142,Wed,2026-10-28,Oklahoma City,at,Dallas,8:30 PM,9:30 PM,ESPN,False,OKC,DAL,2026-10-29 02:30:00
+143,Wed,2026-10-28,LA Lakers,at,LA Clippers,7:30 PM,10:30 PM,,False,LAL,LAC,2026-10-29 03:30:00
+144,Thu,2026-10-29,Cleveland,at,Atlanta,7:00 PM,7:00 PM,,False,CLE,ATL,2026-10-30 00:00:00
+145,Thu,2026-10-29,Sacramento,at,New Orleans,7:00 PM,8:00 PM,,False,SAC,NOP,2026-10-30 01:00:00
+146,Thu,2026-10-29,Memphis,at,Portland,7:00 PM,10:00 PM,,False,MEM,POR,2026-10-30 03:00:00
+15,Fri,2026-10-30,Charlotte,at,Washington,7:00 PM,7:00 PM,C,False,CHA,WAS,2026-10-31 00:00:00
+16,Fri,2026-10-30,Chicago,at,Boston,7:30 PM,7:30 PM,C,False,CHI,BOS,2026-10-31 00:30:00
+17,Fri,2026-10-30,Detroit,at,Brooklyn,7:30 PM,7:30 PM,C,False,DET,BKN,2026-10-31 00:30:00
+18,Fri,2026-10-30,New York,at,Philadelphia,7:30 PM,7:30 PM,Prime         C,False,NYK,PHI,2026-10-31 00:30:00
+19,Fri,2026-10-30,Orlando,at,Toronto,7:30 PM,7:30 PM,C,False,ORL,TOR,2026-10-31 00:30:00
+20,Fri,2026-10-30,Indiana,at,Miami,8:00 PM,8:00 PM,C,False,IND,MIA,2026-10-31 01:00:00
+21,Fri,2026-10-30,Houston,at,Dallas,7:00 PM,8:00 PM,C,False,HOU,DAL,2026-10-31 01:00:00
+22,Fri,2026-10-30,LA Clippers,at,Minnesota,7:00 PM,8:00 PM,C,False,LAC,MIN,2026-10-31 01:00:00
+23,Fri,2026-10-30,LA Lakers,at,Golden State,7:00 PM,10:00 PM,Prime         C,False,LAL,GSW,2026-10-31 03:00:00
+24,Fri,2026-10-30,Denver,at,Phoenix,7:00 PM,10:00 PM,C,False,DEN,PHX,2026-10-31 03:00:00
+147,Sat,2026-10-31,Portland,at,Utah,1:00 PM,3:00 PM,,False,POR,UTA,2026-10-31 20:00:00
+148,Sat,2026-10-31,Philadelphia,at,Charlotte,6:00 PM,6:00 PM,,False,PHI,CHA,2026-10-31 23:00:00
+149,Sat,2026-10-31,Atlanta,at,New Orleans,6:00 PM,7:00 PM,,False,ATL,NOP,2026-11-01 00:00:00
+150,Sat,2026-10-31,Sacramento,at,Memphis,7:00 PM,8:00 PM,,False,SAC,MEM,2026-11-01 01:00:00
+151,Sat,2026-10-31,Cleveland,at,Milwaukee,7:00 PM,8:00 PM,,False,CLE,MIL,2026-11-01 01:00:00
+152,Sat,2026-10-31,Minnesota,at,San Antonio,7:00 PM,8:00 PM,,False,MIN,SAS,2026-11-01 01:00:00
+153,Sat,2026-10-31,Oklahoma City,at,Houston,7:30 PM,8:30 PM,,False,OKC,HOU,2026-11-01 01:30:00
+154,Sun,2026-11-01,Boston,at,Orlando,3:30 PM,3:30 PM,,False,BOS,ORL,2026-11-01 21:30:00
+155,Sun,2026-11-01,Brooklyn,at,Indiana,5:00 PM,5:00 PM,,False,BKN,IND,2026-11-01 23:00:00
+156,Sun,2026-11-01,LA Clippers,at,Golden State,5:30 PM,8:30 PM,,False,LAC,GSW,2026-11-02 02:30:00
+157,Sun,2026-11-01,Toronto,at,LA Lakers,6:00 PM,9:00 PM,,False,TOR,LAL,2026-11-02 03:00:00
+158,Mon,2026-11-02,Oklahoma City,at,Cleveland,7:00 PM,7:00 PM,PCK/NBCSN,False,OKC,CLE,2026-11-03 01:00:00
+159,Mon,2026-11-02,Detroit,at,Charlotte,7:30 PM,7:30 PM,,False,DET,CHA,2026-11-03 01:30:00
+160,Mon,2026-11-02,Atlanta,at,Indiana,7:30 PM,7:30 PM,,False,ATL,IND,2026-11-03 01:30:00
+161,Mon,2026-11-02,Brooklyn,at,New York,7:30 PM,7:30 PM,,False,BKN,NYK,2026-11-03 01:30:00
+162,Mon,2026-11-02,Washington,at,Orlando,7:30 PM,7:30 PM,,False,WAS,ORL,2026-11-03 01:30:00
+163,Mon,2026-11-02,Chicago,at,Philadelphia,7:30 PM,7:30 PM,,False,CHI,PHI,2026-11-03 01:30:00
+164,Mon,2026-11-02,Sacramento,at,Dallas,7:00 PM,8:00 PM,,False,SAC,DAL,2026-11-03 02:00:00
+165,Mon,2026-11-02,New Orleans,at,Memphis,7:00 PM,8:00 PM,,False,NOP,MEM,2026-11-03 02:00:00
+166,Mon,2026-11-02,Milwaukee,at,Minnesota,7:00 PM,8:00 PM,,False,MIL,MIN,2026-11-03 02:00:00
+167,Mon,2026-11-02,Boston,at,Houston,7:30 PM,8:30 PM,,False,BOS,HOU,2026-11-03 02:30:00
+168,Mon,2026-11-02,Utah,at,San Antonio,7:30 PM,8:30 PM,,False,UTA,SAS,2026-11-03 02:30:00
+169,Mon,2026-11-02,Portland,at,Denver,7:00 PM,9:00 PM,,False,POR,DEN,2026-11-03 03:00:00
+170,Mon,2026-11-02,Phoenix,at,Golden State,7:00 PM,10:00 PM,,False,PHX,GSW,2026-11-03 04:00:00
+171,Mon,2026-11-02,Toronto,at,LA Clippers,7:00 PM,10:00 PM,,False,TOR,LAC,2026-11-03 04:00:00
+172,Mon,2026-11-02,Miami,at,LA Lakers,7:00 PM,10:00 PM,,False,MIA,LAL,2026-11-03 04:00:00
+173,Wed,2026-11-04,Philadelphia,at,Detroit,7:00 PM,7:00 PM,ESPN,False,PHI,DET,2026-11-05 01:00:00
+174,Wed,2026-11-04,Atlanta,at,Washington,7:00 PM,7:00 PM,,False,ATL,WAS,2026-11-05 01:00:00
+175,Wed,2026-11-04,Milwaukee,at,Boston,7:30 PM,7:30 PM,,False,MIL,BOS,2026-11-05 01:30:00
+176,Wed,2026-11-04,Charlotte,at,Brooklyn,7:30 PM,7:30 PM,,False,CHA,BKN,2026-11-05 01:30:00
+177,Wed,2026-11-04,Chicago,at,New York,7:30 PM,7:30 PM,,False,CHI,NYK,2026-11-05 01:30:00
+178,Wed,2026-11-04,Indiana,at,Memphis,7:00 PM,8:00 PM,,False,IND,MEM,2026-11-05 02:00:00
+179,Wed,2026-11-04,Utah,at,New Orleans,7:00 PM,8:00 PM,,False,UTA,NOP,2026-11-05 02:00:00
+180,Wed,2026-11-04,Cleveland,at,Oklahoma City,7:00 PM,8:00 PM,,False,CLE,OKC,2026-11-05 02:00:00
+181,Wed,2026-11-04,Minnesota,at,Houston,7:30 PM,8:30 PM,,False,MIN,HOU,2026-11-05 02:30:00
+182,Wed,2026-11-04,Toronto,at,Denver,7:00 PM,9:00 PM,,False,TOR,DEN,2026-11-05 03:00:00
+183,Wed,2026-11-04,Portland,at,Phoenix,7:00 PM,9:00 PM,,False,POR,PHX,2026-11-05 03:00:00
+184,Wed,2026-11-04,Dallas,at,San Antonio,8:30 PM,9:30 PM,ESPN,False,DAL,SAS,2026-11-05 03:30:00
+185,Wed,2026-11-04,LA Lakers,at,Sacramento,7:00 PM,10:00 PM,,False,LAL,SAC,2026-11-05 04:00:00
+186,Wed,2026-11-04,Miami,at,LA Clippers,7:30 PM,10:30 PM,,False,MIA,LAC,2026-11-05 04:30:00
+187,Thu,2026-11-05,Orlando,at,Phoenix,7:00 PM,9:00 PM,,False,ORL,PHX,2026-11-06 03:00:00
+188,Thu,2026-11-05,Miami,at,Golden State,7:00 PM,10:00 PM,,False,MIA,GSW,2026-11-06 04:00:00
+25,Fri,2026-11-06,Washington,at,Atlanta,7:00 PM,7:00 PM,C,False,WAS,ATL,2026-11-07 01:00:00
+26,Fri,2026-11-06,Boston,at,Charlotte,7:00 PM,7:00 PM,C,False,BOS,CHA,2026-11-07 01:00:00
+27,Fri,2026-11-06,Philadelphia,at,Cleveland,7:30 PM,7:30 PM,Prime     R   C,False,PHI,CLE,2026-11-07 01:30:00
+28,Fri,2026-11-06,Utah,at,Dallas,7:00 PM,8:00 PM,C,False,UTA,DAL,2026-11-07 02:00:00
+29,Fri,2026-11-06,Oklahoma City,at,Memphis,7:00 PM,8:00 PM,C,False,OKC,MEM,2026-11-07 02:00:00
+30,Fri,2026-11-06,Toronto,at,Milwaukee,7:00 PM,8:00 PM,C,False,TOR,MIL,2026-11-07 02:00:00
+31,Fri,2026-11-06,Minnesota,at,New Orleans,7:00 PM,8:00 PM,C,False,MIN,NOP,2026-11-07 02:00:00
+32,Fri,2026-11-06,Portland,at,LA Lakers,7:00 PM,10:00 PM,Prime         C,False,POR,LAL,2026-11-07 04:00:00
+33,Fri,2026-11-06,San Antonio,at,Sacramento,7:00 PM,10:00 PM,C,False,SAS,SAC,2026-11-07 04:00:00
+189,Sat,2026-11-07,Denver,vs,Indiana,4:00 PM,5:00 PM,B,True,DEN,IND,2026-11-07 23:00:00
+190,Sat,2026-11-07,Brooklyn,at,Atlanta,7:30 PM,7:30 PM,,False,BKN,ATL,2026-11-08 01:30:00
+191,Sat,2026-11-07,New York,at,Cleveland,8:00 PM,8:00 PM,,False,NYK,CLE,2026-11-08 02:00:00
+192,Sat,2026-11-07,Washington,at,Oklahoma City,7:00 PM,8:00 PM,,False,WAS,OKC,2026-11-08 02:00:00
+193,Sat,2026-11-07,Orlando,at,Golden State,5:30 PM,8:30 PM,,False,ORL,GSW,2026-11-08 02:30:00
+194,Sat,2026-11-07,Houston,at,Phoenix,7:00 PM,9:00 PM,,False,HOU,PHX,2026-11-08 03:00:00
+195,Sat,2026-11-07,San Antonio,at,Portland,7:00 PM,10:00 PM,,False,SAS,POR,2026-11-08 04:00:00
+196,Sun,2026-11-08,Philadelphia,at,Chicago,2:30 PM,3:30 PM,,False,PHI,CHI,2026-11-08 21:30:00
+197,Sun,2026-11-08,LA Lakers,at,Detroit,6:00 PM,6:00 PM,,False,LAL,DET,2026-11-09 00:00:00
+198,Sun,2026-11-08,Utah,at,Minnesota,6:00 PM,7:00 PM,,False,UTA,MIN,2026-11-09 01:00:00
+199,Sun,2026-11-08,Brooklyn,at,Dallas,6:30 PM,7:30 PM,,False,BKN,DAL,2026-11-09 01:30:00
+200,Sun,2026-11-08,Boston,at,Milwaukee,7:00 PM,8:00 PM,,False,BOS,MIL,2026-11-09 02:00:00
+201,Sun,2026-11-08,New Orleans,at,LA Clippers,6:00 PM,9:00 PM,,False,NOP,LAC,2026-11-09 03:00:00
+202,Sun,2026-11-08,Miami,at,Sacramento,6:00 PM,9:00 PM,,False,MIA,SAC,2026-11-09 03:00:00
+203,Mon,2026-11-09,LA Lakers,at,Atlanta,7:00 PM,7:00 PM,,False,LAL,ATL,2026-11-10 01:00:00
+204,Mon,2026-11-09,Cleveland,at,Charlotte,7:00 PM,7:00 PM,,False,CLE,CHA,2026-11-10 01:00:00
+205,Mon,2026-11-09,Washington,at,Detroit,7:00 PM,7:00 PM,PCK/NBCSN,False,WAS,DET,2026-11-10 01:00:00
+206,Mon,2026-11-09,Memphis,at,Toronto,7:30 PM,7:30 PM,,False,MEM,TOR,2026-11-10 01:30:00
+207,Mon,2026-11-09,Indiana,at,Dallas,7:00 PM,8:00 PM,,False,IND,DAL,2026-11-10 02:00:00
+208,Mon,2026-11-09,Denver,at,Houston,7:30 PM,8:30 PM,,False,DEN,HOU,2026-11-10 02:30:00
+209,Mon,2026-11-09,San Antonio,at,Phoenix,7:00 PM,9:00 PM,,False,SAS,PHX,2026-11-10 03:00:00
+210,Mon,2026-11-09,New Orleans,at,Golden State,7:00 PM,10:00 PM,,False,NOP,GSW,2026-11-10 04:00:00
+211,Tue,2026-11-10,Milwaukee,at,New York,7:30 PM,7:30 PM,,False,MIL,NYK,2026-11-11 01:30:00
+212,Tue,2026-11-10,Boston,at,Philadelphia,8:00 PM,8:00 PM,NBC/PCK,False,BOS,PHI,2026-11-11 02:00:00
+213,Tue,2026-11-10,LA Clippers,at,Phoenix,7:00 PM,9:00 PM,,False,LAC,PHX,2026-11-11 03:00:00
+214,Tue,2026-11-10,Miami,at,Utah,7:00 PM,9:00 PM,,False,MIA,UTA,2026-11-11 03:00:00
+215,Tue,2026-11-10,Orlando,at,Sacramento,7:00 PM,10:00 PM,,False,ORL,SAC,2026-11-11 04:00:00
+216,Tue,2026-11-10,Oklahoma City,at,Portland,8:00 PM,11:00 PM,NBC/PCK,False,OKC,POR,2026-11-11 05:00:00
+217,Wed,2026-11-11,Washington,at,Indiana,7:00 PM,7:00 PM,,False,WAS,IND,2026-11-12 01:00:00
+218,Wed,2026-11-11,Cleveland,at,New York,7:00 PM,7:00 PM,ESPN,False,CLE,NYK,2026-11-12 01:00:00
+219,Wed,2026-11-11,Boston,at,Toronto,7:00 PM,7:00 PM,,False,BOS,TOR,2026-11-12 01:00:00
+220,Wed,2026-11-11,San Antonio,at,Chicago,7:00 PM,8:00 PM,,False,SAS,CHI,2026-11-12 02:00:00
+221,Wed,2026-11-11,Denver,at,Memphis,7:00 PM,8:00 PM,,False,DEN,MEM,2026-11-12 02:00:00
+222,Wed,2026-11-11,LA Lakers,at,Milwaukee,7:00 PM,8:00 PM,,False,LAL,MIL,2026-11-12 02:00:00
+223,Wed,2026-11-11,Brooklyn,at,New Orleans,7:00 PM,8:00 PM,,False,BKN,NOP,2026-11-12 02:00:00
+224,Wed,2026-11-11,Orlando,at,Utah,7:00 PM,9:00 PM,,False,ORL,UTA,2026-11-12 03:00:00
+225,Wed,2026-11-11,Golden State,at,Houston,8:30 PM,9:30 PM,ESPN,False,GSW,HOU,2026-11-12 03:30:00
+226,Wed,2026-11-11,Oklahoma City,at,Portland,7:00 PM,10:00 PM,,False,OKC,POR,2026-11-12 04:00:00
+227,Thu,2026-11-12,Toronto,at,Philadelphia,7:00 PM,7:00 PM,,False,TOR,PHI,2026-11-13 01:00:00
+228,Thu,2026-11-12,Detroit,at,Washington,7:00 PM,7:00 PM,,False,DET,WAS,2026-11-13 01:00:00
+229,Thu,2026-11-12,Dallas,at,Minnesota,7:00 PM,8:00 PM,,False,DAL,MIN,2026-11-13 02:00:00
+230,Thu,2026-11-12,Charlotte,at,Phoenix,7:00 PM,9:00 PM,,False,CHA,PHX,2026-11-13 03:00:00
+34,Fri,2026-11-13,New York,at,Indiana,7:00 PM,7:00 PM,Prime         C,False,NYK,IND,2026-11-14 01:00:00
+35,Fri,2026-11-13,Milwaukee,at,Orlando,7:00 PM,7:00 PM,C,False,MIL,ORL,2026-11-14 01:00:00
+36,Fri,2026-11-13,Cleveland,at,Miami,8:00 PM,8:00 PM,C,False,CLE,MIA,2026-11-14 02:00:00
+37,Fri,2026-11-13,Atlanta,at,Chicago,7:00 PM,8:00 PM,C,False,ATL,CHI,2026-11-14 02:00:00
+38,Fri,2026-11-13,Memphis,at,New Orleans,7:00 PM,8:00 PM,C,False,MEM,NOP,2026-11-14 02:00:00
+39,Fri,2026-11-13,Utah,at,Houston,7:30 PM,8:30 PM,C,False,UTA,HOU,2026-11-14 02:30:00
+40,Fri,2026-11-13,Golden State,at,San Antonio,8:30 PM,9:30 PM,Prime     R   C,False,GSW,SAS,2026-11-14 03:30:00
+41,Fri,2026-11-13,Portland,at,Sacramento,7:00 PM,10:00 PM,C,False,POR,SAC,2026-11-14 04:00:00
+42,Fri,2026-11-13,Oklahoma City,at,LA Clippers,7:30 PM,10:30 PM,C,False,OKC,LAC,2026-11-14 04:30:00
+231,Sat,2026-11-14,Denver,at,New Orleans,6:00 PM,7:00 PM,,False,DEN,NOP,2026-11-15 01:00:00
+232,Sat,2026-11-14,Dallas,at,Cleveland,7:30 PM,7:30 PM,,False,DAL,CLE,2026-11-15 01:30:00
+233,Sat,2026-11-14,Detroit,at,Miami,8:00 PM,8:00 PM,,False,DET,MIA,2026-11-15 02:00:00
+234,Sat,2026-11-14,Brooklyn,at,Memphis,7:00 PM,8:00 PM,,False,BKN,MEM,2026-11-15 02:00:00
+235,Sat,2026-11-14,Chicago,at,Minnesota,7:00 PM,8:00 PM,,False,CHI,MIN,2026-11-15 02:00:00
+236,Sun,2026-11-15,Indiana,at,Philadelphia,1:00 PM,1:00 PM,,False,IND,PHI,2026-11-15 19:00:00
+237,Sun,2026-11-15,LA Lakers,at,Phoenix,2:00 PM,4:00 PM,,False,LAL,PHX,2026-11-15 22:00:00
+238,Sun,2026-11-15,Charlotte,at,LA Clippers,1:30 PM,4:30 PM,,False,CHA,LAC,2026-11-15 22:30:00
+239,Sun,2026-11-15,San Antonio,at,Utah,3:00 PM,5:00 PM,,False,SAS,UTA,2026-11-15 23:00:00
+240,Sun,2026-11-15,Dallas,at,Boston,6:00 PM,6:00 PM,,False,DAL,BOS,2026-11-16 00:00:00
+241,Sun,2026-11-15,New York,at,Toronto,6:00 PM,6:00 PM,,False,NYK,TOR,2026-11-16 00:00:00
+242,Sun,2026-11-15,Houston,at,Washington,7:00 PM,7:00 PM,,False,HOU,WAS,2026-11-16 01:00:00
+243,Sun,2026-11-15,Atlanta,at,Milwaukee,7:00 PM,8:00 PM,,False,ATL,MIL,2026-11-16 02:00:00
+244,Sun,2026-11-15,Oklahoma City,at,Sacramento,6:00 PM,9:00 PM,,False,OKC,SAC,2026-11-16 03:00:00
+245,Mon,2026-11-16,Orlando,at,Boston,7:00 PM,7:00 PM,PCK/NBCSN,False,ORL,BOS,2026-11-17 01:00:00
+246,Mon,2026-11-16,Chicago,at,Cleveland,7:00 PM,7:00 PM,,False,CHI,CLE,2026-11-17 01:00:00
+247,Mon,2026-11-16,Memphis,at,Washington,7:00 PM,7:00 PM,,False,MEM,WAS,2026-11-17 01:00:00
+248,Mon,2026-11-16,Philadelphia,at,Brooklyn,7:30 PM,7:30 PM,,False,PHI,BKN,2026-11-17 01:30:00
+249,Mon,2026-11-16,Houston,at,Miami,7:30 PM,7:30 PM,,False,HOU,MIA,2026-11-17 01:30:00
+250,Mon,2026-11-16,Portland,at,Minnesota,7:00 PM,8:00 PM,,False,POR,MIN,2026-11-17 02:00:00
+251,Mon,2026-11-16,Golden State,at,New Orleans,7:00 PM,8:00 PM,,False,GSW,NOP,2026-11-17 02:00:00
+252,Mon,2026-11-16,Phoenix,at,Denver,7:00 PM,9:00 PM,,False,PHX,DEN,2026-11-17 03:00:00
+253,Tue,2026-11-17,New York,at,Toronto,7:30 PM,7:30 PM,,False,NYK,TOR,2026-11-18 01:30:00
+254,Tue,2026-11-17,Portland,at,Minnesota,7:00 PM,8:00 PM,,False,POR,MIN,2026-11-18 02:00:00
+255,Tue,2026-11-17,Detroit,at,San Antonio,7:00 PM,8:00 PM,NBC/PCK,False,DET,SAS,2026-11-18 02:00:00
+256,Tue,2026-11-17,Charlotte,at,LA Lakers,7:00 PM,10:00 PM,,False,CHA,LAL,2026-11-18 04:00:00
+257,Tue,2026-11-17,Utah,at,LA Clippers,8:00 PM,11:00 PM,NBC/PCK,False,UTA,LAC,2026-11-18 05:00:00
+258,Wed,2026-11-18,Memphis,at,Cleveland,7:00 PM,7:00 PM,,False,MEM,CLE,2026-11-19 01:00:00
+259,Wed,2026-11-18,Houston,at,Indiana,7:00 PM,7:00 PM,,False,HOU,IND,2026-11-19 01:00:00
+260,Wed,2026-11-18,Milwaukee,at,Miami,7:00 PM,7:00 PM,ESPN,False,MIL,MIA,2026-11-19 01:00:00
+261,Wed,2026-11-18,Philadelphia,at,Orlando,7:00 PM,7:00 PM,,False,PHI,ORL,2026-11-19 01:00:00
+262,Wed,2026-11-18,Chicago,at,Brooklyn,7:30 PM,7:30 PM,,False,CHI,BKN,2026-11-19 01:30:00
+263,Wed,2026-11-18,Washington,at,Toronto,7:30 PM,7:30 PM,,False,WAS,TOR,2026-11-19 01:30:00
+264,Wed,2026-11-18,Detroit,at,New Orleans,7:00 PM,8:00 PM,,False,DET,NOP,2026-11-19 02:00:00
+265,Wed,2026-11-18,Atlanta,at,Oklahoma City,7:00 PM,8:00 PM,,False,ATL,OKC,2026-11-19 02:00:00
+266,Wed,2026-11-18,Boston,at,Denver,7:00 PM,9:00 PM,,False,BOS,DEN,2026-11-19 03:00:00
+267,Wed,2026-11-18,Golden State,at,Dallas,8:30 PM,9:30 PM,ESPN,False,GSW,DAL,2026-11-19 03:30:00
+268,Wed,2026-11-18,Utah,at,LA Lakers,7:00 PM,10:00 PM,,False,UTA,LAL,2026-11-19 04:00:00
+269,Wed,2026-11-18,Phoenix,at,Sacramento,7:00 PM,10:00 PM,,False,PHX,SAC,2026-11-19 04:00:00
+270,Thu,2026-11-19,Golden State,at,Memphis,7:00 PM,8:00 PM,,False,GSW,MEM,2026-11-20 02:00:00
+271,Thu,2026-11-19,Portland,at,Milwaukee,7:00 PM,8:00 PM,,False,POR,MIL,2026-11-20 02:00:00
+272,Thu,2026-11-19,New York,at,Minnesota,7:00 PM,8:00 PM,,False,NYK,MIN,2026-11-20 02:00:00
+273,Thu,2026-11-19,LA Clippers,at,San Antonio,7:00 PM,8:00 PM,,False,LAC,SAS,2026-11-20 02:00:00
+43,Fri,2026-11-20,Charlotte,at,Atlanta,7:00 PM,7:00 PM,C,False,CHA,ATL,2026-11-21 01:00:00
+44,Fri,2026-11-20,Orlando,at,Brooklyn,7:30 PM,7:30 PM,C,False,ORL,BKN,2026-11-21 01:30:00
+45,Fri,2026-11-20,Indiana,at,Cleveland,7:30 PM,7:30 PM,C,False,IND,CLE,2026-11-21 01:30:00
+46,Fri,2026-11-20,Toronto,at,Detroit,7:30 PM,7:30 PM,Prime         C,False,TOR,DET,2026-11-21 01:30:00
+47,Fri,2026-11-20,Washington,at,Chicago,7:00 PM,8:00 PM,C,False,WAS,CHI,2026-11-21 02:00:00
+48,Fri,2026-11-20,New Orleans,at,Oklahoma City,7:00 PM,8:00 PM,C,False,NOP,OKC,2026-11-21 02:00:00
+49,Fri,2026-11-20,Phoenix,at,Utah,7:30 PM,9:30 PM,C,False,PHX,UTA,2026-11-21 03:30:00
+50,Fri,2026-11-20,Houston,at,Denver,8:00 PM,10:00 PM,Prime     R   C,False,HOU,DEN,2026-11-21 04:00:00
+51,Fri,2026-11-20,Sacramento,at,LA Lakers,7:00 PM,10:00 PM,C,False,SAC,LAL,2026-11-21 04:00:00
+274,Sat,2026-11-21,Milwaukee,at,Philadelphia,1:00 PM,1:00 PM,,False,MIL,PHI,2026-11-21 19:00:00
+275,Sat,2026-11-21,Portland,at,New York,7:30 PM,7:30 PM,,False,POR,NYK,2026-11-22 01:30:00
+276,Sat,2026-11-21,LA Clippers,at,Dallas,7:00 PM,8:00 PM,,False,LAC,DAL,2026-11-22 02:00:00
+277,Sat,2026-11-21,Memphis,at,Minnesota,7:00 PM,8:00 PM,,False,MEM,MIN,2026-11-22 02:00:00
+278,Sat,2026-11-21,New Orleans,at,San Antonio,7:00 PM,8:00 PM,,False,NOP,SAS,2026-11-22 02:00:00
+279,Sat,2026-11-21,Boston,at,Sacramento,7:00 PM,10:00 PM,,False,BOS,SAC,2026-11-22 04:00:00
+280,Sun,2026-11-22,Detroit,at,Atlanta,3:30 PM,3:30 PM,,False,DET,ATL,2026-11-22 21:30:00
+281,Sun,2026-11-22,Oklahoma City,at,Miami,6:00 PM,6:00 PM,,False,OKC,MIA,2026-11-23 00:00:00
+282,Sun,2026-11-22,Orlando,at,Washington,7:00 PM,7:00 PM,,False,ORL,WAS,2026-11-23 01:00:00
+283,Sun,2026-11-22,Denver,at,Chicago,6:00 PM,7:00 PM,,False,DEN,CHI,2026-11-23 01:00:00
+284,Sun,2026-11-22,Dallas,at,Utah,5:00 PM,7:00 PM,,False,DAL,UTA,2026-11-23 01:00:00
+285,Sun,2026-11-22,Indiana,at,New York,8:00 PM,8:00 PM,,False,IND,NYK,2026-11-23 02:00:00
+286,Sun,2026-11-22,Boston,at,Golden State,5:30 PM,8:30 PM,,False,BOS,GSW,2026-11-23 02:30:00
+287,Mon,2026-11-23,Memphis,at,Charlotte,7:00 PM,7:00 PM,,False,MEM,CHA,2026-11-24 01:00:00
+288,Mon,2026-11-23,Portland,at,Philadelphia,7:00 PM,7:00 PM,,False,POR,PHI,2026-11-24 01:00:00
+289,Mon,2026-11-23,Oklahoma City,at,Indiana,7:30 PM,7:30 PM,,False,OKC,IND,2026-11-24 01:30:00
+290,Mon,2026-11-23,Milwaukee,at,Toronto,7:30 PM,7:30 PM,,False,MIL,TOR,2026-11-24 01:30:00
+291,Mon,2026-11-23,Brooklyn,at,Minnesota,6:30 PM,7:30 PM,PCK/NBCSN,False,BKN,MIN,2026-11-24 01:30:00
+292,Mon,2026-11-23,Cleveland,at,Chicago,7:00 PM,8:00 PM,,False,CLE,CHI,2026-11-24 02:00:00
+293,Mon,2026-11-23,Phoenix,at,New Orleans,7:00 PM,8:00 PM,,False,PHX,NOP,2026-11-24 02:00:00
+294,Mon,2026-11-23,LA Clippers,at,Houston,7:30 PM,8:30 PM,,False,LAC,HOU,2026-11-24 02:30:00
+295,Mon,2026-11-23,Utah,at,LA Lakers,7:00 PM,10:00 PM,,False,UTA,LAL,2026-11-24 04:00:00
+296,Mon,2026-11-23,San Antonio,at,Sacramento,7:00 PM,10:00 PM,,False,SAS,SAC,2026-11-24 04:00:00
+52,Tue,2026-11-24,Detroit,at,Orlando,7:00 PM,7:00 PM,C,False,DET,ORL,2026-11-25 01:00:00
+53,Tue,2026-11-24,Boston,at,Washington,8:00 PM,8:00 PM,NBC/PCK        C,False,BOS,WAS,2026-11-25 02:00:00
+54,Tue,2026-11-24,Dallas,at,Denver,8:00 PM,10:00 PM,NBC/PCK        C,False,DAL,DEN,2026-11-25 04:00:00
+55,Wed,2026-11-25,Miami,at,Philadelphia,5:00 PM,5:00 PM,ESPN          C,False,MIA,PHI,2026-11-25 23:00:00
+56,Wed,2026-11-25,Chicago,at,Charlotte,7:00 PM,7:00 PM,C,False,CHI,CHA,2026-11-26 01:00:00
+57,Wed,2026-11-25,Cleveland,at,New York,7:30 PM,7:30 PM,C,False,CLE,NYK,2026-11-26 01:30:00
+58,Wed,2026-11-25,Minnesota,at,Oklahoma City,6:30 PM,7:30 PM,ESPN          C,False,MIN,OKC,2026-11-26 01:30:00
+59,Wed,2026-11-25,LA Clippers,at,Memphis,7:00 PM,8:00 PM,C,False,LAC,MEM,2026-11-26 02:00:00
+60,Wed,2026-11-25,Brooklyn,at,Milwaukee,7:00 PM,8:00 PM,C,False,BKN,MIL,2026-11-26 02:00:00
+61,Wed,2026-11-25,Phoenix,at,Houston,7:30 PM,8:30 PM,C,False,PHX,HOU,2026-11-26 02:30:00
+62,Wed,2026-11-25,Sacramento,at,Golden State,7:00 PM,10:00 PM,C,False,SAC,GSW,2026-11-26 04:00:00
+63,Wed,2026-11-25,San Antonio,at,Portland,7:00 PM,10:00 PM,ESPN          C,False,SAS,POR,2026-11-26 04:00:00
+64,Fri,2026-11-27,Miami,at,New York,7:00 PM,7:00 PM,Prime         C,False,MIA,NYK,2026-11-28 01:00:00
+65,Fri,2026-11-27,Milwaukee,at,Detroit,7:30 PM,7:30 PM,C,False,MIL,DET,2026-11-28 01:30:00
+66,Fri,2026-11-27,Philadelphia,at,Indiana,7:30 PM,7:30 PM,C,False,PHI,IND,2026-11-28 01:30:00
+67,Fri,2026-11-27,Brooklyn,at,Toronto,7:30 PM,7:30 PM,C,False,BKN,TOR,2026-11-28 01:30:00
+68,Fri,2026-11-27,Atlanta,at,Boston,8:00 PM,8:00 PM,C,False,ATL,BOS,2026-11-28 02:00:00
+69,Fri,2026-11-27,Memphis,at,Minnesota,7:30 PM,8:30 PM,C,False,MEM,MIN,2026-11-28 02:30:00
+70,Fri,2026-11-27,Dallas,at,Phoenix,7:00 PM,9:00 PM,C,False,DAL,PHX,2026-11-28 03:00:00
+71,Fri,2026-11-27,LA Lakers,at,San Antonio,8:30 PM,9:30 PM,Prime         C,False,LAL,SAS,2026-11-28 03:30:00
+72,Fri,2026-11-27,Denver,at,Utah,7:30 PM,9:30 PM,C,False,DEN,UTA,2026-11-28 03:30:00
+73,Fri,2026-11-27,New Orleans,at,LA Clippers,6:30 PM,9:30 PM,C,False,NOP,LAC,2026-11-28 03:30:00
+74,Fri,2026-11-27,Golden State,at,Portland,6:30 PM,9:30 PM,C,False,GSW,POR,2026-11-28 03:30:00
+297,Sat,2026-11-28,Orlando,at,Washington,5:00 PM,5:00 PM,,False,ORL,WAS,2026-11-28 23:00:00
+298,Sat,2026-11-28,Brooklyn,at,Charlotte,6:00 PM,6:00 PM,,False,BKN,CHA,2026-11-29 00:00:00
+299,Sat,2026-11-28,Indiana,at,Chicago,7:00 PM,8:00 PM,,False,IND,CHI,2026-11-29 02:00:00
+300,Sat,2026-11-28,Oklahoma City,at,Milwaukee,7:00 PM,8:00 PM,,False,OKC,MIL,2026-11-29 02:00:00
+301,Sat,2026-11-28,Philadelphia,at,Houston,7:30 PM,8:30 PM,,False,PHI,HOU,2026-11-29 02:30:00
+302,Sun,2026-11-29,LA Lakers,at,Memphis,3:00 PM,4:00 PM,,False,LAL,MEM,2026-11-29 22:00:00
+303,Sun,2026-11-29,Boston,at,San Antonio,3:00 PM,4:00 PM,,False,BOS,SAS,2026-11-29 22:00:00
+304,Sun,2026-11-29,Phoenix,at,Utah,3:00 PM,5:00 PM,,False,PHX,UTA,2026-11-29 23:00:00
+305,Sun,2026-11-29,Miami,at,Cleveland,6:00 PM,6:00 PM,,False,MIA,CLE,2026-11-30 00:00:00
+306,Sun,2026-11-29,Orlando,at,Detroit,6:00 PM,6:00 PM,,False,ORL,DET,2026-11-30 00:00:00
+307,Sun,2026-11-29,Atlanta,at,New York,6:00 PM,6:00 PM,,False,ATL,NYK,2026-11-30 00:00:00
+308,Sun,2026-11-29,Denver,at,Toronto,6:00 PM,6:00 PM,,False,DEN,TOR,2026-11-30 00:00:00
+309,Sun,2026-11-29,New Orleans,at,Portland,3:00 PM,6:00 PM,,False,NOP,POR,2026-11-30 00:00:00
+310,Sun,2026-11-29,LA Clippers,at,Golden State,5:30 PM,8:30 PM,,False,LAC,GSW,2026-11-30 02:30:00
+311,Sun,2026-11-29,Minnesota,at,Sacramento,6:00 PM,9:00 PM,,False,MIN,SAC,2026-11-30 03:00:00
+312,Mon,2026-11-30,Washington,at,Charlotte,7:00 PM,7:00 PM,,False,WAS,CHA,2026-12-01 01:00:00
+313,Mon,2026-11-30,Denver,at,Detroit,7:00 PM,7:00 PM,,False,DEN,DET,2026-12-01 01:00:00
+314,Mon,2026-11-30,Oklahoma City,at,Brooklyn,7:30 PM,7:30 PM,,False,OKC,BKN,2026-12-01 01:30:00
+315,Mon,2026-11-30,LA Lakers,at,Houston,6:30 PM,7:30 PM,PCK/NBCSN,False,LAL,HOU,2026-12-01 01:30:00
+316,Mon,2026-11-30,Boston,at,Dallas,7:00 PM,8:00 PM,,False,BOS,DAL,2026-12-01 02:00:00
+317,Mon,2026-11-30,San Antonio,at,Milwaukee,7:00 PM,8:00 PM,,False,SAS,MIL,2026-12-01 02:00:00
+318,Mon,2026-11-30,New Orleans,at,Sacramento,7:00 PM,10:00 PM,,False,NOP,SAC,2026-12-01 04:00:00
+319,Tue,2026-12-01,Indiana,at,Cleveland,7:00 PM,7:00 PM,,False,IND,CLE,2026-12-02 01:00:00
+320,Tue,2026-12-01,Memphis,at,Philadelphia,7:00 PM,7:00 PM,,False,MEM,PHI,2026-12-02 01:00:00
+321,Tue,2026-12-01,Atlanta,at,Miami,7:30 PM,7:30 PM,,False,ATL,MIA,2026-12-02 01:30:00
+322,Tue,2026-12-01,New York,at,Chicago,7:00 PM,8:00 PM,NBC/PCK,False,NYK,CHI,2026-12-02 02:00:00
+323,Tue,2026-12-01,Toronto,at,Houston,7:30 PM,8:30 PM,,False,TOR,HOU,2026-12-02 02:30:00
+324,Tue,2026-12-01,LA Clippers,at,Phoenix,7:00 PM,9:00 PM,,False,LAC,PHX,2026-12-02 03:00:00
+325,Tue,2026-12-01,Minnesota,at,Portland,7:00 PM,10:00 PM,,False,MIN,POR,2026-12-02 04:00:00
+326,Tue,2026-12-01,Utah,at,Golden State,8:00 PM,11:00 PM,NBC/PCK,False,UTA,GSW,2026-12-02 05:00:00
+327,Wed,2026-12-02,Memphis,at,Detroit,7:00 PM,7:00 PM,,False,MEM,DET,2026-12-03 01:00:00
+328,Wed,2026-12-02,Denver,at,Philadelphia,7:00 PM,7:00 PM,,False,DEN,PHI,2026-12-03 01:00:00
+329,Wed,2026-12-02,Charlotte,at,Boston,7:30 PM,7:30 PM,,False,CHA,BOS,2026-12-03 01:30:00
+330,Wed,2026-12-02,Orlando,at,Dallas,7:00 PM,8:00 PM,,False,ORL,DAL,2026-12-03 02:00:00
+331,Wed,2026-12-02,New York,at,Milwaukee,7:00 PM,8:00 PM,,False,NYK,MIL,2026-12-03 02:00:00
+332,Wed,2026-12-02,LA Lakers,at,New Orleans,7:00 PM,8:00 PM,,False,LAL,NOP,2026-12-03 02:00:00
+333,Wed,2026-12-02,Brooklyn,at,Oklahoma City,7:00 PM,8:00 PM,,False,BKN,OKC,2026-12-03 02:00:00
+334,Wed,2026-12-02,Sacramento,at,Phoenix,7:00 PM,9:00 PM,,False,SAC,PHX,2026-12-03 03:00:00
+335,Wed,2026-12-02,Minnesota,at,LA Clippers,7:30 PM,10:30 PM,,False,MIN,LAC,2026-12-03 04:30:00
+336,Thu,2026-12-03,Indiana,at,Atlanta,7:00 PM,7:00 PM,,False,IND,ATL,2026-12-04 01:00:00
+337,Thu,2026-12-03,Washington,at,Miami,7:30 PM,7:30 PM,,False,WAS,MIA,2026-12-04 01:30:00
+338,Thu,2026-12-03,Cleveland,at,Chicago,7:00 PM,8:00 PM,,False,CLE,CHI,2026-12-04 02:00:00
+339,Thu,2026-12-03,Toronto,at,San Antonio,7:00 PM,8:00 PM,,False,TOR,SAS,2026-12-04 02:00:00
+340,Thu,2026-12-03,Utah,at,Portland,7:00 PM,10:00 PM,,False,UTA,POR,2026-12-04 04:00:00
+341,Sat,2026-12-12,Milwaukee,at,Memphis,4:00 PM,5:00 PM,,False,MIL,MEM,2026-12-12 23:00:00
+342,Sat,2026-12-12,Charlotte,at,Washington,7:00 PM,7:00 PM,,False,CHA,WAS,2026-12-13 01:00:00
+343,Sat,2026-12-12,Orlando,at,Philadelphia,7:30 PM,7:30 PM,,False,ORL,PHI,2026-12-13 01:30:00
+344,Sat,2026-12-12,Golden State,at,Cleveland,8:00 PM,8:00 PM,,False,GSW,CLE,2026-12-13 02:00:00
+345,Sat,2026-12-12,New York,at,Miami,8:30 PM,8:30 PM,ABC,False,NYK,MIA,2026-12-13 02:30:00
+346,Sat,2026-12-12,Minnesota,at,Phoenix,7:00 PM,9:00 PM,,False,MIN,PHX,2026-12-13 03:00:00
+347,Sat,2026-12-12,Denver,at,Utah,7:30 PM,9:30 PM,,False,DEN,UTA,2026-12-13 03:30:00
+348,Sat,2026-12-12,Atlanta,at,Portland,7:00 PM,10:00 PM,,False,ATL,POR,2026-12-13 04:00:00
+349,Sun,2026-12-13,Boston,at,Brooklyn,3:00 PM,3:00 PM,,False,BOS,BKN,2026-12-13 21:00:00
+350,Sun,2026-12-13,Toronto,at,Oklahoma City,2:30 PM,3:30 PM,,False,TOR,OKC,2026-12-13 21:30:00
+351,Sun,2026-12-13,Detroit,at,Indiana,5:00 PM,5:00 PM,,False,DET,IND,2026-12-13 23:00:00
+352,Sun,2026-12-13,Houston,at,Chicago,5:00 PM,6:00 PM,,False,HOU,CHI,2026-12-14 00:00:00
+353,Sun,2026-12-13,LA Clippers,at,San Antonio,6:00 PM,7:00 PM,,False,LAC,SAS,2026-12-14 01:00:00
+354,Sun,2026-12-13,New Orleans,at,Sacramento,6:00 PM,9:00 PM,,False,NOP,SAC,2026-12-14 03:00:00
+355,Mon,2026-12-14,Toronto,at,Charlotte,7:00 PM,7:00 PM,,False,TOR,CHA,2026-12-15 01:00:00
+356,Mon,2026-12-14,Brooklyn,at,Detroit,7:00 PM,7:00 PM,,False,BKN,DET,2026-12-15 01:00:00
+357,Mon,2026-12-14,Philadelphia,at,Orlando,7:00 PM,7:00 PM,PCK/NBCSN,False,PHI,ORL,2026-12-15 01:00:00
+358,Mon,2026-12-14,Washington,at,Boston,7:30 PM,7:30 PM,,False,WAS,BOS,2026-12-15 01:30:00
+359,Mon,2026-12-14,Miami,at,Chicago,7:00 PM,8:00 PM,,False,MIA,CHI,2026-12-15 02:00:00
+360,Mon,2026-12-14,Milwaukee,at,Dallas,7:00 PM,8:00 PM,,False,MIL,DAL,2026-12-15 02:00:00
+361,Mon,2026-12-14,Golden State,at,Memphis,7:00 PM,8:00 PM,,False,GSW,MEM,2026-12-15 02:00:00
+362,Mon,2026-12-14,New York,at,Houston,7:30 PM,8:30 PM,,False,NYK,HOU,2026-12-15 02:30:00
+363,Mon,2026-12-14,Atlanta,at,Phoenix,7:00 PM,9:00 PM,,False,ATL,PHX,2026-12-15 03:00:00
+364,Mon,2026-12-14,Minnesota,at,Utah,7:00 PM,9:00 PM,,False,MIN,UTA,2026-12-15 03:00:00
+365,Mon,2026-12-14,New Orleans,at,LA Lakers,7:00 PM,10:00 PM,,False,NOP,LAL,2026-12-15 04:00:00
+366,Tue,2026-12-15,San Antonio,at,Cleveland,8:00 PM,8:00 PM,NBC/PCK,False,SAS,CLE,2026-12-16 02:00:00
+367,Tue,2026-12-15,Denver,at,Portland,8:00 PM,11:00 PM,NBC/PCK,False,DEN,POR,2026-12-16 05:00:00
+368,Wed,2026-12-16,Washington,at,Boston,7:00 PM,7:00 PM,ESPN,False,WAS,BOS,2026-12-17 01:00:00
+369,Wed,2026-12-16,LA Clippers,at,Charlotte,7:00 PM,7:00 PM,,False,LAC,CHA,2026-12-17 01:00:00
+370,Wed,2026-12-16,Phoenix,at,Detroit,7:00 PM,7:00 PM,,False,PHX,DET,2026-12-17 01:00:00
+371,Wed,2026-12-16,Golden State,at,Indiana,7:00 PM,7:00 PM,,False,GSW,IND,2026-12-17 01:00:00
+372,Wed,2026-12-16,Cleveland,at,Orlando,7:00 PM,7:00 PM,,False,CLE,ORL,2026-12-17 01:00:00
+373,Wed,2026-12-16,Dallas,at,Brooklyn,7:30 PM,7:30 PM,,False,DAL,BKN,2026-12-17 01:30:00
+374,Wed,2026-12-16,San Antonio,at,Toronto,7:30 PM,7:30 PM,,False,SAS,TOR,2026-12-17 01:30:00
+375,Wed,2026-12-16,Utah,at,Chicago,7:00 PM,8:00 PM,,False,UTA,CHI,2026-12-17 02:00:00
+376,Wed,2026-12-16,Miami,at,Memphis,7:00 PM,8:00 PM,,False,MIA,MEM,2026-12-17 02:00:00
+377,Wed,2026-12-16,New York,at,New Orleans,7:00 PM,8:00 PM,,False,NYK,NOP,2026-12-17 02:00:00
+378,Wed,2026-12-16,Sacramento,at,Oklahoma City,7:00 PM,8:00 PM,,False,SAC,OKC,2026-12-17 02:00:00
+379,Wed,2026-12-16,Milwaukee,at,Houston,7:30 PM,8:30 PM,,False,MIL,HOU,2026-12-17 02:30:00
+380,Wed,2026-12-16,LA Lakers,at,Minnesota,8:30 PM,9:30 PM,ESPN,False,LAL,MIN,2026-12-17 03:30:00
+381,Thu,2026-12-17,Portland,at,Indiana,7:00 PM,7:00 PM,,False,POR,IND,2026-12-18 01:00:00
+382,Thu,2026-12-17,Dallas,at,Philadelphia,7:00 PM,7:00 PM,,False,DAL,PHI,2026-12-18 01:00:00
+383,Thu,2026-12-17,Atlanta,at,Denver,7:00 PM,9:00 PM,,False,ATL,DEN,2026-12-18 03:00:00
+384,Fri,2026-12-18,Oklahoma City,at,Charlotte,7:00 PM,7:00 PM,,False,OKC,CHA,2026-12-19 01:00:00
+385,Fri,2026-12-18,LA Clippers,at,Miami,7:00 PM,7:00 PM,Prime,False,LAC,MIA,2026-12-19 01:00:00
+386,Fri,2026-12-18,New York,at,Washington,7:00 PM,7:00 PM,,False,NYK,WAS,2026-12-19 01:00:00
+387,Fri,2026-12-18,Utah,at,Boston,7:30 PM,7:30 PM,,False,UTA,BOS,2026-12-19 01:30:00
+388,Fri,2026-12-18,Orlando,at,Brooklyn,7:30 PM,7:30 PM,,False,ORL,BKN,2026-12-19 01:30:00
+389,Fri,2026-12-18,Cleveland,at,Detroit,7:30 PM,7:30 PM,,False,CLE,DET,2026-12-19 01:30:00
+390,Fri,2026-12-18,Golden State,at,Toronto,7:30 PM,7:30 PM,,False,GSW,TOR,2026-12-19 01:30:00
+391,Fri,2026-12-18,Houston,at,Memphis,7:00 PM,8:00 PM,,False,HOU,MEM,2026-12-19 02:00:00
+392,Fri,2026-12-18,Phoenix,at,Milwaukee,7:00 PM,8:00 PM,,False,PHX,MIL,2026-12-19 02:00:00
+393,Fri,2026-12-18,LA Lakers,at,Minnesota,7:00 PM,8:00 PM,,False,LAL,MIN,2026-12-19 02:00:00
+394,Fri,2026-12-18,Sacramento,at,New Orleans,7:00 PM,8:00 PM,,False,SAC,NOP,2026-12-19 02:00:00
+395,Fri,2026-12-18,Chicago,at,San Antonio,7:00 PM,8:00 PM,,False,CHI,SAS,2026-12-19 02:00:00
+396,Sat,2026-12-19,Portland,at,Charlotte,6:00 PM,6:00 PM,,False,POR,CHA,2026-12-20 00:00:00
+397,Sat,2026-12-19,Orlando,at,Atlanta,7:00 PM,7:00 PM,,False,ORL,ATL,2026-12-20 01:00:00
+398,Sat,2026-12-19,Chicago,at,Dallas,7:00 PM,8:00 PM,,False,CHI,DAL,2026-12-20 02:00:00
+399,Sat,2026-12-19,LA Lakers,at,Denver,7:00 PM,9:00 PM,,False,LAL,DEN,2026-12-20 03:00:00
+400,Sun,2026-12-20,Washington,at,Brooklyn,3:00 PM,3:00 PM,,False,WAS,BKN,2026-12-20 21:00:00
+401,Sun,2026-12-20,Houston,at,Toronto,3:30 PM,3:30 PM,,False,HOU,TOR,2026-12-20 21:30:00
+402,Sun,2026-12-20,Phoenix,at,Memphis,3:00 PM,4:00 PM,,False,PHX,MEM,2026-12-20 22:00:00
+403,Sun,2026-12-20,Utah,at,Cleveland,6:00 PM,6:00 PM,,False,UTA,CLE,2026-12-21 00:00:00
+404,Sun,2026-12-20,Sacramento,at,Miami,6:00 PM,6:00 PM,,False,SAC,MIA,2026-12-21 00:00:00
+405,Sun,2026-12-20,Oklahoma City,at,Atlanta,7:00 PM,7:00 PM,,False,OKC,ATL,2026-12-21 01:00:00
+406,Sun,2026-12-20,San Antonio,at,New Orleans,6:00 PM,7:00 PM,,False,SAS,NOP,2026-12-21 01:00:00
+407,Sun,2026-12-20,Detroit,at,Boston,8:00 PM,8:00 PM,,False,DET,BOS,2026-12-21 02:00:00
+408,Sun,2026-12-20,Golden State,at,Milwaukee,7:00 PM,8:00 PM,,False,GSW,MIL,2026-12-21 02:00:00
+409,Sun,2026-12-20,Indiana,at,LA Clippers,7:00 PM,10:00 PM,,False,IND,LAC,2026-12-21 04:00:00
+410,Mon,2026-12-21,Philadelphia,at,Charlotte,7:00 PM,7:00 PM,,False,PHI,CHA,2026-12-22 01:00:00
+411,Mon,2026-12-21,New York,at,Cleveland,7:00 PM,7:00 PM,PCK/NBCSN,False,NYK,CLE,2026-12-22 01:00:00
+412,Mon,2026-12-21,Sacramento,at,Orlando,7:00 PM,7:00 PM,,False,SAC,ORL,2026-12-22 01:00:00
+413,Mon,2026-12-21,Portland,at,Brooklyn,7:30 PM,7:30 PM,,False,POR,BKN,2026-12-22 01:30:00
+414,Mon,2026-12-21,Chicago,at,Miami,7:30 PM,7:30 PM,,False,CHI,MIA,2026-12-22 01:30:00
+415,Mon,2026-12-21,Phoenix,at,Minnesota,7:00 PM,8:00 PM,,False,PHX,MIN,2026-12-22 02:00:00
+416,Mon,2026-12-21,Memphis,at,New Orleans,7:00 PM,8:00 PM,,False,MEM,NOP,2026-12-22 02:00:00
+417,Mon,2026-12-21,Milwaukee,at,San Antonio,7:00 PM,8:00 PM,,False,MIL,SAS,2026-12-22 02:00:00
+418,Mon,2026-12-21,Indiana,at,LA Lakers,7:00 PM,10:00 PM,,False,IND,LAL,2026-12-22 04:00:00
+419,Mon,2026-12-21,Denver,at,LA Clippers,7:30 PM,10:30 PM,,False,DEN,LAC,2026-12-22 04:30:00
+420,Tue,2026-12-22,Toronto,at,Washington,7:00 PM,7:00 PM,,False,TOR,WAS,2026-12-23 01:00:00
+421,Tue,2026-12-22,Detroit,at,Oklahoma City,7:00 PM,8:00 PM,NBC/PCK,False,DET,OKC,2026-12-23 02:00:00
+422,Tue,2026-12-22,Dallas,at,Golden State,7:30 PM,10:30 PM,NBC/PCK,False,DAL,GSW,2026-12-23 04:30:00
+423,Wed,2026-12-23,Detroit,at,Atlanta,7:00 PM,7:00 PM,,False,DET,ATL,2026-12-24 01:00:00
+424,Wed,2026-12-23,Charlotte,at,Orlando,7:00 PM,7:00 PM,,False,CHA,ORL,2026-12-24 01:00:00
+425,Wed,2026-12-23,Cleveland,at,Washington,7:00 PM,7:00 PM,,False,CLE,WAS,2026-12-24 01:00:00
+426,Wed,2026-12-23,Portland,at,Boston,7:30 PM,7:30 PM,,False,POR,BOS,2026-12-24 01:30:00
+427,Wed,2026-12-23,San Antonio,at,Brooklyn,7:30 PM,7:30 PM,,False,SAS,BKN,2026-12-24 01:30:00
+428,Wed,2026-12-23,Chicago,at,Miami,7:30 PM,7:30 PM,,False,CHI,MIA,2026-12-24 01:30:00
+429,Wed,2026-12-23,Utah,at,New York,7:30 PM,7:30 PM,,False,UTA,NYK,2026-12-24 01:30:00
+430,Wed,2026-12-23,Houston,at,Philadelphia,7:30 PM,7:30 PM,Prime,False,HOU,PHI,2026-12-24 01:30:00
+431,Wed,2026-12-23,Toronto,at,Memphis,7:00 PM,8:00 PM,,False,TOR,MEM,2026-12-24 02:00:00
+432,Wed,2026-12-23,Minnesota,at,Milwaukee,7:00 PM,8:00 PM,,False,MIN,MIL,2026-12-24 02:00:00
+433,Wed,2026-12-23,Oklahoma City,at,New Orleans,7:00 PM,8:00 PM,,False,OKC,NOP,2026-12-24 02:00:00
+434,Wed,2026-12-23,Indiana,at,Phoenix,7:00 PM,9:00 PM,,False,IND,PHX,2026-12-24 03:00:00
+435,Wed,2026-12-23,Denver,at,LA Lakers,7:00 PM,10:00 PM,Prime,False,DEN,LAL,2026-12-24 04:00:00
+436,Wed,2026-12-23,Dallas,at,Sacramento,7:00 PM,10:00 PM,,False,DAL,SAC,2026-12-24 04:00:00
+437,Wed,2026-12-23,Golden State,at,LA Clippers,7:30 PM,10:30 PM,,False,GSW,LAC,2026-12-24 04:30:00
+10,Fri,2026-12-25,San Antonio,at,New York,12:00 PM,12:00 PM,ABC/ESPN    R,False,SAS,NYK,2026-12-25 18:00:00
+11,Fri,2026-12-25,Miami,at,Boston,2:30 PM,2:30 PM,ABC/ESPN    R,False,MIA,BOS,2026-12-25 20:30:00
+12,Fri,2026-12-25,Philadelphia,at,LA Lakers,2:00 PM,5:00 PM,ABC/ESPN,False,PHI,LAL,2026-12-25 23:00:00
+13,Fri,2026-12-25,Oklahoma City,at,Minnesota,7:00 PM,8:00 PM,ABC/ESPN,False,OKC,MIN,2026-12-26 02:00:00
+14,Fri,2026-12-25,Denver,at,Golden State,7:30 PM,10:30 PM,ABC/ESPN,False,DEN,GSW,2026-12-26 04:30:00
+438,Sat,2026-12-26,Portland,at,Washington,1:00 PM,1:00 PM,,False,POR,WAS,2026-12-26 19:00:00
+439,Sat,2026-12-26,Charlotte,at,Atlanta,3:30 PM,3:30 PM,,False,CHA,ATL,2026-12-26 21:30:00
+440,Sat,2026-12-26,Indiana,at,Utah,3:00 PM,5:00 PM,,False,IND,UTA,2026-12-26 23:00:00
+441,Sat,2026-12-26,New Orleans,at,Brooklyn,6:00 PM,6:00 PM,,False,NOP,BKN,2026-12-27 00:00:00
+442,Sat,2026-12-26,Toronto,at,Orlando,7:00 PM,7:00 PM,,False,TOR,ORL,2026-12-27 01:00:00
+443,Sat,2026-12-26,Detroit,at,Chicago,7:00 PM,8:00 PM,,False,DET,CHI,2026-12-27 02:00:00
+444,Sat,2026-12-26,Phoenix,at,Dallas,7:00 PM,8:00 PM,,False,PHX,DAL,2026-12-27 02:00:00
+445,Sat,2026-12-26,Memphis,at,LA Clippers,7:30 PM,10:30 PM,,False,MEM,LAC,2026-12-27 04:30:00
+446,Sun,2026-12-27,Oklahoma City,at,Houston,2:30 PM,3:30 PM,,False,OKC,HOU,2026-12-27 21:30:00
+447,Sun,2026-12-27,Washington,at,Cleveland,6:00 PM,6:00 PM,,False,WAS,CLE,2026-12-28 00:00:00
+448,Sun,2026-12-27,Charlotte,at,Miami,6:00 PM,6:00 PM,,False,CHA,MIA,2026-12-28 00:00:00
+449,Sun,2026-12-27,Brooklyn,at,New York,6:00 PM,6:00 PM,,False,BKN,NYK,2026-12-28 00:00:00
+450,Sun,2026-12-27,Milwaukee,at,Orlando,6:00 PM,6:00 PM,,False,MIL,ORL,2026-12-28 00:00:00
+451,Sun,2026-12-27,Utah,at,Sacramento,3:00 PM,6:00 PM,,False,UTA,SAC,2026-12-28 00:00:00
+452,Sun,2026-12-27,Portland,at,Detroit,7:00 PM,7:00 PM,,False,POR,DET,2026-12-28 01:00:00
+453,Sun,2026-12-27,Atlanta,at,San Antonio,6:00 PM,7:00 PM,,False,ATL,SAS,2026-12-28 01:00:00
+454,Sun,2026-12-27,Indiana,at,Denver,6:00 PM,8:00 PM,,False,IND,DEN,2026-12-28 02:00:00
+455,Sun,2026-12-27,Minnesota,at,Golden State,5:30 PM,8:30 PM,,False,MIN,GSW,2026-12-28 02:30:00
+456,Sun,2026-12-27,Philadelphia,at,LA Clippers,6:00 PM,9:00 PM,,False,PHI,LAC,2026-12-28 03:00:00
+457,Sun,2026-12-27,Memphis,at,LA Lakers,6:00 PM,9:00 PM,,False,MEM,LAL,2026-12-28 03:00:00
+458,Mon,2026-12-28,New Orleans,at,Toronto,7:30 PM,7:30 PM,,False,NOP,TOR,2026-12-29 01:30:00
+459,Mon,2026-12-28,Cleveland,at,Boston,8:00 PM,8:00 PM,NBC/PCK,False,CLE,BOS,2026-12-29 02:00:00
+460,Mon,2026-12-28,Golden State,at,Phoenix,7:00 PM,9:00 PM,,False,GSW,PHX,2026-12-29 03:00:00
+461,Mon,2026-12-28,Minnesota,at,Denver,8:30 PM,10:30 PM,NBC/PCK,False,MIN,DEN,2026-12-29 04:30:00
+462,Tue,2026-12-29,Chicago,at,Atlanta,7:00 PM,7:00 PM,,False,CHI,ATL,2026-12-30 01:00:00
+463,Tue,2026-12-29,Orlando,at,Charlotte,7:00 PM,7:00 PM,,False,ORL,CHA,2026-12-30 01:00:00
+464,Tue,2026-12-29,LA Clippers,at,Indiana,7:00 PM,7:00 PM,,False,LAC,IND,2026-12-30 01:00:00
+465,Tue,2026-12-29,Miami,at,Dallas,7:00 PM,8:00 PM,NBC/PCK,False,MIA,DAL,2026-12-30 02:00:00
+466,Tue,2026-12-29,San Antonio,at,Memphis,7:00 PM,8:00 PM,,False,SAS,MEM,2026-12-30 02:00:00
+467,Tue,2026-12-29,Milwaukee,at,Oklahoma City,7:00 PM,8:00 PM,,False,MIL,OKC,2026-12-30 02:00:00
+468,Tue,2026-12-29,Brooklyn,at,Portland,7:00 PM,10:00 PM,,False,BKN,POR,2026-12-30 04:00:00
+469,Tue,2026-12-29,Philadelphia,at,Sacramento,7:00 PM,10:00 PM,,False,PHI,SAC,2026-12-30 04:00:00
+470,Tue,2026-12-29,Houston,at,LA Lakers,7:30 PM,10:30 PM,NBC/PCK,False,HOU,LAL,2026-12-30 04:30:00
+471,Wed,2026-12-30,New Orleans,at,Detroit,7:00 PM,7:00 PM,,False,NOP,DET,2026-12-31 01:00:00
+472,Wed,2026-12-30,Washington,at,Toronto,7:30 PM,7:30 PM,,False,WAS,TOR,2026-12-31 01:30:00
+473,Wed,2026-12-30,Boston,at,Chicago,7:00 PM,8:00 PM,,False,BOS,CHI,2026-12-31 02:00:00
+474,Wed,2026-12-30,Philadelphia,at,Phoenix,7:00 PM,9:00 PM,,False,PHI,PHX,2026-12-31 03:00:00
+475,Wed,2026-12-30,New York,at,Utah,7:00 PM,9:00 PM,,False,NYK,UTA,2026-12-31 03:00:00
+476,Wed,2026-12-30,Houston,at,Golden State,7:00 PM,10:00 PM,,False,HOU,GSW,2026-12-31 04:00:00
+477,Thu,2026-12-31,San Antonio,at,Charlotte,1:00 PM,1:00 PM,,False,SAS,CHA,2026-12-31 19:00:00
+478,Thu,2026-12-31,Milwaukee,at,Atlanta,3:00 PM,3:00 PM,,False,MIL,ATL,2026-12-31 21:00:00
+479,Thu,2026-12-31,LA Clippers,at,Cleveland,3:00 PM,3:00 PM,,False,LAC,CLE,2026-12-31 21:00:00
+480,Thu,2026-12-31,Orlando,at,Indiana,3:00 PM,3:00 PM,,False,ORL,IND,2026-12-31 21:00:00
+481,Thu,2026-12-31,Denver,at,Minnesota,3:00 PM,4:00 PM,Prime,False,DEN,MIN,2026-12-31 22:00:00
+482,Thu,2026-12-31,Brooklyn,at,Sacramento,3:00 PM,6:00 PM,,False,BKN,SAC,2027-01-01 00:00:00
+483,Thu,2026-12-31,LA Lakers,at,New Orleans,7:00 PM,8:00 PM,,False,LAL,NOP,2027-01-01 02:00:00
+484,Thu,2026-12-31,Miami,at,Oklahoma City,7:00 PM,8:00 PM,,False,MIA,OKC,2027-01-01 02:00:00
+485,Thu,2026-12-31,New York,at,Phoenix,7:00 PM,9:00 PM,,False,NYK,PHX,2027-01-01 03:00:00
+486,Fri,2027-01-01,San Antonio,at,Washington,5:00 PM,5:00 PM,,False,SAS,WAS,2027-01-01 23:00:00
+487,Fri,2027-01-01,Orlando,at,Detroit,7:30 PM,7:30 PM,,False,ORL,DET,2027-01-02 01:30:00
+488,Fri,2027-01-01,LA Clippers,at,Toronto,7:30 PM,7:30 PM,,False,LAC,TOR,2027-01-02 01:30:00
+489,Fri,2027-01-01,Philadelphia,at,Milwaukee,7:00 PM,8:00 PM,,False,PHI,MIL,2027-01-02 02:00:00
+490,Fri,2027-01-01,Dallas,at,Houston,7:30 PM,8:30 PM,,False,DAL,HOU,2027-01-02 02:30:00
+491,Fri,2027-01-01,Boston,at,Utah,7:30 PM,9:30 PM,,False,BOS,UTA,2027-01-02 03:30:00
+492,Sat,2027-01-02,Cleveland,at,Charlotte,1:00 PM,1:00 PM,,False,CLE,CHA,2027-01-02 19:00:00
+493,Sat,2027-01-02,New York,at,Denver,3:00 PM,5:00 PM,,False,NYK,DEN,2027-01-02 23:00:00
+494,Sat,2027-01-02,Minnesota,at,Indiana,7:00 PM,7:00 PM,,False,MIN,IND,2027-01-03 01:00:00
+495,Sat,2027-01-02,Miami,at,New Orleans,6:00 PM,7:00 PM,,False,MIA,NOP,2027-01-03 01:00:00
+496,Sat,2027-01-02,Dallas,at,Atlanta,7:30 PM,7:30 PM,,False,DAL,ATL,2027-01-03 01:30:00
+497,Sat,2027-01-02,LA Lakers,at,Chicago,7:00 PM,8:00 PM,,False,LAL,CHI,2027-01-03 02:00:00
+498,Sat,2027-01-02,Utah,at,Oklahoma City,7:00 PM,8:00 PM,,False,UTA,OKC,2027-01-03 02:00:00
+499,Sat,2027-01-02,Brooklyn,at,Golden State,5:30 PM,8:30 PM,,False,BKN,GSW,2027-01-03 02:30:00
+500,Sat,2027-01-02,Sacramento,at,Phoenix,7:00 PM,9:00 PM,,False,SAC,PHX,2027-01-03 03:00:00
+501,Sat,2027-01-02,Boston,at,Portland,7:00 PM,10:00 PM,,False,BOS,POR,2027-01-03 04:00:00
+502,Sun,2027-01-03,Detroit,at,Denver,3:00 PM,5:00 PM,,False,DET,DEN,2027-01-03 23:00:00
+503,Sun,2027-01-03,Charlotte,at,Milwaukee,4:30 PM,5:30 PM,,False,CHA,MIL,2027-01-03 23:30:00
+504,Sun,2027-01-03,Memphis,at,Orlando,6:00 PM,6:00 PM,,False,MEM,ORL,2027-01-04 00:00:00
+505,Sun,2027-01-03,LA Lakers,at,Toronto,7:00 PM,7:00 PM,,False,LAL,TOR,2027-01-04 01:00:00
+506,Sun,2027-01-03,LA Clippers,at,Washington,7:00 PM,7:00 PM,,False,LAC,WAS,2027-01-04 01:00:00
+507,Sun,2027-01-03,Cleveland,at,Houston,6:00 PM,7:00 PM,,False,CLE,HOU,2027-01-04 01:00:00
+508,Sun,2027-01-03,San Antonio,at,Minnesota,6:00 PM,7:00 PM,,False,SAS,MIN,2027-01-04 01:00:00
+509,Sun,2027-01-03,Sacramento,at,Oklahoma City,7:00 PM,8:00 PM,,False,SAC,OKC,2027-01-04 02:00:00
+510,Mon,2027-01-04,Chicago,at,Indiana,7:00 PM,7:00 PM,PCK/NBCSN,False,CHI,IND,2027-01-05 01:00:00
+511,Mon,2027-01-04,Atlanta,at,Philadelphia,7:00 PM,7:00 PM,,False,ATL,PHI,2027-01-05 01:00:00
+512,Mon,2027-01-04,Dallas,at,New Orleans,7:00 PM,8:00 PM,,False,DAL,NOP,2027-01-05 02:00:00
+513,Mon,2027-01-04,Boston,at,Phoenix,7:00 PM,9:00 PM,,False,BOS,PHX,2027-01-05 03:00:00
+514,Mon,2027-01-04,Brooklyn,at,Utah,7:00 PM,9:00 PM,,False,BKN,UTA,2027-01-05 03:00:00
+515,Mon,2027-01-04,New York,at,Portland,7:00 PM,10:00 PM,,False,NYK,POR,2027-01-05 04:00:00
+516,Tue,2027-01-05,Atlanta,at,Charlotte,7:00 PM,7:00 PM,,False,ATL,CHA,2027-01-06 01:00:00
+517,Tue,2027-01-05,Toronto,at,Cleveland,7:00 PM,7:00 PM,,False,TOR,CLE,2027-01-06 01:00:00
+518,Tue,2027-01-05,LA Clippers,at,Orlando,7:00 PM,7:00 PM,,False,LAC,ORL,2027-01-06 01:00:00
+519,Tue,2027-01-05,LA Lakers,at,Washington,7:00 PM,7:00 PM,,False,LAL,WAS,2027-01-06 01:00:00
+520,Tue,2027-01-05,Memphis,at,Miami,7:30 PM,7:30 PM,,False,MEM,MIA,2027-01-06 01:30:00
+521,Tue,2027-01-05,Milwaukee,at,Chicago,7:00 PM,8:00 PM,,False,MIL,CHI,2027-01-06 02:00:00
+522,Tue,2027-01-05,Minnesota,at,Houston,7:00 PM,8:00 PM,NBC/PCK,False,MIN,HOU,2027-01-06 02:00:00
+523,Tue,2027-01-05,Phoenix,at,Denver,8:00 PM,10:00 PM,NBC/PCK,False,PHX,DEN,2027-01-06 04:00:00
+524,Tue,2027-01-05,Detroit,at,Sacramento,7:00 PM,10:00 PM,,False,DET,SAC,2027-01-06 04:00:00
+525,Wed,2027-01-06,Utah,at,Brooklyn,7:30 PM,7:30 PM,,False,UTA,BKN,2027-01-07 01:30:00
+526,Wed,2027-01-06,Oklahoma City,at,Philadelphia,7:30 PM,7:30 PM,ESPN,False,OKC,PHI,2027-01-07 01:30:00
+527,Wed,2027-01-06,Portland,at,New Orleans,7:00 PM,8:00 PM,,False,POR,NOP,2027-01-07 02:00:00
+528,Wed,2027-01-06,Indiana,at,San Antonio,7:00 PM,8:00 PM,,False,IND,SAS,2027-01-07 02:00:00
+529,Wed,2027-01-06,New York,at,Golden State,7:00 PM,10:00 PM,ESPN,False,NYK,GSW,2027-01-07 04:00:00
+530,Thu,2027-01-07,Indiana,at,Atlanta,7:00 PM,7:00 PM,,False,IND,ATL,2027-01-08 01:00:00
+531,Thu,2027-01-07,Denver,at,Charlotte,7:00 PM,7:00 PM,,False,DEN,CHA,2027-01-08 01:00:00
+532,Thu,2027-01-07,Cleveland,at,Orlando,7:00 PM,7:00 PM,,False,CLE,ORL,2027-01-08 01:00:00
+533,Thu,2027-01-07,Oklahoma City,at,Washington,7:00 PM,7:00 PM,,False,OKC,WAS,2027-01-08 01:00:00
+534,Thu,2027-01-07,Miami,at,Brooklyn,7:30 PM,7:30 PM,,False,MIA,BKN,2027-01-08 01:30:00
+535,Thu,2027-01-07,Minnesota,at,Toronto,7:30 PM,7:30 PM,Prime,False,MIN,TOR,2027-01-08 01:30:00
+536,Thu,2027-01-07,Portland,at,Dallas,7:00 PM,8:00 PM,,False,POR,DAL,2027-01-08 02:00:00
+537,Thu,2027-01-07,LA Clippers,at,Milwaukee,7:00 PM,8:00 PM,,False,LAC,MIL,2027-01-08 02:00:00
+538,Thu,2027-01-07,Memphis,at,Houston,7:30 PM,8:30 PM,,False,MEM,HOU,2027-01-08 02:30:00
+539,Thu,2027-01-07,Detroit,at,Golden State,7:00 PM,10:00 PM,,False,DET,GSW,2027-01-08 04:00:00
+540,Thu,2027-01-07,Boston,at,LA Lakers,7:00 PM,10:00 PM,Prime     R,False,BOS,LAL,2027-01-08 04:00:00
+541,Thu,2027-01-07,Chicago,at,Sacramento,7:00 PM,10:00 PM,,False,CHI,SAC,2027-01-08 04:00:00
+542,Fri,2027-01-08,Miami,at,Philadelphia,7:00 PM,7:00 PM,ESPN,False,MIA,PHI,2027-01-09 01:00:00
+543,Fri,2027-01-08,Minnesota,at,Washington,7:00 PM,7:00 PM,,False,MIN,WAS,2027-01-09 01:00:00
+544,Fri,2027-01-08,Utah,at,Toronto,7:30 PM,7:30 PM,,False,UTA,TOR,2027-01-09 01:30:00
+545,Fri,2027-01-08,Orlando,at,New Orleans,7:00 PM,8:00 PM,,False,ORL,NOP,2027-01-09 02:00:00
+546,Fri,2027-01-08,Memphis,at,San Antonio,7:00 PM,8:00 PM,,False,MEM,SAS,2027-01-09 02:00:00
+547,Fri,2027-01-08,Phoenix,at,Dallas,8:30 PM,9:30 PM,ESPN,False,PHX,DAL,2027-01-09 03:30:00
+548,Fri,2027-01-08,Detroit,at,LA Lakers,7:00 PM,10:00 PM,,False,DET,LAL,2027-01-09 04:00:00
+549,Fri,2027-01-08,New York,at,Sacramento,7:00 PM,10:00 PM,,False,NYK,SAC,2027-01-09 04:00:00
+550,Sat,2027-01-09,Denver,at,Cleveland,5:00 PM,5:00 PM,,False,DEN,CLE,2027-01-09 23:00:00
+551,Sat,2027-01-09,Houston,at,Brooklyn,6:00 PM,6:00 PM,,False,HOU,BKN,2027-01-10 00:00:00
+552,Sat,2027-01-09,Milwaukee,at,Indiana,7:00 PM,7:00 PM,,False,MIL,IND,2027-01-10 01:00:00
+553,Sat,2027-01-09,Chicago,at,Golden State,5:30 PM,8:30 PM,,False,CHI,GSW,2027-01-10 02:30:00
+554,Sat,2027-01-09,Charlotte,at,Portland,7:00 PM,10:00 PM,,False,CHA,POR,2027-01-10 04:00:00
+555,Sat,2027-01-09,Boston,at,LA Clippers,7:30 PM,10:30 PM,,False,BOS,LAC,2027-01-10 04:30:00
+556,Sun,2027-01-10,San Antonio,at,Atlanta,3:00 PM,3:00 PM,,False,SAS,ATL,2027-01-10 21:00:00
+557,Sun,2027-01-10,Utah,at,Detroit,6:00 PM,6:00 PM,,False,UTA,DET,2027-01-11 00:00:00
+558,Sun,2027-01-10,New Orleans,at,Miami,6:00 PM,6:00 PM,,False,NOP,MIA,2027-01-11 00:00:00
+559,Sun,2027-01-10,Oklahoma City,at,Orlando,6:00 PM,6:00 PM,,False,OKC,ORL,2027-01-11 00:00:00
+560,Sun,2027-01-10,Philadelphia,at,Toronto,6:00 PM,6:00 PM,,False,PHI,TOR,2027-01-11 00:00:00
+561,Sun,2027-01-10,Dallas,at,Memphis,5:00 PM,6:00 PM,,False,DAL,MEM,2027-01-11 00:00:00
+562,Sun,2027-01-10,Chicago,at,Phoenix,5:00 PM,7:00 PM,,False,CHI,PHX,2027-01-11 01:00:00
+563,Sun,2027-01-10,Charlotte,at,Sacramento,6:00 PM,9:00 PM,,False,CHA,SAC,2027-01-11 03:00:00
+564,Mon,2027-01-11,Brooklyn,at,Indiana,7:00 PM,7:00 PM,,False,BKN,IND,2027-01-12 01:00:00
+565,Mon,2027-01-11,Atlanta,at,Washington,7:00 PM,7:00 PM,,False,ATL,WAS,2027-01-12 01:00:00
+566,Mon,2027-01-11,Houston,at,Boston,7:30 PM,7:30 PM,,False,HOU,BOS,2027-01-12 01:30:00
+567,Mon,2027-01-11,Denver,at,New York,7:30 PM,7:30 PM,PCK/NBCSN,False,DEN,NYK,2027-01-12 01:30:00
+568,Mon,2027-01-11,Cleveland,at,Minnesota,7:00 PM,8:00 PM,,False,CLE,MIN,2027-01-12 02:00:00
+569,Mon,2027-01-11,LA Lakers,at,LA Clippers,7:00 PM,10:00 PM,PCK/NBCSN,False,LAL,LAC,2027-01-12 04:00:00
+570,Tue,2027-01-12,Brooklyn,at,Miami,7:30 PM,7:30 PM,,False,BKN,MIA,2027-01-13 01:30:00
+571,Tue,2027-01-12,Detroit,at,Toronto,7:30 PM,7:30 PM,,False,DET,TOR,2027-01-13 01:30:00
+572,Tue,2027-01-12,Washington,at,Philadelphia,8:00 PM,8:00 PM,NBC/PCK,False,WAS,PHI,2027-01-13 02:00:00
+573,Tue,2027-01-12,Dallas,at,Memphis,7:00 PM,8:00 PM,,False,DAL,MEM,2027-01-13 02:00:00
+574,Tue,2027-01-12,Denver,at,Milwaukee,7:00 PM,8:00 PM,,False,DEN,MIL,2027-01-13 02:00:00
+575,Tue,2027-01-12,Chicago,at,Utah,7:00 PM,9:00 PM,,False,CHI,UTA,2027-01-13 03:00:00
+576,Tue,2027-01-12,Orlando,at,Portland,7:00 PM,10:00 PM,,False,ORL,POR,2027-01-13 04:00:00
+577,Tue,2027-01-12,Sacramento,at,Golden State,8:00 PM,11:00 PM,NBC/PCK,False,SAC,GSW,2027-01-13 05:00:00
+578,Wed,2027-01-13,Cleveland,at,Atlanta,7:00 PM,7:00 PM,,False,CLE,ATL,2027-01-14 01:00:00
+579,Wed,2027-01-13,New York,at,Boston,7:00 PM,7:00 PM,ESPN,False,NYK,BOS,2027-01-14 01:00:00
+580,Wed,2027-01-13,Milwaukee,at,Indiana,7:00 PM,7:00 PM,,False,MIL,IND,2027-01-14 01:00:00
+581,Wed,2027-01-13,Phoenix,at,Toronto,7:30 PM,7:30 PM,,False,PHX,TOR,2027-01-14 01:30:00
+582,Wed,2027-01-13,Houston,at,Oklahoma City,8:30 PM,9:30 PM,ESPN,False,HOU,OKC,2027-01-14 03:30:00
+583,Wed,2027-01-13,Charlotte,at,Golden State,7:00 PM,10:00 PM,,False,CHA,GSW,2027-01-14 04:00:00
+584,Wed,2027-01-13,LA Lakers,at,Portland,7:00 PM,10:00 PM,,False,LAL,POR,2027-01-14 04:00:00
+75,Thu,2027-01-14,New Orleans,vs,San Antonio,8:00 PM,2:00 PM,Prime         D,True,NOP,SAS,2027-01-14 20:00:00
+585,Thu,2027-01-14,Dallas,at,Detroit,7:00 PM,7:00 PM,,False,DAL,DET,2027-01-15 01:00:00
+586,Thu,2027-01-14,Brooklyn,at,Philadelphia,7:00 PM,7:00 PM,,False,BKN,PHI,2027-01-15 01:00:00
+587,Thu,2027-01-14,Miami,at,New York,7:30 PM,7:30 PM,,False,MIA,NYK,2027-01-15 01:30:00
+588,Thu,2027-01-14,Minnesota,at,Chicago,7:00 PM,8:00 PM,,False,MIN,CHI,2027-01-15 02:00:00
+589,Thu,2027-01-14,Memphis,at,Denver,7:00 PM,9:00 PM,,False,MEM,DEN,2027-01-15 03:00:00
+590,Thu,2027-01-14,Charlotte,at,Utah,7:00 PM,9:00 PM,,False,CHA,UTA,2027-01-15 03:00:00
+591,Thu,2027-01-14,Orlando,at,LA Lakers,7:00 PM,10:00 PM,,False,ORL,LAL,2027-01-15 04:00:00
+592,Thu,2027-01-14,LA Clippers,at,Sacramento,7:00 PM,10:00 PM,,False,LAC,SAC,2027-01-15 04:00:00
+593,Fri,2027-01-15,Golden State,at,Atlanta,7:00 PM,7:00 PM,,False,GSW,ATL,2027-01-16 01:00:00
+594,Fri,2027-01-15,Phoenix,at,Indiana,7:00 PM,7:00 PM,,False,PHX,IND,2027-01-16 01:00:00
+595,Fri,2027-01-15,Miami,at,Toronto,7:30 PM,7:30 PM,,False,MIA,TOR,2027-01-16 01:30:00
+596,Fri,2027-01-15,Cleveland,at,Milwaukee,7:00 PM,8:00 PM,,False,CLE,MIL,2027-01-16 02:00:00
+597,Fri,2027-01-15,Utah,at,Oklahoma City,7:00 PM,8:00 PM,,False,UTA,OKC,2027-01-16 02:00:00
+598,Fri,2027-01-15,Washington,at,Houston,7:30 PM,8:30 PM,,False,WAS,HOU,2027-01-16 02:30:00
+599,Fri,2027-01-15,Sacramento,at,Portland,7:00 PM,10:00 PM,,False,SAC,POR,2027-01-16 04:00:00
+600,Fri,2027-01-15,Orlando,at,LA Clippers,7:30 PM,10:30 PM,,False,ORL,LAC,2027-01-16 04:30:00
+601,Sat,2027-01-16,Minnesota,at,Philadelphia,12:30 PM,12:30 PM,,False,MIN,PHI,2027-01-16 18:30:00
+602,Sat,2027-01-16,Brooklyn,at,Boston,7:00 PM,7:00 PM,,False,BKN,BOS,2027-01-17 01:00:00
+603,Sat,2027-01-16,Dallas,at,New York,7:30 PM,7:30 PM,,False,DAL,NYK,2027-01-17 01:30:00
+604,Sat,2027-01-16,Cleveland,at,Memphis,7:00 PM,8:00 PM,,False,CLE,MEM,2027-01-17 02:00:00
+605,Sat,2027-01-16,Detroit,at,Houston,7:30 PM,8:30 PM,,False,DET,HOU,2027-01-17 02:30:00
+606,Sat,2027-01-16,Charlotte,at,Denver,7:00 PM,9:00 PM,,False,CHA,DEN,2027-01-17 03:00:00
+76,Sun,2027-01-17,San Antonio,vs,New Orleans,3:30 PM,10:30 AM,Prime         E,True,SAS,NOP,2027-01-17 16:30:00
+607,Sun,2027-01-17,Indiana,at,Washington,1:00 PM,1:00 PM,,False,IND,WAS,2027-01-17 19:00:00
+608,Sun,2027-01-17,Toronto,at,Chicago,2:30 PM,3:30 PM,,False,TOR,CHI,2027-01-17 21:30:00
+609,Sun,2027-01-17,Portland,at,Oklahoma City,2:30 PM,3:30 PM,,False,POR,OKC,2027-01-17 21:30:00
+610,Sun,2027-01-17,Sacramento,at,Utah,3:00 PM,5:00 PM,,False,SAC,UTA,2027-01-17 23:00:00
+611,Sun,2027-01-17,Golden State,at,Miami,6:00 PM,6:00 PM,,False,GSW,MIA,2027-01-18 00:00:00
+612,Sun,2027-01-17,Orlando,at,Denver,6:00 PM,8:00 PM,,False,ORL,DEN,2027-01-18 02:00:00
+613,Sun,2027-01-17,Milwaukee,at,LA Lakers,6:00 PM,9:00 PM,,False,MIL,LAL,2027-01-18 03:00:00
+77,Mon,2027-01-18,Detroit,at,Cleveland,12:00 PM,12:00 PM,NBC/PCK,False,DET,CLE,2027-01-18 18:00:00
+78,Mon,2027-01-18,Philadelphia,at,Atlanta,2:30 PM,2:30 PM,NBC/PCK,False,PHI,ATL,2027-01-18 20:30:00
+614,Mon,2027-01-18,Boston,at,Washington,3:00 PM,3:00 PM,,False,BOS,WAS,2027-01-18 21:00:00
+79,Mon,2027-01-18,Minnesota,at,New York,5:00 PM,5:00 PM,NBC/PCK    R,False,MIN,NYK,2027-01-18 23:00:00
+80,Mon,2027-01-18,Houston,at,Memphis,6:30 PM,7:30 PM,PCK/NBCSN,False,HOU,MEM,2027-01-19 01:30:00
+615,Mon,2027-01-18,Oklahoma City,at,Dallas,7:00 PM,8:00 PM,,False,OKC,DAL,2027-01-19 02:00:00
+616,Mon,2027-01-18,Phoenix,at,LA Clippers,7:30 PM,10:30 PM,,False,PHX,LAC,2027-01-19 04:30:00
+617,Tue,2027-01-19,Golden State,at,Orlando,7:00 PM,7:00 PM,,False,GSW,ORL,2027-01-20 01:00:00
+618,Tue,2027-01-19,Indiana,at,Philadelphia,7:00 PM,7:00 PM,,False,IND,PHI,2027-01-20 01:00:00
+619,Tue,2027-01-19,Chicago,at,Toronto,7:00 PM,7:00 PM,,False,CHI,TOR,2027-01-20 01:00:00
+620,Tue,2027-01-19,Portland,at,Miami,7:30 PM,7:30 PM,,False,POR,MIA,2027-01-20 01:30:00
+621,Tue,2027-01-19,Charlotte,at,Dallas,7:00 PM,8:00 PM,NBC/PCK,False,CHA,DAL,2027-01-20 02:00:00
+622,Tue,2027-01-19,Utah,at,Denver,8:00 PM,10:00 PM,NBC/PCK,False,UTA,DEN,2027-01-20 04:00:00
+623,Tue,2027-01-19,LA Lakers,at,Sacramento,7:00 PM,10:00 PM,,False,LAL,SAC,2027-01-20 04:00:00
+624,Wed,2027-01-20,Portland,at,Atlanta,7:00 PM,7:00 PM,,False,POR,ATL,2027-01-21 01:00:00
+625,Wed,2027-01-20,Chicago,at,Brooklyn,7:00 PM,7:00 PM,ESPN,False,CHI,BKN,2027-01-21 01:00:00
+626,Wed,2027-01-20,Indiana,at,Boston,7:30 PM,7:30 PM,,False,IND,BOS,2027-01-21 01:30:00
+627,Wed,2027-01-20,Toronto,at,New York,7:30 PM,7:30 PM,,False,TOR,NYK,2027-01-21 01:30:00
+628,Wed,2027-01-20,Houston,at,Minnesota,7:00 PM,8:00 PM,,False,HOU,MIN,2027-01-21 02:00:00
+629,Wed,2027-01-20,Oklahoma City,at,New Orleans,7:00 PM,8:00 PM,,False,OKC,NOP,2027-01-21 02:00:00
+630,Wed,2027-01-20,Memphis,at,Phoenix,7:00 PM,9:00 PM,,False,MEM,PHX,2027-01-21 03:00:00
+631,Wed,2027-01-20,LA Clippers,at,Utah,7:00 PM,9:00 PM,,False,LAC,UTA,2027-01-21 03:00:00
+632,Wed,2027-01-20,Miami,at,San Antonio,8:30 PM,9:30 PM,ESPN,False,MIA,SAS,2027-01-21 03:30:00
+633,Wed,2027-01-20,Milwaukee,at,Sacramento,7:00 PM,10:00 PM,,False,MIL,SAC,2027-01-21 04:00:00
+634,Thu,2027-01-21,Philadelphia,at,Boston,7:30 PM,7:30 PM,Prime     R,False,PHI,BOS,2027-01-22 01:30:00
+635,Thu,2027-01-21,Cleveland,at,Brooklyn,7:30 PM,7:30 PM,,False,CLE,BKN,2027-01-22 01:30:00
+636,Thu,2027-01-21,Washington,at,Denver,7:00 PM,9:00 PM,,False,WAS,DEN,2027-01-22 03:00:00
+637,Thu,2027-01-21,LA Lakers,at,Golden State,7:00 PM,10:00 PM,Prime,False,LAL,GSW,2027-01-22 04:00:00
+638,Fri,2027-01-22,New York,at,Atlanta,7:00 PM,7:00 PM,ESPN,False,NYK,ATL,2027-01-23 01:00:00
+639,Fri,2027-01-22,Houston,at,Charlotte,7:00 PM,7:00 PM,,False,HOU,CHA,2027-01-23 01:00:00
+640,Fri,2027-01-22,Portland,at,Orlando,7:00 PM,7:00 PM,,False,POR,ORL,2027-01-23 01:00:00
+641,Fri,2027-01-22,Indiana,at,Detroit,7:30 PM,7:30 PM,,False,IND,DET,2027-01-23 01:30:00
+642,Fri,2027-01-22,Dallas,at,New Orleans,7:00 PM,8:00 PM,,False,DAL,NOP,2027-01-23 02:00:00
+643,Fri,2027-01-22,Memphis,at,Oklahoma City,7:00 PM,8:00 PM,,False,MEM,OKC,2027-01-23 02:00:00
+644,Fri,2027-01-22,Utah,at,Phoenix,7:00 PM,9:00 PM,,False,UTA,PHX,2027-01-23 03:00:00
+645,Fri,2027-01-22,Minnesota,at,San Antonio,8:30 PM,9:30 PM,ESPN,False,MIN,SAS,2027-01-23 03:30:00
+646,Fri,2027-01-22,Milwaukee,at,Golden State,7:00 PM,10:00 PM,,False,MIL,GSW,2027-01-23 04:00:00
+647,Fri,2027-01-22,Sacramento,at,LA Lakers,7:00 PM,10:00 PM,,False,SAC,LAL,2027-01-23 04:00:00
+648,Fri,2027-01-22,Washington,at,LA Clippers,7:30 PM,10:30 PM,,False,WAS,LAC,2027-01-23 04:30:00
+649,Sat,2027-01-23,Philadelphia,at,Chicago,4:00 PM,5:00 PM,,False,PHI,CHI,2027-01-23 23:00:00
+650,Sat,2027-01-23,Toronto,at,Brooklyn,6:00 PM,6:00 PM,,False,TOR,BKN,2027-01-24 00:00:00
+651,Sat,2027-01-23,Charlotte,at,Boston,7:00 PM,7:00 PM,,False,CHA,BOS,2027-01-24 01:00:00
+652,Sat,2027-01-23,Atlanta,at,Miami,8:00 PM,8:00 PM,,False,ATL,MIA,2027-01-24 02:00:00
+653,Sat,2027-01-23,Cleveland,at,Dallas,7:00 PM,8:00 PM,,False,CLE,DAL,2027-01-24 02:00:00
+654,Sat,2027-01-23,Milwaukee,at,Denver,7:00 PM,9:00 PM,,False,MIL,DEN,2027-01-24 03:00:00
+655,Sun,2027-01-24,Portland,at,San Antonio,2:30 PM,3:30 PM,,False,POR,SAS,2027-01-24 21:30:00
+656,Sun,2027-01-24,Utah,at,Phoenix,2:00 PM,4:00 PM,,False,UTA,PHX,2027-01-24 22:00:00
+657,Sun,2027-01-24,Washington,at,LA Lakers,1:00 PM,4:00 PM,,False,WAS,LAL,2027-01-24 22:00:00
+658,Sun,2027-01-24,Minnesota,at,Detroit,6:00 PM,6:00 PM,,False,MIN,DET,2027-01-25 00:00:00
+659,Sun,2027-01-24,Houston,at,Orlando,6:00 PM,6:00 PM,,False,HOU,ORL,2027-01-25 00:00:00
+660,Sun,2027-01-24,LA Clippers,at,New York,7:00 PM,7:00 PM,,False,LAC,NYK,2027-01-25 01:00:00
+661,Sun,2027-01-24,Oklahoma City,at,Golden State,5:30 PM,8:30 PM,NBC/PCK/TELE,False,OKC,GSW,2027-01-25 02:30:00
+662,Mon,2027-01-25,Toronto,at,Boston,7:00 PM,7:00 PM,PCK/NBCSN,False,TOR,BOS,2027-01-26 01:00:00
+663,Mon,2027-01-25,Orlando,at,Charlotte,7:00 PM,7:00 PM,,False,ORL,CHA,2027-01-26 01:00:00
+664,Mon,2027-01-25,LA Clippers,at,Philadelphia,7:00 PM,7:00 PM,,False,LAC,PHI,2027-01-26 01:00:00
+665,Mon,2027-01-25,Miami,at,Brooklyn,7:30 PM,7:30 PM,,False,MIA,BKN,2027-01-26 01:30:00
+666,Mon,2027-01-25,Dallas,at,Chicago,7:00 PM,8:00 PM,,False,DAL,CHI,2027-01-26 02:00:00
+667,Mon,2027-01-25,Minnesota,at,Memphis,7:00 PM,8:00 PM,,False,MIN,MEM,2027-01-26 02:00:00
+668,Mon,2027-01-25,Cleveland,at,New Orleans,7:00 PM,8:00 PM,,False,CLE,NOP,2027-01-26 02:00:00
+669,Mon,2027-01-25,Sacramento,at,Denver,7:30 PM,9:30 PM,PCK/NBCSN,False,SAC,DEN,2027-01-26 03:30:00
+670,Tue,2027-01-26,Atlanta,at,Detroit,7:00 PM,7:00 PM,,False,ATL,DET,2027-01-27 01:00:00
+671,Tue,2027-01-26,Chicago,at,Indiana,7:00 PM,7:00 PM,,False,CHI,IND,2027-01-27 01:00:00
+672,Tue,2027-01-26,Phoenix,at,New York,7:30 PM,7:30 PM,,False,PHX,NYK,2027-01-27 01:30:00
+673,Tue,2027-01-26,Houston,at,San Antonio,7:00 PM,8:00 PM,NBC/PCK,False,HOU,SAS,2027-01-27 02:00:00
+674,Tue,2027-01-26,Milwaukee,at,Utah,7:00 PM,9:00 PM,,False,MIL,UTA,2027-01-27 03:00:00
+675,Tue,2027-01-26,Washington,at,Portland,7:00 PM,10:00 PM,,False,WAS,POR,2027-01-27 04:00:00
+676,Tue,2027-01-26,Oklahoma City,at,LA Lakers,8:00 PM,11:00 PM,NBC/PCK,False,OKC,LAL,2027-01-27 05:00:00
+677,Wed,2027-01-27,Detroit,at,Cleveland,7:00 PM,7:00 PM,ESPN,False,DET,CLE,2027-01-28 01:00:00
+678,Wed,2027-01-27,Sacramento,at,Philadelphia,7:00 PM,7:00 PM,,False,SAC,PHI,2027-01-28 01:00:00
+679,Wed,2027-01-27,LA Clippers,at,Boston,7:30 PM,7:30 PM,,False,LAC,BOS,2027-01-28 01:30:00
+680,Wed,2027-01-27,Phoenix,at,Brooklyn,7:30 PM,7:30 PM,,False,PHX,BKN,2027-01-28 01:30:00
+681,Wed,2027-01-27,Dallas,at,Toronto,7:30 PM,7:30 PM,,False,DAL,TOR,2027-01-28 01:30:00
+682,Wed,2027-01-27,Charlotte,at,San Antonio,7:00 PM,8:00 PM,,False,CHA,SAS,2027-01-28 02:00:00
+683,Wed,2027-01-27,New Orleans,at,Houston,7:30 PM,8:30 PM,,False,NOP,HOU,2027-01-28 02:30:00
+684,Wed,2027-01-27,Denver,at,Minnesota,8:30 PM,9:30 PM,ESPN,False,DEN,MIN,2027-01-28 03:30:00
+685,Wed,2027-01-27,Golden State,at,Portland,7:00 PM,10:00 PM,,False,GSW,POR,2027-01-28 04:00:00
+686,Thu,2027-01-28,LA Lakers,at,Indiana,7:00 PM,7:00 PM,,False,LAL,IND,2027-01-29 01:00:00
+687,Thu,2027-01-28,Atlanta,at,New York,7:00 PM,7:00 PM,Prime,False,ATL,NYK,2027-01-29 01:00:00
+688,Thu,2027-01-28,Chicago,at,Orlando,7:00 PM,7:00 PM,,False,CHI,ORL,2027-01-29 01:00:00
+689,Thu,2027-01-28,Sacramento,at,Washington,7:00 PM,7:00 PM,,False,SAC,WAS,2027-01-29 01:00:00
+690,Thu,2027-01-28,Philadelphia,at,New Orleans,7:00 PM,8:00 PM,,False,PHI,NOP,2027-01-29 02:00:00
+691,Thu,2027-01-28,Memphis,at,Oklahoma City,7:00 PM,8:00 PM,,False,MEM,OKC,2027-01-29 02:00:00
+692,Thu,2027-01-28,Golden State,at,Utah,7:00 PM,9:00 PM,,False,GSW,UTA,2027-01-29 03:00:00
+693,Thu,2027-01-28,Miami,at,Milwaukee,8:30 PM,9:30 PM,Prime    R,False,MIA,MIL,2027-01-29 03:30:00
+694,Fri,2027-01-29,Cleveland,at,Toronto,7:00 PM,7:00 PM,ESPN,False,CLE,TOR,2027-01-30 01:00:00
+695,Fri,2027-01-29,Phoenix,at,Boston,7:30 PM,7:30 PM,,False,PHX,BOS,2027-01-30 01:30:00
+696,Fri,2027-01-29,LA Clippers,at,Brooklyn,7:30 PM,7:30 PM,,False,LAC,BKN,2027-01-30 01:30:00
+697,Fri,2027-01-29,Detroit,at,Dallas,7:00 PM,8:00 PM,,False,DET,DAL,2027-01-30 02:00:00
+698,Fri,2027-01-29,Orlando,at,Houston,7:30 PM,8:30 PM,,False,ORL,HOU,2027-01-30 02:30:00
+699,Fri,2027-01-29,Charlotte,at,Minnesota,8:30 PM,9:30 PM,ESPN,False,CHA,MIN,2027-01-30 03:30:00
+700,Sat,2027-01-30,Philadelphia,at,Miami,12:30 PM,12:30 PM,ABC,False,PHI,MIA,2027-01-30 18:30:00
+701,Sat,2027-01-30,Denver,at,Oklahoma City,2:00 PM,3:00 PM,ABC,False,DEN,OKC,2027-01-30 21:00:00
+702,Sat,2027-01-30,San Antonio,at,Golden State,2:30 PM,5:30 PM,ABC,False,SAS,GSW,2027-01-30 23:30:00
+703,Sat,2027-01-30,Washington,at,Indiana,7:00 PM,7:00 PM,,False,WAS,IND,2027-01-31 01:00:00
+704,Sat,2027-01-30,New Orleans,at,Cleveland,7:30 PM,7:30 PM,,False,NOP,CLE,2027-01-31 01:30:00
+705,Sat,2027-01-30,Atlanta,at,Milwaukee,7:00 PM,8:00 PM,,False,ATL,MIL,2027-01-31 02:00:00
+706,Sat,2027-01-30,LA Lakers,at,New York,8:30 PM,8:30 PM,ABC     R,False,LAL,NYK,2027-01-31 02:30:00
+707,Sat,2027-01-30,Memphis,at,Utah,7:30 PM,9:30 PM,,False,MEM,UTA,2027-01-31 03:30:00
+708,Sun,2027-01-31,Sacramento,at,Detroit,3:00 PM,3:00 PM,,False,SAC,DET,2027-01-31 21:00:00
+709,Sun,2027-01-31,Brooklyn,at,Orlando,6:00 PM,6:00 PM,,False,BKN,ORL,2027-02-01 00:00:00
+710,Sun,2027-01-31,Boston,at,Toronto,6:00 PM,6:00 PM,,False,BOS,TOR,2027-02-01 00:00:00
+711,Sun,2027-01-31,Phoenix,at,Minnesota,5:00 PM,6:00 PM,,False,PHX,MIN,2027-02-01 00:00:00
+712,Sun,2027-01-31,Chicago,at,Oklahoma City,5:00 PM,6:00 PM,,False,CHI,OKC,2027-02-01 00:00:00
+713,Sun,2027-01-31,LA Lakers,at,Charlotte,7:00 PM,7:00 PM,,False,LAL,CHA,2027-02-01 01:00:00
+714,Sun,2027-01-31,Portland,at,Denver,6:00 PM,8:00 PM,,False,POR,DEN,2027-02-01 02:00:00
+715,Sun,2027-01-31,Houston,at,Dallas,7:30 PM,8:30 PM,NBC/PCK/TELE,False,HOU,DAL,2027-02-01 02:30:00
+716,Mon,2027-02-01,Washington,at,Atlanta,7:00 PM,7:00 PM,,False,WAS,ATL,2027-02-02 01:00:00
+717,Mon,2027-02-01,New Orleans,at,Philadelphia,7:00 PM,7:00 PM,,False,NOP,PHI,2027-02-02 01:00:00
+718,Mon,2027-02-01,New York,at,Brooklyn,7:30 PM,7:30 PM,,False,NYK,BKN,2027-02-02 01:30:00
+719,Mon,2027-02-01,Miami,at,Indiana,7:30 PM,7:30 PM,PCK/NBCSN,False,MIA,IND,2027-02-02 01:30:00
+720,Mon,2027-02-01,Memphis,at,Milwaukee,7:00 PM,8:00 PM,,False,MEM,MIL,2027-02-02 02:00:00
+721,Mon,2027-02-01,Cleveland,at,Utah,7:00 PM,9:00 PM,,False,CLE,UTA,2027-02-02 03:00:00
+722,Mon,2027-02-01,San Antonio,at,Golden State,7:00 PM,10:00 PM,PCK/NBCSN,False,SAS,GSW,2027-02-02 04:00:00
+723,Tue,2027-02-02,Chicago,at,Detroit,7:00 PM,7:00 PM,,False,CHI,DET,2027-02-03 01:00:00
+724,Tue,2027-02-02,New Orleans,at,Orlando,7:00 PM,7:00 PM,,False,NOP,ORL,2027-02-03 01:00:00
+725,Tue,2027-02-02,Charlotte,at,Miami,7:30 PM,7:30 PM,,False,CHA,MIA,2027-02-03 01:30:00
+726,Tue,2027-02-02,LA Lakers,at,Boston,8:00 PM,8:00 PM,NBC/PCK,False,LAL,BOS,2027-02-03 02:00:00
+727,Tue,2027-02-02,Toronto,at,Dallas,7:00 PM,8:00 PM,,False,TOR,DAL,2027-02-03 02:00:00
+728,Tue,2027-02-02,Oklahoma City,at,Denver,7:00 PM,9:00 PM,,False,OKC,DEN,2027-02-03 03:00:00
+729,Tue,2027-02-02,San Antonio,at,LA Clippers,7:30 PM,10:30 PM,,False,SAS,LAC,2027-02-03 04:30:00
+730,Tue,2027-02-02,Minnesota,at,Portland,8:00 PM,11:00 PM,NBC/PCK,False,MIN,POR,2027-02-03 05:00:00
+731,Wed,2027-02-03,New York,at,Detroit,7:00 PM,7:00 PM,ESPN,False,NYK,DET,2027-02-04 01:00:00
+732,Wed,2027-02-03,Atlanta,at,Indiana,7:00 PM,7:00 PM,,False,ATL,IND,2027-02-04 01:00:00
+733,Wed,2027-02-03,Philadelphia,at,Memphis,7:00 PM,8:00 PM,,False,PHI,MEM,2027-02-04 02:00:00
+734,Wed,2027-02-03,Cleveland,at,Phoenix,7:00 PM,9:00 PM,,False,CLE,PHX,2027-02-04 03:00:00
+735,Wed,2027-02-03,Utah,at,Houston,8:30 PM,9:30 PM,ESPN,False,UTA,HOU,2027-02-04 03:30:00
+736,Wed,2027-02-03,Golden State,at,LA Clippers,7:30 PM,10:30 PM,,False,GSW,LAC,2027-02-04 04:30:00
+737,Thu,2027-02-04,New Orleans,at,Washington,7:00 PM,7:00 PM,,False,NOP,WAS,2027-02-05 01:00:00
+738,Thu,2027-02-04,LA Lakers,at,Brooklyn,7:30 PM,7:30 PM,,False,LAL,BKN,2027-02-05 01:30:00
+739,Thu,2027-02-04,Boston,at,Charlotte,7:30 PM,7:30 PM,Prime,False,BOS,CHA,2027-02-05 01:30:00
+740,Thu,2027-02-04,Milwaukee,at,Miami,7:30 PM,7:30 PM,,False,MIL,MIA,2027-02-05 01:30:00
+741,Thu,2027-02-04,Toronto,at,New York,7:30 PM,7:30 PM,,False,TOR,NYK,2027-02-05 01:30:00
+742,Thu,2027-02-04,Oklahoma City,at,Chicago,7:00 PM,8:00 PM,,False,OKC,CHI,2027-02-05 02:00:00
+743,Thu,2027-02-04,Orlando,at,San Antonio,7:00 PM,8:00 PM,,False,ORL,SAS,2027-02-05 02:00:00
+744,Thu,2027-02-04,Dallas,at,Denver,8:00 PM,10:00 PM,Prime,False,DAL,DEN,2027-02-05 04:00:00
+745,Thu,2027-02-04,Cleveland,at,Portland,7:00 PM,10:00 PM,,False,CLE,POR,2027-02-05 04:00:00
+746,Thu,2027-02-04,Minnesota,at,Sacramento,7:00 PM,10:00 PM,,False,MIN,SAC,2027-02-05 04:00:00
+747,Fri,2027-02-05,Boston,at,Atlanta,7:00 PM,7:00 PM,,False,BOS,ATL,2027-02-06 01:00:00
+748,Fri,2027-02-05,Golden State,at,Charlotte,7:00 PM,7:00 PM,,False,GSW,CHA,2027-02-06 01:00:00
+749,Fri,2027-02-05,Detroit,at,Philadelphia,7:00 PM,7:00 PM,Prime,False,DET,PHI,2027-02-06 01:00:00
+750,Fri,2027-02-05,LA Clippers,at,Denver,7:00 PM,9:00 PM,,False,LAC,DEN,2027-02-06 03:00:00
+751,Fri,2027-02-05,Houston,at,Phoenix,7:00 PM,9:00 PM,,False,HOU,PHX,2027-02-06 03:00:00
+752,Fri,2027-02-05,Indiana,at,Oklahoma City,8:30 PM,9:30 PM,Prime,False,IND,OKC,2027-02-06 03:30:00
+753,Sat,2027-02-06,Utah,at,Dallas,2:00 PM,3:00 PM,,False,UTA,DAL,2027-02-06 21:00:00
+754,Sat,2027-02-06,Miami,at,Minnesota,2:00 PM,3:00 PM,Prime,False,MIA,MIN,2027-02-06 21:00:00
+755,Sat,2027-02-06,Portland,at,Memphis,4:30 PM,5:30 PM,Prime,False,POR,MEM,2027-02-06 23:30:00
+756,Sat,2027-02-06,Washington,at,Brooklyn,6:00 PM,6:00 PM,,False,WAS,BKN,2027-02-07 00:00:00
+757,Sat,2027-02-06,Orlando,at,Cleveland,7:30 PM,7:30 PM,,False,ORL,CLE,2027-02-07 01:30:00
+758,Sat,2027-02-06,Milwaukee,at,Toronto,7:30 PM,7:30 PM,,False,MIL,TOR,2027-02-07 01:30:00
+759,Sat,2027-02-06,New Orleans,at,Chicago,7:00 PM,8:00 PM,,False,NOP,CHI,2027-02-07 02:00:00
+760,Sat,2027-02-06,LA Lakers,at,San Antonio,7:30 PM,8:30 PM,ABC     R,False,LAL,SAS,2027-02-07 02:30:00
+761,Sat,2027-02-06,Phoenix,at,Sacramento,7:00 PM,10:00 PM,,False,PHX,SAC,2027-02-07 04:00:00
+762,Sun,2027-02-07,Denver,at,Atlanta,3:00 PM,3:00 PM,,False,DEN,ATL,2027-02-07 21:00:00
+763,Sun,2027-02-07,Golden State,at,Detroit,3:00 PM,3:00 PM,,False,GSW,DET,2027-02-07 21:00:00
+764,Sun,2027-02-07,Utah,at,Minnesota,2:30 PM,3:30 PM,,False,UTA,MIN,2027-02-07 21:30:00
+765,Sun,2027-02-07,LA Clippers,at,Dallas,3:30 PM,4:30 PM,,False,LAC,DAL,2027-02-07 22:30:00
+766,Sun,2027-02-07,Charlotte,at,Toronto,6:00 PM,6:00 PM,,False,CHA,TOR,2027-02-08 00:00:00
+767,Sun,2027-02-07,Boston,at,Philadelphia,7:00 PM,7:00 PM,NBC/PCK/TELE R,False,BOS,PHI,2027-02-08 01:00:00
+768,Sun,2027-02-07,New York,at,Oklahoma City,8:30 PM,9:30 PM,NBC/PCK,False,NYK,OKC,2027-02-08 03:30:00
+769,Sun,2027-02-07,Houston,at,Sacramento,7:30 PM,10:30 PM,,False,HOU,SAC,2027-02-08 04:30:00
+770,Mon,2027-02-08,Miami,at,Atlanta,7:00 PM,7:00 PM,PCK/NBCSN,False,MIA,ATL,2027-02-09 01:00:00
+771,Mon,2027-02-08,New Orleans,at,Indiana,7:00 PM,7:00 PM,,False,NOP,IND,2027-02-09 01:00:00
+772,Mon,2027-02-08,Brooklyn,at,Philadelphia,7:00 PM,7:00 PM,,False,BKN,PHI,2027-02-09 01:00:00
+773,Mon,2027-02-08,Chicago,at,Washington,7:00 PM,7:00 PM,,False,CHI,WAS,2027-02-09 01:00:00
+774,Mon,2027-02-08,Portland,at,Memphis,7:00 PM,8:00 PM,,False,POR,MEM,2027-02-09 02:00:00
+775,Mon,2027-02-08,Orlando,at,Milwaukee,7:00 PM,8:00 PM,,False,ORL,MIL,2027-02-09 02:00:00
+776,Mon,2027-02-08,LA Lakers,at,Phoenix,7:30 PM,9:30 PM,PCK/NBCSN,False,LAL,PHX,2027-02-09 03:30:00
+777,Tue,2027-02-09,Toronto,at,Cleveland,7:00 PM,7:00 PM,,False,TOR,CLE,2027-02-10 01:00:00
+778,Tue,2027-02-09,Denver,at,Boston,7:30 PM,7:30 PM,,False,DEN,BOS,2027-02-10 01:30:00
+779,Tue,2027-02-09,Minnesota,at,Brooklyn,7:30 PM,7:30 PM,,False,MIN,BKN,2027-02-10 01:30:00
+780,Tue,2027-02-09,Charlotte,at,New York,7:30 PM,7:30 PM,,False,CHA,NYK,2027-02-10 01:30:00
+781,Tue,2027-02-09,Golden State,at,Chicago,7:00 PM,8:00 PM,,False,GSW,CHI,2027-02-10 02:00:00
+782,Tue,2027-02-09,San Antonio,at,Dallas,7:00 PM,8:00 PM,NBC/PCK,False,SAS,DAL,2027-02-10 02:00:00
+783,Tue,2027-02-09,Sacramento,at,Milwaukee,7:00 PM,8:00 PM,,False,SAC,MIL,2027-02-10 02:00:00
+784,Tue,2027-02-09,Portland,at,Oklahoma City,7:00 PM,8:00 PM,,False,POR,OKC,2027-02-10 02:00:00
+785,Tue,2027-02-09,Houston,at,Utah,8:00 PM,10:00 PM,NBC/PCK,False,HOU,UTA,2027-02-10 04:00:00
+786,Tue,2027-02-09,Detroit,at,LA Clippers,7:30 PM,10:30 PM,,False,DET,LAC,2027-02-10 04:30:00
+787,Wed,2027-02-10,New Orleans,at,Atlanta,7:00 PM,7:00 PM,,False,NOP,ATL,2027-02-11 01:00:00
+788,Wed,2027-02-10,Cleveland,at,Indiana,7:00 PM,7:00 PM,,False,CLE,IND,2027-02-11 01:00:00
+789,Wed,2027-02-10,Miami,at,Washington,7:00 PM,7:00 PM,,False,MIA,WAS,2027-02-11 01:00:00
+790,Wed,2027-02-10,Golden State,at,Boston,7:30 PM,7:30 PM,ESPN,False,GSW,BOS,2027-02-11 01:30:00
+791,Wed,2027-02-10,Orlando,at,Memphis,7:00 PM,8:00 PM,,False,ORL,MEM,2027-02-11 02:00:00
+792,Wed,2027-02-10,Detroit,at,Phoenix,7:00 PM,9:00 PM,,False,DET,PHX,2027-02-11 03:00:00
+793,Wed,2027-02-10,LA Clippers,at,LA Lakers,7:00 PM,10:00 PM,ESPN,False,LAC,LAL,2027-02-11 04:00:00
+794,Thu,2027-02-11,Milwaukee,at,Charlotte,7:00 PM,7:00 PM,,False,MIL,CHA,2027-02-12 01:00:00
+795,Thu,2027-02-11,Utah,at,Indiana,7:00 PM,7:00 PM,,False,UTA,IND,2027-02-12 01:00:00
+796,Thu,2027-02-11,New York,at,Philadelphia,7:00 PM,7:00 PM,Prime,False,NYK,PHI,2027-02-12 01:00:00
+797,Thu,2027-02-11,Portland,at,Dallas,7:00 PM,8:00 PM,,False,POR,DAL,2027-02-12 02:00:00
+798,Thu,2027-02-11,Sacramento,at,Houston,7:30 PM,8:30 PM,,False,SAC,HOU,2027-02-12 02:30:00
+799,Thu,2027-02-11,Chicago,at,Denver,7:00 PM,9:00 PM,,False,CHI,DEN,2027-02-12 03:00:00
+800,Thu,2027-02-11,San Antonio,at,Oklahoma City,8:30 PM,9:30 PM,Prime    R,False,SAS,OKC,2027-02-12 03:30:00
+801,Fri,2027-02-12,Phoenix,at,Atlanta,7:00 PM,7:00 PM,,False,PHX,ATL,2027-02-13 01:00:00
+802,Fri,2027-02-12,Miami,at,Orlando,7:00 PM,7:00 PM,,False,MIA,ORL,2027-02-13 01:00:00
+803,Fri,2027-02-12,Brooklyn,at,Washington,7:00 PM,7:00 PM,,False,BKN,WAS,2027-02-13 01:00:00
+804,Fri,2027-02-12,Cleveland,at,Toronto,7:30 PM,7:30 PM,,False,CLE,TOR,2027-02-13 01:30:00
+805,Fri,2027-02-12,Minnesota,at,Boston,8:00 PM,8:00 PM,Prime,False,MIN,BOS,2027-02-13 02:00:00
+806,Fri,2027-02-12,LA Clippers,at,Memphis,7:00 PM,8:00 PM,,False,LAC,MEM,2027-02-13 02:00:00
+807,Fri,2027-02-12,Houston,at,New Orleans,7:00 PM,8:00 PM,,False,HOU,NOP,2027-02-13 02:00:00
+808,Fri,2027-02-12,Denver,at,LA Lakers,7:30 PM,10:30 PM,ESPN,False,DEN,LAL,2027-02-13 04:30:00
+809,Sat,2027-02-13,Sacramento,at,Indiana,2:00 PM,2:00 PM,,False,SAC,IND,2027-02-13 20:00:00
+810,Sat,2027-02-13,Dallas,at,Charlotte,3:00 PM,3:00 PM,Prime,False,DAL,CHA,2027-02-13 21:00:00
+811,Sat,2027-02-13,Detroit,at,Portland,12:30 PM,3:30 PM,,False,DET,POR,2027-02-13 21:30:00
+812,Sat,2027-02-13,Philadelphia,at,Oklahoma City,4:30 PM,5:30 PM,Prime,False,PHI,OKC,2027-02-13 23:30:00
+813,Sat,2027-02-13,San Antonio,at,Orlando,7:00 PM,7:00 PM,,False,SAS,ORL,2027-02-14 01:00:00
+814,Sat,2027-02-13,Milwaukee,at,Washington,7:00 PM,7:00 PM,,False,MIL,WAS,2027-02-14 01:00:00
+815,Sat,2027-02-13,Golden State,at,New York,8:30 PM,8:30 PM,ABC       R,False,GSW,NYK,2027-02-14 02:30:00
+816,Sun,2027-02-14,Sacramento,at,Atlanta,1:00 PM,1:00 PM,,False,SAC,ATL,2027-02-14 19:00:00
+817,Sun,2027-02-14,Toronto,at,Boston,1:00 PM,1:00 PM,,False,TOR,BOS,2027-02-14 19:00:00
+818,Sun,2027-02-14,Phoenix,at,Cleveland,1:00 PM,1:00 PM,,False,PHX,CLE,2027-02-14 19:00:00
+819,Sun,2027-02-14,Brooklyn,at,Miami,1:00 PM,1:00 PM,,False,BKN,MIA,2027-02-14 19:00:00
+820,Sun,2027-02-14,Denver,at,Houston,1:00 PM,2:00 PM,,False,DEN,HOU,2027-02-14 20:00:00
+821,Sun,2027-02-14,LA Clippers,at,New Orleans,1:00 PM,2:00 PM,,False,LAC,NOP,2027-02-14 20:00:00
+822,Sun,2027-02-14,Chicago,at,Portland,12:30 PM,3:30 PM,,False,CHI,POR,2027-02-14 21:30:00
+81,Mon,2027-02-15,Minnesota,at,Charlotte,12:00 PM,12:00 PM,NBC/PCK,False,MIN,CHA,2027-02-15 18:00:00
+82,Mon,2027-02-15,Philadelphia,at,Dallas,1:30 PM,2:30 PM,NBC/PCK,False,PHI,DAL,2027-02-15 20:30:00
+83,Mon,2027-02-15,San Antonio,at,Miami,5:00 PM,5:00 PM,NBC/PCK,False,SAS,MIA,2027-02-15 23:00:00
+823,Mon,2027-02-15,Phoenix,at,Washington,7:00 PM,7:00 PM,,False,PHX,WAS,2027-02-16 01:00:00
+84,Mon,2027-02-15,Indiana,at,Golden State,4:30 PM,7:30 PM,PCK/NBCSN,False,IND,GSW,2027-02-16 01:30:00
+824,Mon,2027-02-15,New York,at,Memphis,7:00 PM,8:00 PM,,False,NYK,MEM,2027-02-16 02:00:00
+825,Mon,2027-02-15,Orlando,at,Oklahoma City,7:00 PM,8:00 PM,,False,ORL,OKC,2027-02-16 02:00:00
+826,Mon,2027-02-15,Detroit,at,Utah,7:00 PM,9:00 PM,,False,DET,UTA,2027-02-16 03:00:00
+827,Tue,2027-02-16,Milwaukee,at,Cleveland,7:00 PM,7:00 PM,,False,MIL,CLE,2027-02-17 01:00:00
+828,Tue,2027-02-16,Toronto,at,Atlanta,8:00 PM,8:00 PM,NBC/PCK,False,TOR,ATL,2027-02-17 02:00:00
+829,Tue,2027-02-16,Chicago,at,LA Lakers,7:00 PM,10:00 PM,,False,CHI,LAL,2027-02-17 04:00:00
+830,Tue,2027-02-16,New Orleans,at,Portland,7:00 PM,10:00 PM,,False,NOP,POR,2027-02-17 04:00:00
+831,Tue,2027-02-16,Houston,at,LA Clippers,8:00 PM,11:00 PM,NBC/PCK,False,HOU,LAC,2027-02-17 05:00:00
+832,Wed,2027-02-17,Toronto,at,Charlotte,7:00 PM,7:00 PM,,False,TOR,CHA,2027-02-18 01:00:00
+833,Wed,2027-02-17,Milwaukee,at,Cleveland,7:00 PM,7:00 PM,,False,MIL,CLE,2027-02-18 01:00:00
+834,Wed,2027-02-17,New York,at,Detroit,7:00 PM,7:00 PM,ESPN,False,NYK,DET,2027-02-18 01:00:00
+835,Wed,2027-02-17,Dallas,at,Orlando,7:00 PM,7:00 PM,,False,DAL,ORL,2027-02-18 01:00:00
+836,Wed,2027-02-17,Phoenix,at,Philadelphia,7:00 PM,7:00 PM,,False,PHX,PHI,2027-02-18 01:00:00
+837,Wed,2027-02-17,Miami,at,Washington,7:00 PM,7:00 PM,,False,MIA,WAS,2027-02-18 01:00:00
+838,Wed,2027-02-17,Atlanta,at,Brooklyn,7:30 PM,7:30 PM,,False,ATL,BKN,2027-02-18 01:30:00
+839,Wed,2027-02-17,San Antonio,at,Memphis,7:00 PM,8:00 PM,,False,SAS,MEM,2027-02-18 02:00:00
+840,Wed,2027-02-17,Utah,at,Denver,7:00 PM,9:00 PM,,False,UTA,DEN,2027-02-18 03:00:00
+841,Wed,2027-02-17,Boston,at,Oklahoma City,8:30 PM,9:30 PM,ESPN,False,BOS,OKC,2027-02-18 03:30:00
+842,Wed,2027-02-17,New Orleans,at,Golden State,7:00 PM,10:00 PM,,False,NOP,GSW,2027-02-18 04:00:00
+843,Wed,2027-02-17,Indiana,at,Sacramento,7:00 PM,10:00 PM,,False,IND,SAC,2027-02-18 04:00:00
+844,Wed,2027-02-17,Chicago,at,LA Clippers,7:30 PM,10:30 PM,,False,CHI,LAC,2027-02-18 04:30:00
+845,Thu,2027-02-18,San Antonio,at,Minnesota,6:30 PM,7:30 PM,Prime,False,SAS,MIN,2027-02-19 01:30:00
+846,Thu,2027-02-18,Boston,at,Memphis,7:00 PM,8:00 PM,,False,BOS,MEM,2027-02-19 02:00:00
+847,Thu,2027-02-18,Houston,at,LA Lakers,7:00 PM,10:00 PM,Prime,False,HOU,LAL,2027-02-19 04:00:00
+848,Thu,2027-02-18,Indiana,at,Portland,7:00 PM,10:00 PM,,False,IND,POR,2027-02-19 04:00:00
+849,Thu,2027-02-25,Sacramento,at,Cleveland,7:00 PM,7:00 PM,,False,SAC,CLE,2027-02-26 01:00:00
+850,Thu,2027-02-25,Miami,at,Detroit,7:00 PM,7:00 PM,,False,MIA,DET,2027-02-26 01:00:00
+851,Thu,2027-02-25,Charlotte,at,Orlando,7:00 PM,7:00 PM,,False,CHA,ORL,2027-02-26 01:00:00
+852,Thu,2027-02-25,Philadelphia,at,Brooklyn,7:30 PM,7:30 PM,,False,PHI,BKN,2027-02-26 01:30:00
+853,Thu,2027-02-25,Oklahoma City,at,New York,7:30 PM,7:30 PM,Prime,False,OKC,NYK,2027-02-26 01:30:00
+854,Thu,2027-02-25,Atlanta,at,Chicago,7:00 PM,8:00 PM,,False,ATL,CHI,2027-02-26 02:00:00
+855,Thu,2027-02-25,Washington,at,Milwaukee,7:00 PM,8:00 PM,,False,WAS,MIL,2027-02-26 02:00:00
+856,Thu,2027-02-25,Phoenix,at,New Orleans,7:00 PM,8:00 PM,,False,PHX,NOP,2027-02-26 02:00:00
+857,Thu,2027-02-25,Dallas,at,Golden State,7:00 PM,10:00 PM,Prime,False,DAL,GSW,2027-02-26 04:00:00
+858,Thu,2027-02-25,Utah,at,LA Clippers,7:30 PM,10:30 PM,,False,UTA,LAC,2027-02-26 04:30:00
+859,Fri,2027-02-26,Cleveland,at,Boston,7:30 PM,7:30 PM,ESPN,False,CLE,BOS,2027-02-27 01:30:00
+860,Fri,2027-02-26,Atlanta,at,Toronto,7:30 PM,7:30 PM,,False,ATL,TOR,2027-02-27 01:30:00
+861,Fri,2027-02-26,Indiana,at,Minnesota,7:00 PM,8:00 PM,,False,IND,MIN,2027-02-27 02:00:00
+862,Fri,2027-02-26,Memphis,at,San Antonio,7:00 PM,8:00 PM,A,False,MEM,SAS,2027-02-27 02:00:00
+863,Fri,2027-02-26,Charlotte,at,Houston,7:30 PM,8:30 PM,,False,CHA,HOU,2027-02-27 02:30:00
+864,Fri,2027-02-26,LA Lakers,at,Denver,8:00 PM,10:00 PM,ESPN,False,LAL,DEN,2027-02-27 04:00:00
+865,Fri,2027-02-26,Dallas,at,Portland,7:00 PM,10:00 PM,,False,DAL,POR,2027-02-27 04:00:00
+866,Sat,2027-02-27,Washington,at,Utah,1:00 PM,3:00 PM,Prime,False,WAS,UTA,2027-02-27 21:00:00
+867,Sat,2027-02-27,Oklahoma City,at,Detroit,5:30 PM,5:30 PM,Prime,False,OKC,DET,2027-02-27 23:30:00
+868,Sat,2027-02-27,Brooklyn,at,Chicago,7:00 PM,8:00 PM,,False,BKN,CHI,2027-02-28 02:00:00
+869,Sat,2027-02-27,Sacramento,at,Memphis,7:00 PM,8:00 PM,,False,SAC,MEM,2027-02-28 02:00:00
+870,Sat,2027-02-27,Philadelphia,at,New York,8:30 PM,8:30 PM,ABC     R,False,PHI,NYK,2027-02-28 02:30:00
+871,Sat,2027-02-27,New Orleans,at,Phoenix,7:00 PM,9:00 PM,,False,NOP,PHX,2027-02-28 03:00:00
+872,Sun,2027-02-28,Denver,at,San Antonio,12:00 PM,1:00 PM,ABC         A,False,DEN,SAS,2027-02-28 19:00:00
+873,Sun,2027-02-28,LA Lakers,at,Dallas,2:30 PM,3:30 PM,ABC     R,False,LAL,DAL,2027-02-28 21:30:00
+874,Sun,2027-02-28,Toronto,at,Indiana,4:00 PM,4:00 PM,,False,TOR,IND,2027-02-28 22:00:00
+875,Sun,2027-02-28,Atlanta,at,Orlando,4:30 PM,4:30 PM,,False,ATL,ORL,2027-02-28 22:30:00
+876,Sun,2027-02-28,Sacramento,at,Charlotte,7:00 PM,7:00 PM,,False,SAC,CHA,2027-03-01 01:00:00
+877,Sun,2027-02-28,Boston,at,Minnesota,6:00 PM,7:00 PM,NBC/PCK,False,BOS,MIN,2027-03-01 01:00:00
+878,Sun,2027-02-28,Milwaukee,at,New York,7:30 PM,7:30 PM,,False,MIL,NYK,2027-03-01 01:30:00
+879,Sun,2027-02-28,Miami,at,Houston,8:30 PM,9:30 PM,NBC/PCK/TELE,False,MIA,HOU,2027-03-01 03:30:00
+880,Sun,2027-02-28,Portland,at,LA Clippers,7:30 PM,10:30 PM,,False,POR,LAC,2027-03-01 04:30:00
+881,Mon,2027-03-01,Philadelphia,at,Cleveland,7:00 PM,7:00 PM,PCK/NBCSN,False,PHI,CLE,2027-03-02 01:00:00
+882,Mon,2027-03-01,Chicago,at,Detroit,7:00 PM,7:00 PM,,False,CHI,DET,2027-03-02 01:00:00
+883,Mon,2027-03-01,Utah,at,New Orleans,7:00 PM,8:00 PM,,False,UTA,NOP,2027-03-02 02:00:00
+884,Mon,2027-03-01,Golden State,at,Houston,7:30 PM,8:30 PM,,False,GSW,HOU,2027-03-02 02:30:00
+885,Mon,2027-03-01,Brooklyn,at,Denver,7:00 PM,9:00 PM,,False,BKN,DEN,2027-03-02 03:00:00
+886,Mon,2027-03-01,Washington,at,Phoenix,7:30 PM,9:30 PM,PCK/NBCSN,False,WAS,PHX,2027-03-02 03:30:00
+887,Tue,2027-03-02,Boston,at,Indiana,7:00 PM,7:00 PM,,False,BOS,IND,2027-03-03 01:00:00
+888,Tue,2027-03-02,LA Lakers,at,Orlando,7:00 PM,7:00 PM,,False,LAL,ORL,2027-03-03 01:00:00
+889,Tue,2027-03-02,Toronto,at,Miami,7:30 PM,7:30 PM,,False,TOR,MIA,2027-03-03 01:30:00
+890,Tue,2027-03-02,Memphis,at,New York,7:30 PM,7:30 PM,,False,MEM,NYK,2027-03-03 01:30:00
+891,Tue,2027-03-02,Golden State,at,Dallas,7:00 PM,8:00 PM,,False,GSW,DAL,2027-03-03 02:00:00
+892,Tue,2027-03-02,Detroit,at,Milwaukee,7:00 PM,8:00 PM,,False,DET,MIL,2027-03-03 02:00:00
+893,Tue,2027-03-02,Minnesota,at,Oklahoma City,7:00 PM,8:00 PM,NBC/PCK,False,MIN,OKC,2027-03-03 02:00:00
+894,Tue,2027-03-02,Washington,at,Sacramento,7:00 PM,10:00 PM,,False,WAS,SAC,2027-03-03 04:00:00
+895,Tue,2027-03-02,LA Clippers,at,Portland,8:00 PM,11:00 PM,NBC/PCK,False,LAC,POR,2027-03-03 05:00:00
+896,Wed,2027-03-03,Chicago,at,Atlanta,7:00 PM,7:00 PM,,False,CHI,ATL,2027-03-04 01:00:00
+897,Wed,2027-03-03,Charlotte,at,Philadelphia,7:00 PM,7:00 PM,,False,CHA,PHI,2027-03-04 01:00:00
+898,Wed,2027-03-03,Toronto,at,Miami,7:30 PM,7:30 PM,ESPN,False,TOR,MIA,2027-03-04 01:30:00
+899,Wed,2027-03-03,Utah,at,Milwaukee,7:00 PM,8:00 PM,,False,UTA,MIL,2027-03-04 02:00:00
+900,Wed,2027-03-03,New Orleans,at,Houston,7:30 PM,8:30 PM,,False,NOP,HOU,2027-03-04 02:30:00
+901,Wed,2027-03-03,Brooklyn,at,Phoenix,7:00 PM,9:00 PM,,False,BKN,PHX,2027-03-04 03:00:00
+902,Wed,2027-03-03,San Antonio,at,Denver,8:00 PM,10:00 PM,ESPN,False,SAS,DEN,2027-03-04 04:00:00
+903,Thu,2027-03-04,Portland,at,Cleveland,7:00 PM,7:00 PM,,False,POR,CLE,2027-03-05 01:00:00
+904,Thu,2027-03-04,Indiana,at,Orlando,7:00 PM,7:00 PM,,False,IND,ORL,2027-03-05 01:00:00
+905,Thu,2027-03-04,LA Lakers,at,Philadelphia,7:00 PM,7:00 PM,Prime,False,LAL,PHI,2027-03-05 01:00:00
+906,Thu,2027-03-04,Memphis,at,Atlanta,7:30 PM,7:30 PM,,False,MEM,ATL,2027-03-05 01:30:00
+907,Thu,2027-03-04,New York,at,Dallas,8:30 PM,9:30 PM,Prime,False,NYK,DAL,2027-03-05 03:30:00
+908,Thu,2027-03-04,Washington,at,Golden State,7:00 PM,10:00 PM,,False,WAS,GSW,2027-03-05 04:00:00
+909,Thu,2027-03-04,Oklahoma City,at,Sacramento,7:00 PM,10:00 PM,,False,OKC,SAC,2027-03-05 04:00:00
+910,Thu,2027-03-04,Brooklyn,at,LA Clippers,7:30 PM,10:30 PM,,False,BKN,LAC,2027-03-05 04:30:00
+911,Fri,2027-03-05,Boston,at,Detroit,7:00 PM,7:00 PM,ESPN,False,BOS,DET,2027-03-06 01:00:00
+912,Fri,2027-03-05,Utah,at,Orlando,7:00 PM,7:00 PM,,False,UTA,ORL,2027-03-06 01:00:00
+913,Fri,2027-03-05,Portland,at,Toronto,7:30 PM,7:30 PM,,False,POR,TOR,2027-03-06 01:30:00
+914,Fri,2027-03-05,Milwaukee,at,New Orleans,7:00 PM,8:00 PM,,False,MIL,NOP,2027-03-06 02:00:00
+915,Fri,2027-03-05,Minnesota,at,Phoenix,7:00 PM,9:00 PM,,False,MIN,PHX,2027-03-06 03:00:00
+916,Fri,2027-03-05,San Antonio,at,Houston,8:30 PM,9:30 PM,ESPN,False,SAS,HOU,2027-03-06 03:30:00
+917,Sat,2027-03-06,Indiana,at,Miami,3:00 PM,3:00 PM,Prime,False,IND,MIA,2027-03-06 21:00:00
+918,Sat,2027-03-06,Charlotte,at,Chicago,4:00 PM,5:00 PM,,False,CHA,CHI,2027-03-06 23:00:00
+919,Sat,2027-03-06,Atlanta,at,Cleveland,5:30 PM,5:30 PM,Prime,False,ATL,CLE,2027-03-06 23:30:00
+920,Sat,2027-03-06,Utah,at,Washington,7:00 PM,7:00 PM,,False,UTA,WAS,2027-03-07 01:00:00
+921,Sat,2027-03-06,New Orleans,at,Memphis,7:00 PM,8:00 PM,,False,NOP,MEM,2027-03-07 02:00:00
+922,Sat,2027-03-06,Oklahoma City,at,LA Lakers,5:30 PM,8:30 PM,ABC     R,False,OKC,LAL,2027-03-07 02:30:00
+923,Sat,2027-03-06,LA Clippers,at,Sacramento,7:00 PM,10:00 PM,,False,LAC,SAC,2027-03-07 04:00:00
+924,Sun,2027-03-07,Philadelphia,at,Boston,1:00 PM,1:00 PM,ABC,False,PHI,BOS,2027-03-07 19:00:00
+925,Sun,2027-03-07,Minnesota,at,Denver,1:30 PM,3:30 PM,ABC     R,False,MIN,DEN,2027-03-07 21:30:00
+926,Sun,2027-03-07,Portland,at,Chicago,4:00 PM,5:00 PM,,False,POR,CHI,2027-03-07 23:00:00
+927,Sun,2027-03-07,New York,at,San Antonio,6:30 PM,7:30 PM,NBC/PCK/TELE,False,NYK,SAS,2027-03-08 01:30:00
+928,Sun,2027-03-07,Houston,at,Golden State,7:00 PM,10:00 PM,NBC/PCK,False,HOU,GSW,2027-03-08 04:00:00
+929,Sun,2027-03-07,Brooklyn,at,LA Lakers,7:30 PM,10:30 PM,,False,BKN,LAL,2027-03-08 04:30:00
+930,Mon,2027-03-08,Charlotte,at,Indiana,7:00 PM,7:00 PM,PCK/NBCSN,False,CHA,IND,2027-03-09 01:00:00
+931,Mon,2027-03-08,Utah,at,Philadelphia,7:00 PM,7:00 PM,,False,UTA,PHI,2027-03-09 01:00:00
+932,Mon,2027-03-08,Phoenix,at,Miami,7:30 PM,7:30 PM,,False,PHX,MIA,2027-03-09 01:30:00
+933,Mon,2027-03-08,Atlanta,at,Memphis,7:00 PM,8:00 PM,,False,ATL,MEM,2027-03-09 02:00:00
+934,Mon,2027-03-08,New Orleans,at,Minnesota,7:00 PM,8:00 PM,,False,NOP,MIN,2027-03-09 02:00:00
+935,Mon,2027-03-08,Dallas,at,Oklahoma City,8:30 PM,9:30 PM,PCK/NBCSN,False,DAL,OKC,2027-03-09 03:30:00
+936,Mon,2027-03-08,Denver,at,Sacramento,7:00 PM,10:00 PM,,False,DEN,SAC,2027-03-09 04:00:00
+937,Mon,2027-03-08,Houston,at,LA Clippers,7:30 PM,10:30 PM,,False,HOU,LAC,2027-03-09 04:30:00
+938,Tue,2027-03-09,Phoenix,at,Orlando,7:00 PM,7:00 PM,,False,PHX,ORL,2027-03-10 01:00:00
+939,Tue,2027-03-09,Milwaukee,at,Brooklyn,7:30 PM,7:30 PM,,False,MIL,BKN,2027-03-10 01:30:00
+940,Tue,2027-03-09,Cleveland,at,Detroit,8:00 PM,8:00 PM,NBC/PCK,False,CLE,DET,2027-03-10 02:00:00
+941,Tue,2027-03-09,Boston,at,Chicago,7:00 PM,8:00 PM,,False,BOS,CHI,2027-03-10 02:00:00
+942,Tue,2027-03-09,Memphis,at,Dallas,7:00 PM,8:00 PM,,False,MEM,DAL,2027-03-10 02:00:00
+943,Tue,2027-03-09,Washington,at,San Antonio,7:00 PM,8:00 PM,,False,WAS,SAS,2027-03-10 02:00:00
+944,Tue,2027-03-09,Portland,at,Golden State,8:00 PM,11:00 PM,NBC/PCK,False,POR,GSW,2027-03-10 05:00:00
+945,Wed,2027-03-10,New Orleans,at,Charlotte,7:00 PM,7:00 PM,,False,NOP,CHA,2027-03-11 01:00:00
+946,Wed,2027-03-10,Orlando,at,Miami,7:00 PM,7:00 PM,ESPN,False,ORL,MIA,2027-03-11 01:00:00
+947,Wed,2027-03-10,Oklahoma City,at,Toronto,7:30 PM,7:30 PM,,False,OKC,TOR,2027-03-11 01:30:00
+948,Wed,2027-03-10,Houston,at,Utah,7:00 PM,9:00 PM,,False,HOU,UTA,2027-03-11 03:00:00
+949,Wed,2027-03-10,Atlanta,at,Minnesota,8:30 PM,9:30 PM,ESPN,False,ATL,MIN,2027-03-11 03:30:00
+950,Wed,2027-03-10,Denver,at,Portland,7:00 PM,10:00 PM,,False,DEN,POR,2027-03-11 04:00:00
+951,Wed,2027-03-10,Golden State,at,Sacramento,7:00 PM,10:00 PM,,False,GSW,SAC,2027-03-11 04:00:00
+952,Wed,2027-03-10,New York,at,LA Clippers,7:30 PM,10:30 PM,,False,NYK,LAC,2027-03-11 04:30:00
+953,Thu,2027-03-11,Indiana,at,Charlotte,7:00 PM,7:00 PM,,False,IND,CHA,2027-03-12 01:00:00
+954,Thu,2027-03-11,Milwaukee,at,Detroit,7:00 PM,7:00 PM,,False,MIL,DET,2027-03-12 01:00:00
+955,Thu,2027-03-11,Memphis,at,Boston,7:30 PM,7:30 PM,,False,MEM,BOS,2027-03-12 01:30:00
+956,Thu,2027-03-11,Philadelphia,at,San Antonio,6:30 PM,7:30 PM,Prime,False,PHI,SAS,2027-03-12 01:30:00
+957,Thu,2027-03-11,Brooklyn,at,Atlanta,8:00 PM,8:00 PM,,False,BKN,ATL,2027-03-12 02:00:00
+958,Thu,2027-03-11,Phoenix,at,Chicago,7:00 PM,8:00 PM,,False,PHX,CHI,2027-03-12 02:00:00
+959,Thu,2027-03-11,Washington,at,Dallas,7:00 PM,8:00 PM,,False,WAS,DAL,2027-03-12 02:00:00
+960,Thu,2027-03-11,New York,at,LA Lakers,7:00 PM,10:00 PM,Prime,False,NYK,LAL,2027-03-12 04:00:00
+961,Thu,2027-03-11,Cleveland,at,LA Clippers,7:30 PM,10:30 PM,,False,CLE,LAC,2027-03-12 04:30:00
+962,Fri,2027-03-12,Oklahoma City,at,Boston,7:30 PM,7:30 PM,Prime,False,OKC,BOS,2027-03-13 01:30:00
+963,Fri,2027-03-12,Miami,at,Milwaukee,7:00 PM,8:00 PM,,False,MIA,MIL,2027-03-13 02:00:00
+964,Fri,2027-03-12,Toronto,at,New Orleans,7:00 PM,8:00 PM,,False,TOR,NOP,2027-03-13 02:00:00
+965,Fri,2027-03-12,Sacramento,at,Utah,7:30 PM,9:30 PM,,False,SAC,UTA,2027-03-13 03:30:00
+966,Fri,2027-03-12,Golden State,at,Denver,8:00 PM,10:00 PM,Prime,False,GSW,DEN,2027-03-13 04:00:00
+967,Fri,2027-03-12,Cleveland,at,LA Lakers,7:00 PM,10:00 PM,,False,CLE,LAL,2027-03-13 04:00:00
+968,Sat,2027-03-13,Orlando,at,Atlanta,3:00 PM,3:00 PM,Prime,False,ORL,ATL,2027-03-13 21:00:00
+969,Sat,2027-03-13,Brooklyn,at,Detroit,3:00 PM,3:00 PM,,False,BKN,DET,2027-03-13 21:00:00
+970,Sat,2027-03-13,Indiana,at,Houston,4:30 PM,5:30 PM,Prime,False,IND,HOU,2027-03-13 23:30:00
+971,Sat,2027-03-13,Phoenix,at,Charlotte,6:00 PM,6:00 PM,,False,PHX,CHA,2027-03-14 00:00:00
+972,Sat,2027-03-13,Memphis,at,Chicago,7:00 PM,8:00 PM,,False,MEM,CHI,2027-03-14 02:00:00
+973,Sat,2027-03-13,New Orleans,at,Dallas,7:00 PM,8:00 PM,,False,NOP,DAL,2027-03-14 02:00:00
+974,Sat,2027-03-13,Philadelphia,at,Minnesota,7:30 PM,8:30 PM,ABC,False,PHI,MIN,2027-03-14 02:30:00
+975,Sat,2027-03-13,LA Clippers,at,Portland,7:30 PM,10:30 PM,ESPN,False,LAC,POR,2027-03-14 04:30:00
+976,Sun,2027-03-14,Boston,at,New York,12:00 PM,12:00 PM,ABC,False,BOS,NYK,2027-03-14 17:00:00
+977,Sun,2027-03-14,San Antonio,at,Oklahoma City,1:30 PM,2:30 PM,ABC     R,False,SAS,OKC,2027-03-14 19:30:00
+978,Sun,2027-03-14,Detroit,at,Toronto,5:00 PM,5:00 PM,,False,DET,TOR,2027-03-14 22:00:00
+979,Sun,2027-03-14,Cleveland,at,Sacramento,3:00 PM,6:00 PM,,False,CLE,SAC,2027-03-14 23:00:00
+980,Sun,2027-03-14,Miami,at,Denver,5:30 PM,7:30 PM,NBC/PCK,False,MIA,DEN,2027-03-15 00:30:00
+981,Sun,2027-03-14,Washington,at,Minnesota,7:00 PM,8:00 PM,,False,WAS,MIN,2027-03-15 01:00:00
+982,Sun,2027-03-14,Golden State,at,LA Lakers,7:00 PM,10:00 PM,NBC/PCK/TELE,False,GSW,LAL,2027-03-15 03:00:00
+983,Mon,2027-03-15,Toronto,at,Philadelphia,7:00 PM,7:00 PM,PCK/NBCSN,False,TOR,PHI,2027-03-16 00:00:00
+984,Mon,2027-03-15,Indiana,at,Brooklyn,7:30 PM,7:30 PM,,False,IND,BKN,2027-03-16 00:30:00
+985,Mon,2027-03-15,Orlando,at,Chicago,7:00 PM,8:00 PM,,False,ORL,CHI,2027-03-16 01:00:00
+986,Mon,2027-03-15,Phoenix,at,Memphis,7:00 PM,8:00 PM,,False,PHX,MEM,2027-03-16 01:00:00
+987,Mon,2027-03-15,Atlanta,at,Dallas,8:30 PM,9:30 PM,PCK/NBCSN,False,ATL,DAL,2027-03-16 02:30:00
+988,Tue,2027-03-16,New York,at,Washington,7:00 PM,7:00 PM,,False,NYK,WAS,2027-03-17 00:00:00
+989,Tue,2027-03-16,Sacramento,at,Boston,7:30 PM,7:30 PM,,False,SAC,BOS,2027-03-17 00:30:00
+990,Tue,2027-03-16,Detroit,at,Indiana,8:00 PM,8:00 PM,NBC/PCK    R,False,DET,IND,2027-03-17 01:00:00
+991,Tue,2027-03-16,Orlando,at,Milwaukee,7:00 PM,8:00 PM,,False,ORL,MIL,2027-03-17 01:00:00
+992,Tue,2027-03-16,Minnesota,at,New Orleans,7:00 PM,8:00 PM,,False,MIN,NOP,2027-03-17 01:00:00
+993,Tue,2027-03-16,Charlotte,at,Oklahoma City,7:00 PM,8:00 PM,,False,CHA,OKC,2027-03-17 01:00:00
+994,Tue,2027-03-16,San Antonio,at,Houston,7:30 PM,8:30 PM,,False,SAS,HOU,2027-03-17 01:30:00
+995,Tue,2027-03-16,Cleveland,at,Golden State,7:00 PM,10:00 PM,,False,CLE,GSW,2027-03-17 03:00:00
+996,Tue,2027-03-16,LA Lakers,at,Portland,7:00 PM,10:00 PM,,False,LAL,POR,2027-03-17 03:00:00
+997,Tue,2027-03-16,Denver,at,LA Clippers,8:00 PM,11:00 PM,NBC/PCK,False,DEN,LAC,2027-03-17 04:00:00
+998,Wed,2027-03-17,Chicago,at,Philadelphia,7:00 PM,7:00 PM,,False,CHI,PHI,2027-03-18 00:00:00
+999,Wed,2027-03-17,Sacramento,at,New York,7:30 PM,7:30 PM,,False,SAC,NYK,2027-03-18 00:30:00
+1000,Wed,2027-03-17,Dallas,at,Oklahoma City,6:30 PM,7:30 PM,ESPN     R,False,DAL,OKC,2027-03-18 00:30:00
+1001,Wed,2027-03-17,Brooklyn,at,Houston,7:30 PM,8:30 PM,,False,BKN,HOU,2027-03-18 01:30:00
+1002,Wed,2027-03-17,Atlanta,at,Utah,7:00 PM,9:00 PM,,False,ATL,UTA,2027-03-18 02:00:00
+1003,Wed,2027-03-17,Memphis,at,Golden State,7:00 PM,10:00 PM,,False,MEM,GSW,2027-03-18 03:00:00
+1004,Wed,2027-03-17,Phoenix,at,LA Lakers,7:00 PM,10:00 PM,ESPN,False,PHX,LAL,2027-03-18 03:00:00
+1005,Wed,2027-03-17,Miami,at,Portland,7:00 PM,10:00 PM,,False,MIA,POR,2027-03-18 03:00:00
+1006,Thu,2027-03-18,Toronto,at,Indiana,7:00 PM,7:00 PM,,False,TOR,IND,2027-03-19 00:00:00
+1007,Thu,2027-03-18,Philadelphia,at,Washington,7:00 PM,7:00 PM,,False,PHI,WAS,2027-03-19 00:00:00
+1008,Thu,2027-03-18,Orlando,at,Boston,7:30 PM,7:30 PM,,False,ORL,BOS,2027-03-19 00:30:00
+1009,Thu,2027-03-18,Detroit,at,Milwaukee,7:00 PM,8:00 PM,,False,DET,MIL,2027-03-19 01:00:00
+1010,Thu,2027-03-18,Charlotte,at,New Orleans,7:00 PM,8:00 PM,,False,CHA,NOP,2027-03-19 01:00:00
+1011,Thu,2027-03-18,Brooklyn,at,San Antonio,7:00 PM,8:00 PM,,False,BKN,SAS,2027-03-19 01:00:00
+1012,Thu,2027-03-18,Cleveland,at,Denver,7:00 PM,9:00 PM,,False,CLE,DEN,2027-03-19 02:00:00
+1013,Thu,2027-03-18,Minnesota,at,Utah,7:00 PM,9:00 PM,,False,MIN,UTA,2027-03-19 02:00:00
+1014,Thu,2027-03-18,Memphis,at,LA Clippers,7:30 PM,10:30 PM,,False,MEM,LAC,2027-03-19 03:30:00
+1015,Fri,2027-03-19,Sacramento,at,Toronto,7:30 PM,7:30 PM,,False,SAC,TOR,2027-03-20 00:30:00
+1016,Fri,2027-03-19,Houston,at,New Orleans,7:00 PM,8:00 PM,,False,HOU,NOP,2027-03-20 01:00:00
+1017,Fri,2027-03-19,Dallas,at,San Antonio,7:00 PM,8:00 PM,,False,DAL,SAS,2027-03-20 01:00:00
+1018,Fri,2027-03-19,Portland,at,Golden State,7:00 PM,10:00 PM,,False,POR,GSW,2027-03-20 03:00:00
+1019,Fri,2027-03-19,Atlanta,at,LA Lakers,7:00 PM,10:00 PM,,False,ATL,LAL,2027-03-20 03:00:00
+1020,Fri,2027-03-19,Miami,at,Phoenix,7:30 PM,10:30 PM,,False,MIA,PHX,2027-03-20 03:30:00
+1021,Sat,2027-03-20,Washington,at,New York,1:00 PM,1:00 PM,,False,WAS,NYK,2027-03-20 18:00:00
+1022,Sat,2027-03-20,Denver,at,Orlando,7:00 PM,7:00 PM,,False,DEN,ORL,2027-03-21 00:00:00
+1023,Sat,2027-03-20,Chicago,at,Cleveland,7:30 PM,7:30 PM,,False,CHI,CLE,2027-03-21 00:30:00
+1024,Sat,2027-03-20,Charlotte,at,Detroit,8:00 PM,8:00 PM,,False,CHA,DET,2027-03-21 01:00:00
+1025,Sat,2027-03-20,Oklahoma City,at,Memphis,7:00 PM,8:00 PM,,False,OKC,MEM,2027-03-21 01:00:00
+1026,Sat,2027-03-20,Indiana,at,Milwaukee,7:00 PM,8:00 PM,,False,IND,MIL,2027-03-21 01:00:00
+1027,Sat,2027-03-20,Atlanta,at,LA Clippers,7:30 PM,10:30 PM,,False,ATL,LAC,2027-03-21 03:30:00
+1028,Sun,2027-03-21,New Orleans,at,Boston,3:00 PM,3:00 PM,,False,NOP,BOS,2027-03-21 20:00:00
+1029,Sun,2027-03-21,Sacramento,at,Brooklyn,3:00 PM,3:00 PM,,False,SAC,BKN,2027-03-21 20:00:00
+1030,Sun,2027-03-21,Toronto,at,Utah,3:00 PM,5:00 PM,,False,TOR,UTA,2027-03-21 22:00:00
+1031,Sun,2027-03-21,Portland,at,Phoenix,2:00 PM,5:00 PM,,False,POR,PHX,2027-03-21 22:00:00
+1032,Sun,2027-03-21,Denver,at,Miami,6:00 PM,6:00 PM,,False,DEN,MIA,2027-03-21 23:00:00
+1033,Sun,2027-03-21,San Antonio,at,Philadelphia,7:30 PM,7:30 PM,NBC/PCK/TELE,False,SAS,PHI,2027-03-22 00:30:00
+1034,Sun,2027-03-21,Dallas,at,LA Lakers,7:00 PM,10:00 PM,NBC/PCK,False,DAL,LAL,2027-03-22 03:00:00
+1035,Mon,2027-03-22,Houston,at,Cleveland,7:00 PM,7:00 PM,,False,HOU,CLE,2027-03-23 00:00:00
+1036,Mon,2027-03-22,Indiana,at,Orlando,7:00 PM,7:00 PM,PCK/NBCSN,False,IND,ORL,2027-03-23 00:00:00
+1037,Mon,2027-03-22,Sacramento,at,Chicago,7:00 PM,8:00 PM,,False,SAC,CHI,2027-03-23 01:00:00
+1038,Mon,2027-03-22,Charlotte,at,Memphis,7:00 PM,8:00 PM,,False,CHA,MEM,2027-03-23 01:00:00
+1039,Mon,2027-03-22,Washington,at,Milwaukee,7:00 PM,8:00 PM,,False,WAS,MIL,2027-03-23 01:00:00
+1040,Mon,2027-03-22,Detroit,at,Minnesota,8:30 PM,9:30 PM,PCK/NBCSN,False,DET,MIN,2027-03-23 02:30:00
+1041,Mon,2027-03-22,Atlanta,at,Golden State,7:00 PM,10:00 PM,,False,ATL,GSW,2027-03-23 03:00:00
+1042,Mon,2027-03-22,Dallas,at,LA Clippers,7:30 PM,10:30 PM,,False,DAL,LAC,2027-03-23 03:30:00
+1043,Tue,2027-03-23,Boston,at,Brooklyn,7:30 PM,7:30 PM,,False,BOS,BKN,2027-03-24 00:30:00
+1044,Tue,2027-03-23,New Orleans,at,New York,7:30 PM,7:30 PM,,False,NOP,NYK,2027-03-24 00:30:00
+1045,Tue,2027-03-23,LA Lakers,at,Miami,8:00 PM,8:00 PM,NBC/PCK    R,False,LAL,MIA,2027-03-24 01:00:00
+1046,Tue,2027-03-23,Philadelphia,at,Utah,7:00 PM,9:00 PM,,False,PHI,UTA,2027-03-24 02:00:00
+1047,Tue,2027-03-23,Toronto,at,Portland,7:00 PM,10:00 PM,,False,TOR,POR,2027-03-24 03:00:00
+1048,Tue,2027-03-23,Oklahoma City,at,Phoenix,8:00 PM,11:00 PM,NBC/PCK,False,OKC,PHX,2027-03-24 04:00:00
+1049,Wed,2027-03-24,Detroit,at,Charlotte,7:00 PM,7:00 PM,,False,DET,CHA,2027-03-25 00:00:00
+1050,Wed,2027-03-24,Memphis,at,Indiana,7:00 PM,7:00 PM,,False,MEM,IND,2027-03-25 00:00:00
+1051,Wed,2027-03-24,Denver,at,Washington,7:00 PM,7:00 PM,,False,DEN,WAS,2027-03-25 00:00:00
+1052,Wed,2027-03-24,San Antonio,at,Boston,7:30 PM,7:30 PM,ESPN     R,False,SAS,BOS,2027-03-25 00:30:00
+1053,Wed,2027-03-24,Houston,at,New York,7:30 PM,7:30 PM,,False,HOU,NYK,2027-03-25 00:30:00
+1054,Wed,2027-03-24,Orlando,at,Chicago,7:00 PM,8:00 PM,,False,ORL,CHI,2027-03-25 01:00:00
+1055,Wed,2027-03-24,Dallas,at,Minnesota,7:00 PM,8:00 PM,,False,DAL,MIN,2027-03-25 01:00:00
+1056,Wed,2027-03-24,Philadelphia,at,Golden State,7:00 PM,10:00 PM,ESPN,False,PHI,GSW,2027-03-25 03:00:00
+1057,Wed,2027-03-24,Oklahoma City,at,Phoenix,7:00 PM,10:00 PM,,False,OKC,PHX,2027-03-25 03:00:00
+1058,Wed,2027-03-24,Atlanta,at,Sacramento,7:00 PM,10:00 PM,,False,ATL,SAC,2027-03-25 03:00:00
+1059,Wed,2027-03-24,Milwaukee,at,LA Clippers,7:30 PM,10:30 PM,,False,MIL,LAC,2027-03-25 03:30:00
+1060,Thu,2027-03-25,LA Lakers,at,Cleveland,7:00 PM,7:00 PM,,False,LAL,CLE,2027-03-26 00:00:00
+1061,Thu,2027-03-25,Houston,at,Detroit,7:00 PM,7:00 PM,,False,HOU,DET,2027-03-26 00:00:00
+1062,Thu,2027-03-25,San Antonio,at,Indiana,7:00 PM,7:00 PM,,False,SAS,IND,2027-03-26 00:00:00
+1063,Thu,2027-03-25,Denver,at,Brooklyn,7:30 PM,7:30 PM,,False,DEN,BKN,2027-03-26 00:30:00
+1064,Thu,2027-03-25,Utah,at,Miami,7:30 PM,7:30 PM,,False,UTA,MIA,2027-03-26 00:30:00
+1065,Thu,2027-03-25,Chicago,at,Memphis,7:00 PM,8:00 PM,,False,CHI,MEM,2027-03-26 01:00:00
+1066,Thu,2027-03-25,Toronto,at,Golden State,7:00 PM,10:00 PM,,False,TOR,GSW,2027-03-26 03:00:00
+1067,Fri,2027-03-26,New York,at,Charlotte,7:00 PM,7:00 PM,,False,NYK,CHA,2027-03-27 00:00:00
+1068,Fri,2027-03-26,New Orleans,at,Dallas,7:00 PM,8:00 PM,,False,NOP,DAL,2027-03-27 01:00:00
+1069,Fri,2027-03-26,Orlando,at,Minnesota,7:00 PM,8:00 PM,,False,ORL,MIN,2027-03-27 01:00:00
+1070,Fri,2027-03-26,LA Clippers,at,Oklahoma City,7:00 PM,8:00 PM,,False,LAC,OKC,2027-03-27 01:00:00
+1071,Fri,2027-03-26,Milwaukee,at,Phoenix,7:00 PM,10:00 PM,,False,MIL,PHX,2027-03-27 03:00:00
+1072,Fri,2027-03-26,Philadelphia,at,Portland,7:00 PM,10:00 PM,,False,PHI,POR,2027-03-27 03:00:00
+1073,Sat,2027-03-27,San Antonio,at,Detroit,3:00 PM,3:00 PM,Prime,False,SAS,DET,2027-03-27 20:00:00
+1074,Sat,2027-03-27,Utah,at,Atlanta,7:00 PM,7:00 PM,,False,UTA,ATL,2027-03-28 00:00:00
+1075,Sat,2027-03-27,Golden State,at,Washington,7:00 PM,7:00 PM,,False,GSW,WAS,2027-03-28 00:00:00
+1076,Sat,2027-03-27,Boston,at,Miami,8:00 PM,8:00 PM,,False,BOS,MIA,2027-03-28 01:00:00
+1077,Sat,2027-03-27,LA Clippers,at,Chicago,7:00 PM,8:00 PM,,False,LAC,CHI,2027-03-28 01:00:00
+1078,Sat,2027-03-27,Milwaukee,at,Portland,7:00 PM,10:00 PM,,False,MIL,POR,2027-03-28 04:00:00
+1079,Sat,2027-03-27,Toronto,at,Sacramento,7:00 PM,10:00 PM,,False,TOR,SAC,2027-03-28 04:00:00
+1080,Sun,2027-03-28,New York,at,Orlando,12:30 PM,12:30 PM,ESPN,False,NYK,ORL,2027-03-28 18:30:00
+1081,Sun,2027-03-28,Memphis,at,Brooklyn,3:00 PM,3:00 PM,,False,MEM,BKN,2027-03-28 21:00:00
+1082,Sun,2027-03-28,LA Lakers,at,Houston,2:00 PM,3:00 PM,ESPN,False,LAL,HOU,2027-03-28 21:00:00
+1083,Sun,2027-03-28,Utah,at,Charlotte,6:00 PM,6:00 PM,,False,UTA,CHA,2027-03-29 00:00:00
+1084,Sun,2027-03-28,Dallas,at,Washington,6:00 PM,6:00 PM,,False,DAL,WAS,2027-03-29 00:00:00
+1085,Sun,2027-03-28,Boston,at,New Orleans,6:00 PM,7:00 PM,,False,BOS,NOP,2027-03-29 01:00:00
+1086,Sun,2027-03-28,Oklahoma City,at,Minnesota,6:30 PM,7:30 PM,NBC/PCK,False,OKC,MIN,2027-03-29 01:30:00
+1087,Sun,2027-03-28,Toronto,at,Phoenix,6:00 PM,9:00 PM,,False,TOR,PHX,2027-03-29 03:00:00
+1088,Sun,2027-03-28,Philadelphia,at,Denver,8:00 PM,10:00 PM,NBC/PCK/TELE,False,PHI,DEN,2027-03-29 04:00:00
+1089,Mon,2027-03-29,Minnesota,at,Atlanta,7:00 PM,7:00 PM,,False,MIN,ATL,2027-03-30 01:00:00
+1090,Mon,2027-03-29,Miami,at,Cleveland,7:00 PM,7:00 PM,PCK/NBCSN,False,MIA,CLE,2027-03-30 01:00:00
+1091,Mon,2027-03-29,LA Clippers,at,Detroit,7:00 PM,7:00 PM,,False,LAC,DET,2027-03-30 01:00:00
+1092,Mon,2027-03-29,Golden State,at,Brooklyn,7:30 PM,7:30 PM,,False,GSW,BKN,2027-03-30 01:30:00
+1093,Mon,2027-03-29,Indiana,at,Chicago,7:00 PM,8:00 PM,,False,IND,CHI,2027-03-30 02:00:00
+1094,Mon,2027-03-29,Dallas,at,Milwaukee,7:00 PM,8:00 PM,,False,DAL,MIL,2027-03-30 02:00:00
+1095,Mon,2027-03-29,Phoenix,at,San Antonio,8:30 PM,9:30 PM,PCK/NBCSN,False,PHX,SAS,2027-03-30 03:30:00
+1096,Mon,2027-03-29,Denver,at,Sacramento,7:00 PM,10:00 PM,,False,DEN,SAC,2027-03-30 04:00:00
+1097,Tue,2027-03-30,Miami,at,Charlotte,7:00 PM,7:00 PM,,False,MIA,CHA,2027-03-31 01:00:00
+1098,Tue,2027-03-30,Boston,at,Indiana,8:00 PM,8:00 PM,,False,BOS,IND,2027-03-31 02:00:00
+1099,Tue,2027-03-30,New York,at,Orlando,8:00 PM,8:00 PM,NBC/PCK,False,NYK,ORL,2027-03-31 02:00:00
+1100,Tue,2027-03-30,LA Lakers,at,Memphis,7:00 PM,8:00 PM,,False,LAL,MEM,2027-03-31 02:00:00
+1101,Tue,2027-03-30,Oklahoma City,at,Utah,7:00 PM,9:00 PM,,False,OKC,UTA,2027-03-31 03:00:00
+1102,Tue,2027-03-30,Houston,at,Portland,8:00 PM,11:00 PM,NBC/PCK,False,HOU,POR,2027-03-31 05:00:00
+1103,Wed,2027-03-31,LA Clippers,at,Atlanta,7:00 PM,7:00 PM,,False,LAC,ATL,2027-04-01 01:00:00
+1104,Wed,2027-03-31,Toronto,at,Detroit,7:00 PM,7:00 PM,,False,TOR,DET,2027-04-01 01:00:00
+1105,Wed,2027-03-31,Golden State,at,Philadelphia,7:00 PM,7:00 PM,ESPN,False,GSW,PHI,2027-04-01 01:00:00
+1106,Wed,2027-03-31,Chicago,at,Washington,7:00 PM,7:00 PM,,False,CHI,WAS,2027-04-01 01:00:00
+1107,Wed,2027-03-31,Cleveland,at,Brooklyn,7:30 PM,7:30 PM,,False,CLE,BKN,2027-04-01 01:30:00
+1108,Wed,2027-03-31,New Orleans,at,Milwaukee,7:00 PM,8:00 PM,,False,NOP,MIL,2027-04-01 02:00:00
+1109,Wed,2027-03-31,Sacramento,at,Minnesota,7:00 PM,8:00 PM,,False,SAC,MIN,2027-04-01 02:00:00
+1110,Wed,2027-03-31,Phoenix,at,San Antonio,7:00 PM,8:00 PM,,False,PHX,SAS,2027-04-01 02:00:00
+1111,Wed,2027-03-31,Denver,at,Dallas,8:30 PM,9:30 PM,ESPN,False,DEN,DAL,2027-04-01 03:30:00
+1112,Wed,2027-03-31,Houston,at,Portland,7:00 PM,10:00 PM,,False,HOU,POR,2027-04-01 04:00:00
+1113,Thu,2027-04-01,Boston,at,Cleveland,7:00 PM,7:00 PM,Prime,False,BOS,CLE,2027-04-02 01:00:00
+1114,Thu,2027-04-01,Orlando,at,Indiana,7:00 PM,7:00 PM,,False,ORL,IND,2027-04-02 01:00:00
+1115,Thu,2027-04-01,Charlotte,at,New York,7:30 PM,7:30 PM,,False,CHA,NYK,2027-04-02 01:30:00
+1116,Thu,2027-04-01,LA Lakers,at,Oklahoma City,8:30 PM,9:30 PM,Prime    R,False,LAL,OKC,2027-04-02 03:30:00
+1117,Fri,2027-04-02,Philadelphia,at,Washington,7:00 PM,7:00 PM,,False,PHI,WAS,2027-04-03 01:00:00
+1118,Fri,2027-04-02,Miami,at,Boston,7:30 PM,7:30 PM,,False,MIA,BOS,2027-04-03 01:30:00
+1119,Fri,2027-04-02,New York,at,Brooklyn,7:30 PM,7:30 PM,,False,NYK,BKN,2027-04-03 01:30:00
+1120,Fri,2027-04-02,Golden State,at,Minnesota,6:30 PM,7:30 PM,Prime,False,GSW,MIN,2027-04-03 01:30:00
+1121,Fri,2027-04-02,Detroit,at,Chicago,7:00 PM,8:00 PM,,False,DET,CHI,2027-04-03 02:00:00
+1122,Fri,2027-04-02,Sacramento,at,Dallas,7:00 PM,8:00 PM,,False,SAC,DAL,2027-04-03 02:00:00
+1123,Fri,2027-04-02,Charlotte,at,Milwaukee,7:00 PM,8:00 PM,,False,CHA,MIL,2027-04-03 02:00:00
+1124,Fri,2027-04-02,Atlanta,at,Toronto,8:30 PM,8:30 PM,,False,ATL,TOR,2027-04-03 02:30:00
+1125,Fri,2027-04-02,Memphis,at,Houston,7:30 PM,8:30 PM,,False,MEM,HOU,2027-04-03 02:30:00
+1126,Fri,2027-04-02,Denver,at,Phoenix,7:00 PM,10:00 PM,Prime,False,DEN,PHX,2027-04-03 04:00:00
+1127,Fri,2027-04-02,Utah,at,Portland,7:00 PM,10:00 PM,,False,UTA,POR,2027-04-03 04:00:00
+1128,Fri,2027-04-02,San Antonio,at,LA Clippers,7:30 PM,10:30 PM,,False,SAS,LAC,2027-04-03 04:30:00
+1129,Sat,2027-04-03,New Orleans,at,Oklahoma City,4:00 PM,5:00 PM,,False,NOP,OKC,2027-04-03 23:00:00
+1130,Sat,2027-04-03,Washington,at,Orlando,7:00 PM,7:00 PM,,False,WAS,ORL,2027-04-04 01:00:00
+1131,Sun,2027-04-04,Atlanta,at,Philadelphia,1:00 PM,1:00 PM,,False,ATL,PHI,2027-04-04 19:00:00
+1132,Sun,2027-04-04,Brooklyn,at,Milwaukee,1:00 PM,2:00 PM,,False,BKN,MIL,2027-04-04 20:00:00
+1133,Sun,2027-04-04,Charlotte,at,Cleveland,3:00 PM,3:00 PM,,False,CHA,CLE,2027-04-04 21:00:00
+1134,Sun,2027-04-04,Miami,at,Detroit,3:00 PM,3:00 PM,,False,MIA,DET,2027-04-04 21:00:00
+1135,Sun,2027-04-04,Minnesota,at,Dallas,2:00 PM,3:00 PM,,False,MIN,DAL,2027-04-04 21:00:00
+1136,Sun,2027-04-04,Indiana,at,Toronto,3:30 PM,3:30 PM,,False,IND,TOR,2027-04-04 21:30:00
+1137,Sun,2027-04-04,Chicago,at,Houston,3:00 PM,4:00 PM,,False,CHI,HOU,2027-04-04 22:00:00
+1138,Sun,2027-04-04,Phoenix,at,LA Clippers,1:30 PM,4:30 PM,,False,PHX,LAC,2027-04-04 22:30:00
+1139,Sun,2027-04-04,Memphis,at,Denver,3:00 PM,5:00 PM,,False,MEM,DEN,2027-04-04 23:00:00
+1140,Sun,2027-04-04,Portland,at,Utah,3:00 PM,5:00 PM,,False,POR,UTA,2027-04-04 23:00:00
+1141,Sun,2027-04-04,Golden State,at,Sacramento,3:00 PM,6:00 PM,,False,GSW,SAC,2027-04-05 00:00:00
+1142,Sun,2027-04-04,Boston,at,New York,7:30 PM,7:30 PM,NBC/PCK/TELE,False,BOS,NYK,2027-04-05 01:30:00
+1143,Sun,2027-04-04,San Antonio,at,LA Lakers,7:00 PM,10:00 PM,NBC/PCK/TELE,False,SAS,LAL,2027-04-05 04:00:00
+1144,Mon,2027-04-05,Brooklyn,at,Cleveland,7:00 PM,7:00 PM,,False,BKN,CLE,2027-04-06 01:00:00
+1145,Mon,2027-04-05,Miami,at,Orlando,7:00 PM,7:00 PM,PCK/NBCSN,False,MIA,ORL,2027-04-06 01:00:00
+1146,Mon,2027-04-05,Washington,at,New Orleans,7:00 PM,8:00 PM,,False,WAS,NOP,2027-04-06 02:00:00
+1147,Tue,2027-04-06,Indiana,at,Charlotte,7:00 PM,7:00 PM,,False,IND,CHA,2027-04-07 01:00:00
+1148,Tue,2027-04-06,Philadelphia,at,Toronto,7:30 PM,7:30 PM,,False,PHI,TOR,2027-04-07 01:30:00
+1149,Tue,2027-04-06,New York,at,Atlanta,8:00 PM,8:00 PM,NBC/PCK,False,NYK,ATL,2027-04-07 02:00:00
+1150,Tue,2027-04-06,Detroit,at,Memphis,7:00 PM,8:00 PM,,False,DET,MEM,2027-04-07 02:00:00
+1151,Tue,2027-04-06,Chicago,at,Milwaukee,7:00 PM,8:00 PM,,False,CHI,MIL,2027-04-07 02:00:00
+1152,Tue,2027-04-06,Sacramento,at,San Antonio,7:00 PM,8:00 PM,,False,SAC,SAS,2027-04-07 02:00:00
+1153,Tue,2027-04-06,New Orleans,at,Denver,7:00 PM,9:00 PM,,False,NOP,DEN,2027-04-07 03:00:00
+1154,Tue,2027-04-06,Oklahoma City,at,Utah,7:00 PM,9:00 PM,,False,OKC,UTA,2027-04-07 03:00:00
+1155,Tue,2027-04-06,Dallas,at,LA Lakers,7:00 PM,10:00 PM,,False,DAL,LAL,2027-04-07 04:00:00
+1156,Tue,2027-04-06,Minnesota,at,LA Clippers,7:30 PM,10:30 PM,,False,MIN,LAC,2027-04-07 04:30:00
+1157,Tue,2027-04-06,Phoenix,at,Golden State,8:00 PM,11:00 PM,NBC/PCK,False,PHX,GSW,2027-04-07 05:00:00
+1158,Wed,2027-04-07,Indiana,at,Detroit,7:00 PM,7:00 PM,,False,IND,DET,2027-04-08 01:00:00
+1159,Wed,2027-04-07,Boston,at,Orlando,7:00 PM,7:00 PM,,False,BOS,ORL,2027-04-08 01:00:00
+1160,Wed,2027-04-07,Brooklyn,at,Toronto,7:30 PM,7:30 PM,,False,BKN,TOR,2027-04-08 01:30:00
+1161,Wed,2027-04-07,Cleveland,at,San Antonio,6:30 PM,7:30 PM,ESPN,False,CLE,SAS,2027-04-08 01:30:00
+1162,Wed,2027-04-07,Charlotte,at,Chicago,7:00 PM,8:00 PM,,False,CHA,CHI,2027-04-08 02:00:00
+1163,Wed,2027-04-07,Washington,at,Memphis,7:00 PM,8:00 PM,,False,WAS,MEM,2027-04-08 02:00:00
+1164,Wed,2027-04-07,Sacramento,at,Houston,7:30 PM,8:30 PM,,False,SAC,HOU,2027-04-08 02:30:00
+1165,Wed,2027-04-07,Minnesota,at,LA Lakers,7:00 PM,10:00 PM,ESPN,False,MIN,LAL,2027-04-08 04:00:00
+1166,Wed,2027-04-07,Dallas,at,Portland,7:00 PM,10:00 PM,,False,DAL,POR,2027-04-08 04:00:00
+1167,Thu,2027-04-08,Philadelphia,at,Miami,7:00 PM,7:00 PM,Prime    R,False,PHI,MIA,2027-04-09 01:00:00
+1168,Thu,2027-04-08,New York,at,Milwaukee,7:00 PM,8:00 PM,,False,NYK,MIL,2027-04-09 02:00:00
+1169,Thu,2027-04-08,LA Clippers,at,Denver,7:00 PM,9:00 PM,,False,LAC,DEN,2027-04-09 03:00:00
+1170,Thu,2027-04-08,New Orleans,at,Utah,7:00 PM,9:00 PM,,False,NOP,UTA,2027-04-09 03:00:00
+1171,Thu,2027-04-08,Golden State,at,Oklahoma City,8:30 PM,9:30 PM,Prime,False,GSW,OKC,2027-04-09 03:30:00
+1172,Fri,2027-04-09,Boston,at,Atlanta,7:00 PM,7:00 PM,,False,BOS,ATL,2027-04-10 01:00:00
+1173,Fri,2027-04-09,Brooklyn,at,Charlotte,7:00 PM,7:00 PM,,False,BKN,CHA,2027-04-10 01:00:00
+1174,Fri,2027-04-09,Cleveland,at,Indiana,7:00 PM,7:00 PM,,False,CLE,IND,2027-04-10 01:00:00
+1175,Fri,2027-04-09,Detroit,at,New York,7:00 PM,7:00 PM,Prime,False,DET,NYK,2027-04-10 01:00:00
+1176,Fri,2027-04-09,Toronto,at,Orlando,7:00 PM,7:00 PM,,False,TOR,ORL,2027-04-10 01:00:00
+1177,Fri,2027-04-09,Washington,at,Miami,8:00 PM,8:00 PM,,False,WAS,MIA,2027-04-10 02:00:00
+1178,Fri,2027-04-09,Milwaukee,at,Chicago,7:00 PM,8:00 PM,,False,MIL,CHI,2027-04-10 02:00:00
+1179,Fri,2027-04-09,Golden State,at,Oklahoma City,7:00 PM,8:00 PM,,False,GSW,OKC,2027-04-10 02:00:00
+1180,Fri,2027-04-09,Portland,at,Houston,7:30 PM,8:30 PM,,False,POR,HOU,2027-04-10 02:30:00
+1181,Fri,2027-04-09,Denver,at,San Antonio,8:30 PM,9:30 PM,Prime,False,DEN,SAS,2027-04-10 03:30:00
+1182,Fri,2027-04-09,LA Clippers,at,Utah,7:30 PM,9:30 PM,,False,LAC,UTA,2027-04-10 03:30:00
+1183,Fri,2027-04-09,Minnesota,at,LA Lakers,7:00 PM,10:00 PM,,False,MIN,LAL,2027-04-10 04:00:00
+1184,Fri,2027-04-09,Memphis,at,Phoenix,7:00 PM,10:00 PM,,False,MEM,PHX,2027-04-10 04:00:00
+1185,Fri,2027-04-09,Dallas,at,Sacramento,7:00 PM,10:00 PM,,False,DAL,SAC,2027-04-10 04:00:00
+1186,Sun,2027-04-11,Milwaukee,at,Boston,6:00 PM,6:00 PM,,False,MIL,BOS,2027-04-12 00:00:00
+1187,Sun,2027-04-11,Toronto,at,Brooklyn,6:00 PM,6:00 PM,,False,TOR,BKN,2027-04-12 00:00:00
+1188,Sun,2027-04-11,Atlanta,at,Cleveland,6:00 PM,6:00 PM,,False,ATL,CLE,2027-04-12 00:00:00
+1189,Sun,2027-04-11,Orlando,at,Miami,6:00 PM,6:00 PM,,False,ORL,MIA,2027-04-12 00:00:00
+1190,Sun,2027-04-11,Indiana,at,New York,6:00 PM,6:00 PM,,False,IND,NYK,2027-04-12 00:00:00
+1191,Sun,2027-04-11,Charlotte,at,Philadelphia,6:00 PM,6:00 PM,,False,CHA,PHI,2027-04-12 00:00:00
+1192,Sun,2027-04-11,Detroit,at,Washington,6:00 PM,6:00 PM,,False,DET,WAS,2027-04-12 00:00:00
+1193,Sun,2027-04-11,Chicago,at,New Orleans,5:00 PM,6:00 PM,,False,CHI,NOP,2027-04-12 00:00:00
+1194,Sun,2027-04-11,Memphis,at,Dallas,7:30 PM,8:30 PM,,False,MEM,DAL,2027-04-12 02:30:00
+1195,Sun,2027-04-11,Houston,at,Minnesota,7:30 PM,8:30 PM,,False,HOU,MIN,2027-04-12 02:30:00
+1196,Sun,2027-04-11,Portland,at,San Antonio,7:30 PM,8:30 PM,,False,POR,SAS,2027-04-12 02:30:00
+1197,Sun,2027-04-11,Oklahoma City,at,Denver,6:30 PM,8:30 PM,,False,OKC,DEN,2027-04-12 02:30:00
+1198,Sun,2027-04-11,Utah,at,Golden State,5:30 PM,8:30 PM,,False,UTA,GSW,2027-04-12 02:30:00
+1199,Sun,2027-04-11,Sacramento,at,LA Clippers,5:30 PM,8:30 PM,,False,SAC,LAC,2027-04-12 02:30:00
+1200,Sun,2027-04-11,Phoenix,at,LA Lakers,5:30 PM,8:30 PM,,False,PHX,LAL,2027-04-12 02:30:00

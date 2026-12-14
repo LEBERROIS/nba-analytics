@@ -1,0 +1,8 @@
+pandas
+numpy
+xlsxwriter
+openpyxl
+requests
+pdfplumber
+nba_api
+tzdata
