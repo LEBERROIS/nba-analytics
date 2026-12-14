@@ -1,0 +1,31 @@
+name: Test des sources de donnees
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Tester les sites
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+          t() { echo "== $1"; curl -s -o /tmp/o.txt -w "code=%{http_code} octets=%{size_download} temps=%{time_total}s\n" --max-time 20 -A "$UA" -H "Referer: https://www.nba.com/" -H "Origin: https://www.nba.com" "$1" || echo "ECHEC/TIMEOUT"; head -c 150 /tmp/o.txt; echo; }
+          t "https://stats.nba.com/stats/leaguegamelog?Counter=0&DateFrom=&DateTo=&Direction=DESC&LeagueID=00&PlayerOrTeam=P&Season=2026-27&SeasonType=Regular+Season&Sorter=DATE"
+          t "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
+          t "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json"
+          t "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
+          t "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401810000"
+          t "https://www.basketball-reference.com/leagues/NBA_2027_games.html"
+          t "https://api.balldontlie.io/v1/games"
+          t "https://www.espn.com/nba/injuries"
+      - name: Test nba_api
+        run: |
+          pip install nba_api >/dev/null 2>&1
+          python - <<'PY'
+          from nba_api.stats.endpoints import leaguegamelog
+          try:
+              d=leaguegamelog.LeagueGameLog(season="2026-27",player_or_team_abbreviation="P",timeout=25).get_data_frames()[0]
+              print("nba_api OK lignes:",len(d))
+          except Exception as e:
+              print("nba_api ECHEC:",type(e).__name__,str(e)[:200])
+          PY
