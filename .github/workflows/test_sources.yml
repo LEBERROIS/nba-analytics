@@ -8,6 +8,7 @@ jobs:
     steps:
       - name: Tester les sites
         run: |
+          set +e
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
           t() { echo "== $1"; curl -s -o /tmp/o.txt -w "code=%{http_code} octets=%{size_download} temps=%{time_total}s\n" --max-time 20 -A "$UA" -H "Referer: https://www.nba.com/" -H "Origin: https://www.nba.com" "$1" || echo "ECHEC/TIMEOUT"; head -c 150 /tmp/o.txt; echo; }
           t "https://stats.nba.com/stats/leaguegamelog?Counter=0&DateFrom=&DateTo=&Direction=DESC&LeagueID=00&PlayerOrTeam=P&Season=2026-27&SeasonType=Regular+Season&Sorter=DATE"
