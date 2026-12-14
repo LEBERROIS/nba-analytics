@@ -16,16 +16,16 @@ SEASON = sys.argv[1] if len(sys.argv) > 1 else "2026-27"
 STYPE  = sys.argv[2] if len(sys.argv) > 2 else "Regular Season"
 TODAY  = dt.date.today().isoformat()
 
-def get(player_or_team, tries=5):
+def get(player_or_team, tries=2):
     for k in range(tries):
         try:
             time.sleep(1.5)
             r = leaguegamelog.LeagueGameLog(season=SEASON, season_type_all_star=STYPE,
-                    player_or_team_abbreviation=player_or_team, timeout=90)
+                    player_or_team_abbreviation=player_or_team, timeout=30)
             return r.get_data_frames()[0]
         except Exception as e:
             print(f"  tentative {k+1}/{tries} échouée : {e}")
-            time.sleep(8*(k+1))
+            time.sleep(4*(k+1))
     sys.exit("Échec : NBA.com ne répond pas. Réessayez plus tard ou depuis un autre réseau.")
 
 # ---------- joueurs ----------
