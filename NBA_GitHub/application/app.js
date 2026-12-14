@@ -115,6 +115,10 @@ function betsFor(games,minOdds){
 /* ---------- combinés « safe » autour d'une cote cherchée ---------- */
 function wilson(k,n){if(!n)return 0;const z=1.64,p=k/n,d=1+z*z/n;return (p+z*z/(2*n)-z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n)))/d;}
 function comboSearch(games,K,T){
+  if(K===99){ /* « au mieux » : on essaie 2 à 8 paris et on garde les combinés les plus sûrs */
+    let all=[]; for(let k=2;k<=8;k++) all=all.concat(comboSearch(games,k,T));
+    all.sort((a,b)=>b.lb-a.lb||b.n-a.n); return all;
+  }
   const fl=calInv(Math.pow(1/(T*(1+S.marge)),1/K)), legs=[];
   for(const g of games) for(const side of["h","a"]){
     const t=side==="h"?g.h:g.a;
@@ -130,7 +134,7 @@ function comboSearch(games,K,T){
       mine.sort((a,b)=>b.f-a.f); mine.slice(0,3).forEach(x=>legs.push(x));
     }
   }
-  legs.sort((a,b)=>Math.abs(a.f-fl-0.03)-Math.abs(b.f-fl-0.03)); const pool=legs.slice(0,K>3?90:K===3?45:110);
+  legs.sort((a,b)=>Math.abs(a.f-fl-0.03)-Math.abs(b.f-fl-0.03)); const pool=legs.slice(0,K>3?140:K===3?45:110);
   pool.forEach(l=>{const m=new Map(); seasonRows(l.p).forEach(r=>m.set(r[0],sv(r,l.s)>=l.t)); l.m=m;});
   const out=[], idx=[];
   const stat=sel=>{
@@ -146,20 +150,20 @@ function comboSearch(games,K,T){
     return {legs:sel,n:nmin,fj,lb,corr,multi:Object.keys(grp).length>1,prod:sel.reduce((a,x)=>a*x.o,1)};
   };
   const test=sel=>{
-    if(new Set(sel.map(x=>x.p.id)).size<sel.length) return;
+    if(new Set(sel.map(x=>x.p.id+"|"+x.s)).size<sel.length) return;
     const r=stat(sel); if(!r) return;
     const o=est(r.fj); if(o<T||o>T*1.35) return;
     r.o=o; out.push(r);
   };
   if(K>3){
     /* recherche en faisceau (beam search) : on agrandit les meilleurs combinés un pari à la fois */
-    let beam=pool.map((l,i)=>({sel:[l],i,lb:1})), W=250;
+    let beam=pool.map((l,i)=>({sel:[l],i,lb:1})), W=200;
     for(let step=2;step<=K;step++){
       const nx=[];
       for(const b of beam){
-        const used=new Set(b.sel.map(x=>x.p.id));
+        const used=new Set(b.sel.map(x=>x.p.id+"|"+x.s));
         for(let j=b.i+1;j<pool.length;j++){
-          const l=pool[j]; if(used.has(l.p.id)) continue;
+          const l=pool[j]; if(used.has(l.p.id+"|"+l.s)) continue;
           const sel=b.sel.concat([l]); const r=stat(sel); if(!r) continue;
           if(est(r.fj)>T*1.35) continue;      // trop de paris : cote déjà dépassée
           nx.push({sel,i:j,lb:r.lb,fj:r.fj});
@@ -224,7 +228,7 @@ function viewTop(){
   const K=V.topK||1;
   let h=`<h2>Mon top « safe »</h2>
   <div class="ctl"><label>Cote recherchée${K>1?" (totale)":" (minimum)"}<input type="number" id="cm" step="0.05" min="1.01" value="${S.cotemin}"></label>
-  <label>Type de pari<select id="kind">${[1,2,3,4,5,6,7,8,9,10].map(k=>`<option value="${k}" ${K===k?"selected":""}>${k===1?"Simple (1 joueur)":"Combiné de "+k+" joueurs"}</option>`).join("")}</select></label>
+  <label>Type de pari<select id="kind"><option value="99" ${K===99?"selected":""}>Au mieux (le plus sûr, 2 à 8 paris)</option>${[1,2,3,4,5,6,7,8,9,10].map(k=>`<option value="${k}" ${K===k?"selected":""}>${k===1?"Simple (1 joueur)":"Combiné de "+k+" paris"}</option>`).join("")}</select></label>
   <label>Matchs minimum<input type="number" id="mn" step="1" min="3" value="${S.minN}"></label>
   <label>Périmètre<select id="scope"><option value="all">Toute la soirée</option>${D.games.map(g=>`<option value="${esc(g.id)}" ${V.topScope===g.id?"selected":""}>${esc(AB[g.a])} – ${esc(AB[g.h])} (${hhmm(g.when)})</option>`).join("")}</select></label></div>`;
   const gs=(V.topScope&&V.topScope!=="all")?D.games.filter(g=>g.id===V.topScope):D.games;
@@ -235,9 +239,9 @@ function viewTop(){
     h+=L.length?L.map((b,i)=>betCard(b,i+1)).join(""):`<div class="empty">Aucun pari ne respecte ces critères. Baissez la cote cherchée ou le nombre de matchs.</div>`;
     return h+`<p class="muted small">Un seul pari par joueur : le seuil le plus régulier dont la cote estimée atteint ta cote. Les joueurs « Out » et ceux qui jouent moins de ${S.mpg} min en moyenne sont exclus (réglable).</p>`;
   }
-  if(K>3&&(!V.topScope||V.topScope==="all")) h+=`<div class="warn">Pour un gros combiné (4 paris et plus), choisis plutôt <b>un seul match</b> dans « Périmètre » : la recherche est plus rapide et les paris sont sur le même match.</div>`;
+  if(gs.length>1) h+=`<div class="warn">Combiné sur <b>plusieurs matchs</b> : on peut mélanger des paris de matchs différents, et plusieurs paris d'un même joueur (ex. points + rebonds). Les paris de matchs ou d'équipes différents sont supposés indépendants.</div>`;
   const C=comboSearch(gs,K,S.cotemin).slice(0,10);
-  h+=C.length?C.map((c,i)=>comboCard(c,i+1)).join(""):`<div class="empty">Aucun combiné de ${K} joueurs n'atteint cette cote avec assez de matchs en commun (${S.minN} minimum). Essaie une cote plus basse, un périmètre plus large ou moins de matchs minimum.</div>`;
+  h+=C.length?C.map((c,i)=>comboCard(c,i+1)).join(""):`<div class="empty">Aucun combiné ${K===99?"":"de "+K+" paris "}n'atteint cette cote avec assez de matchs en commun (${S.minN} minimum). Essaie une cote plus basse, un périmètre plus large ou moins de matchs minimum.</div>`;
   return h+`<p class="muted small">Classement par fréquence basse (intervalle de confiance). Pour des joueurs de la même équipe, c'est la réussite simultanée observée sur les matchs de la saison où tous ont joué ; pour des équipes différentes, le produit des fréquences, pour ne pas favoriser les petits échantillons. Cote estimée = calibrée sur des cotes Winamax réelles à partir de la fréquence observée, comprise entre ta cote et ×1,35. Un combiné reste bien plus risqué que chaque pari seul.</p>`;
 }
 
