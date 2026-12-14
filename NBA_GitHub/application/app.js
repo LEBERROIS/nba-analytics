@@ -114,9 +114,9 @@ function betsFor(games,minOdds){
 
 /* ---------- combinés « safe » autour d'une cote cherchée ---------- */
 function wilson(k,n){if(!n)return 0;const z=1.64,p=k/n,d=1+z*z/n;return (p+z*z/(2*n)-z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n)))/d;}
-function comboSearch(games,K,T){
-  if(K===99){ /* « au mieux » : on essaie 2 à 8 paris et on garde les combinés les plus sûrs */
-    let all=[]; for(let k=2;k<=8;k++) all=all.concat(comboSearch(games,k,T));
+function comboSearch(games,K,T,W0){
+  if(K===99){ /* « au mieux » : on essaie 1 à 10 paris, autant de joueurs qu'il faut, et on garde les combinés les plus sûrs */
+    let all=[]; for(let k=1;k<=(T>12?14:10);k++) all=all.concat(comboSearch(games,k,T,120));
     all.sort((a,b)=>b.lb-a.lb||b.n-a.n); return all;
   }
   const fl=calInv(Math.pow(1/(T*(1+S.marge)),1/K)), legs=[];
@@ -128,7 +128,7 @@ function comboSearch(games,K,T){
       const mine=[];
       for(const s of STATS){
         let ok=[];
-        for(const th of THR[s]){const a=freq(rows,s,th); if(!a.k) break; if(a.f>=Math.max(fl-0.14,0.5)) ok.push({p,g,side,s,t:th,f:a.f,k:a.k,n:rows.length,o:est(a.f)});}
+        for(const th of THR[s]){const a=freq(rows,s,th); if(!a.k) break; if(a.f>=Math.max(fl-(K>3?0.24:0.14),0.4)) ok.push({p,g,side,s,t:th,f:a.f,k:a.k,n:rows.length,o:est(a.f)});}
         ok.slice(-2).forEach(x=>{if(x.o>=1.05) mine.push(x);});
       }
       mine.sort((a,b)=>b.f-a.f); mine.slice(0,3).forEach(x=>legs.push(x));
@@ -157,7 +157,7 @@ function comboSearch(games,K,T){
   };
   if(K>3){
     /* recherche en faisceau (beam search) : on agrandit les meilleurs combinés un pari à la fois */
-    let beam=pool.map((l,i)=>({sel:[l],i,lb:1})), W=200;
+    let beam=pool.map((l,i)=>({sel:[l],i,lb:1})), W=W0||200;
     for(let step=2;step<=K;step++){
       const nx=[];
       for(const b of beam){
@@ -176,6 +176,7 @@ function comboSearch(games,K,T){
     beam.filter(b=>b.sel.length===K).forEach(b=>test(b.sel));
     out.sort((a,b)=>b.lb-a.lb||b.n-a.n); return out;
   }
+  if(K===1){ pool.forEach(l=>test([l])); out.sort((a,b)=>b.lb-a.lb||b.n-a.n); return out; }
   for(let i=0;i<pool.length;i++) for(let j=i+1;j<pool.length;j++){
     if(K===2) test([pool[i],pool[j]]); else for(let l=j+1;l<pool.length;l++) test([pool[i],pool[j],pool[l]]);
   }
@@ -225,10 +226,10 @@ function viewSoiree(){
 }
 
 function viewTop(){
-  const K=V.topK||1;
+  const K=V.topK||99;
   let h=`<h2>Mon top « safe »</h2>
   <div class="ctl"><label>Cote recherchée${K>1?" (totale)":" (minimum)"}<input type="number" id="cm" step="0.05" min="1.01" value="${S.cotemin}"></label>
-  <label>Type de pari<select id="kind"><option value="99" ${K===99?"selected":""}>Au mieux (le plus sûr, 2 à 8 paris)</option>${[1,2,3,4,5,6,7,8,9,10].map(k=>`<option value="${k}" ${K===k?"selected":""}>${k===1?"Simple (1 joueur)":"Combiné de "+k+" paris"}</option>`).join("")}</select></label>
+  <label>Type de pari<select id="kind"><option value="99" ${K===99?"selected":""}>Au mieux (le plus sûr : 1 à 10 paris, autant de joueurs que nécessaire)</option>${[1,2,3,4,5,6,7,8,9,10].map(k=>`<option value="${k}" ${K===k?"selected":""}>${k===1?"Simple (1 joueur)":"Combiné de "+k+" paris"}</option>`).join("")}</select></label>
   <label>Matchs minimum<input type="number" id="mn" step="1" min="3" value="${S.minN}"></label>
   <label>Périmètre<select id="scope"><option value="all">Toute la soirée</option>${D.games.map(g=>`<option value="${esc(g.id)}" ${V.topScope===g.id?"selected":""}>${esc(AB[g.a])} – ${esc(AB[g.h])} (${hhmm(g.when)})</option>`).join("")}</select></label></div>`;
   const gs=(V.topScope&&V.topScope!=="all")?D.games.filter(g=>g.id===V.topScope):D.games;
