@@ -130,23 +130,48 @@ function comboSearch(games,K,T){
       mine.sort((a,b)=>b.f-a.f); mine.slice(0,3).forEach(x=>legs.push(x));
     }
   }
-  legs.sort((a,b)=>Math.abs(a.f-fl-0.03)-Math.abs(b.f-fl-0.03)); const pool=legs.slice(0,K===3?45:110);
+  legs.sort((a,b)=>Math.abs(a.f-fl-0.03)-Math.abs(b.f-fl-0.03)); const pool=legs.slice(0,K>3?90:K===3?45:110);
   pool.forEach(l=>{const m=new Map(); seasonRows(l.p).forEach(r=>m.set(r[0],sv(r,l.s)>=l.t)); l.m=m;});
   const out=[], idx=[];
-  const test=sel=>{
-    if(new Set(sel.map(x=>x.p.id)).size<sel.length) return;
+  const stat=sel=>{
     // joueurs d'une même équipe : fréquence observée ensemble ; équipes différentes : produit (indépendance)
     const grp={}; sel.forEach(x=>(grp[x.p.t]=grp[x.p.t]||[]).push(x));
-    let fj=1,lb=1,nmin=1e9,kk=0,corr=false;
+    let fj=1,lb=1,nmin=1e9,corr=false;
     for(const t in grp){
       const q=grp[t]; let n=0,k=0;
       for(const d of q[0].m.keys()){ if(q.every(x=>x.m.has(d))){n++; if(q.every(x=>x.m.get(d)))k++;} }
-      if(n<S.minN||!k) return;
-      fj*=k/n; lb*=wilson(k,n); nmin=Math.min(nmin,n); kk=k; if(q.length>1) corr=true;
+      if(n<S.minN||!k) return null;
+      fj*=k/n; lb*=wilson(k,n); nmin=Math.min(nmin,n); if(q.length>1) corr=true;
     }
-    const o=est(fj); if(o<T||o>T*1.35) return;
-    out.push({legs:sel,n:nmin,fj,o,lb,corr,multi:Object.keys(grp).length>1,prod:sel.reduce((a,x)=>a*x.o,1)});
+    return {legs:sel,n:nmin,fj,lb,corr,multi:Object.keys(grp).length>1,prod:sel.reduce((a,x)=>a*x.o,1)};
   };
+  const test=sel=>{
+    if(new Set(sel.map(x=>x.p.id)).size<sel.length) return;
+    const r=stat(sel); if(!r) return;
+    const o=est(r.fj); if(o<T||o>T*1.35) return;
+    r.o=o; out.push(r);
+  };
+  if(K>3){
+    /* recherche en faisceau (beam search) : on agrandit les meilleurs combinés un pari à la fois */
+    let beam=pool.map((l,i)=>({sel:[l],i,lb:1})), W=250;
+    for(let step=2;step<=K;step++){
+      const nx=[];
+      for(const b of beam){
+        const used=new Set(b.sel.map(x=>x.p.id));
+        for(let j=b.i+1;j<pool.length;j++){
+          const l=pool[j]; if(used.has(l.p.id)) continue;
+          const sel=b.sel.concat([l]); const r=stat(sel); if(!r) continue;
+          if(est(r.fj)>T*1.35) continue;      // trop de paris : cote déjà dépassée
+          nx.push({sel,i:j,lb:r.lb,fj:r.fj});
+        }
+      }
+      /* on garde les combinés dont la cote avance au bon rythme vers la cote visée, puis les plus solides */
+      const tg=Math.log(T*1.12)*step/K; nx.forEach(b=>{b.d=Math.round(Math.abs(Math.log(est(b.fj))-tg)/0.06);});
+      nx.sort((a,b)=>a.d-b.d||b.lb-a.lb); beam=nx.slice(0,W); if(!beam.length) break;
+    }
+    beam.filter(b=>b.sel.length===K).forEach(b=>test(b.sel));
+    out.sort((a,b)=>b.lb-a.lb||b.n-a.n); return out;
+  }
   for(let i=0;i<pool.length;i++) for(let j=i+1;j<pool.length;j++){
     if(K===2) test([pool[i],pool[j]]); else for(let l=j+1;l<pool.length;l++) test([pool[i],pool[j],pool[l]]);
   }
@@ -199,7 +224,7 @@ function viewTop(){
   const K=V.topK||1;
   let h=`<h2>Mon top « safe »</h2>
   <div class="ctl"><label>Cote recherchée${K>1?" (totale)":" (minimum)"}<input type="number" id="cm" step="0.05" min="1.01" value="${S.cotemin}"></label>
-  <label>Type de pari<select id="kind"><option value="1" ${K===1?"selected":""}>Simple (1 joueur)</option><option value="2" ${K===2?"selected":""}>Combiné de 2 joueurs</option><option value="3" ${K===3?"selected":""}>Combiné de 3 joueurs</option></select></label>
+  <label>Type de pari<select id="kind">${[1,2,3,4,5,6,7,8,9,10].map(k=>`<option value="${k}" ${K===k?"selected":""}>${k===1?"Simple (1 joueur)":"Combiné de "+k+" joueurs"}</option>`).join("")}</select></label>
   <label>Matchs minimum<input type="number" id="mn" step="1" min="3" value="${S.minN}"></label>
   <label>Périmètre<select id="scope"><option value="all">Toute la soirée</option>${D.games.map(g=>`<option value="${esc(g.id)}" ${V.topScope===g.id?"selected":""}>${esc(AB[g.a])} – ${esc(AB[g.h])} (${hhmm(g.when)})</option>`).join("")}</select></label></div>`;
   const gs=(V.topScope&&V.topScope!=="all")?D.games.filter(g=>g.id===V.topScope):D.games;
@@ -210,6 +235,7 @@ function viewTop(){
     h+=L.length?L.map((b,i)=>betCard(b,i+1)).join(""):`<div class="empty">Aucun pari ne respecte ces critères. Baissez la cote cherchée ou le nombre de matchs.</div>`;
     return h+`<p class="muted small">Un seul pari par joueur : le seuil le plus régulier dont la cote estimée atteint ta cote. Les joueurs « Out » et ceux qui jouent moins de ${S.mpg} min en moyenne sont exclus (réglable).</p>`;
   }
+  if(K>3&&(!V.topScope||V.topScope==="all")) h+=`<div class="warn">Pour un gros combiné (4 paris et plus), choisis plutôt <b>un seul match</b> dans « Périmètre » : la recherche est plus rapide et les paris sont sur le même match.</div>`;
   const C=comboSearch(gs,K,S.cotemin).slice(0,10);
   h+=C.length?C.map((c,i)=>comboCard(c,i+1)).join(""):`<div class="empty">Aucun combiné de ${K} joueurs n'atteint cette cote avec assez de matchs en commun (${S.minN} minimum). Essaie une cote plus basse, un périmètre plus large ou moins de matchs minimum.</div>`;
   return h+`<p class="muted small">Classement par fréquence basse (intervalle de confiance). Pour des joueurs de la même équipe, c'est la réussite simultanée observée sur les matchs de la saison où tous ont joué ; pour des équipes différentes, le produit des fréquences, pour ne pas favoriser les petits échantillons. Cote estimée = calibrée sur des cotes Winamax réelles à partir de la fréquence observée, comprise entre ta cote et ×1,35. Un combiné reste bien plus risqué que chaque pari seul.</p>`;
@@ -337,8 +363,17 @@ function legInfo(l){
 let BK={}; try{BK=JSON.parse(localStorage.getItem("nba_bk")||"{}");}catch(e){}
 let MISE=10; try{MISE=+localStorage.getItem("nba_mise")||10;}catch(e){}
 const num=v=>{const x=parseFloat(String(v).replace(",",".")); return x>0?x:null;};
+function legPlayers(x){
+  const g=x.g?gById(x.g):null, teams=g?[g.h,g.a]:[x.p.t];
+  return teams.map(t=>`<optgroup label="${esc(AB[t])}">${BYTEAM[t].map(q=>`<option value="${q.id}" ${q.id===x.p.id?"selected":""}>${esc(q.n)}${g&&isOut(g,q.id)?" (Out)":""}</option>`).join("")}</optgroup>`).join("");
+}
 function legCard(x,i){
-  return `<div class="card bet"><div class="rk num">${i+1}</div><div><div class="nm">${esc(x.p.n)} <span class="muted">${esc(AB[x.p.t])}</span></div><div><b class="num">${tl(x.l.t,x.l.s)}</b> · <span class="muted">${esc(x.m)}</span></div>
+  const T=THP[x.l.s].includes(x.l.t)?THP[x.l.s]:THP[x.l.s].concat([x.l.t]).sort((u,v)=>u-v);
+  return `<div class="card bet"><div class="rk num">${i+1}</div><div>
+   <label class="small muted" style="display:block">Joueur<select data-lp="${i}">${legPlayers(x)}</select></label>
+   <div class="ctl" style="margin-top:6px"><label class="small muted">Statistique<select data-ls="${i}">${STATS.map(s=>`<option value="${s}" ${s===x.l.s?"selected":""}>${esc(SL[s]||s)}</option>`).join("")}</select></label>
+   <label class="small muted">Seuil<select data-lt="${i}">${T.map(t=>`<option value="${t}" ${t===x.l.t?"selected":""}>${tl(t,x.l.s)}</option>`).join("")}</select></label></div>
+   <div class="small muted" style="margin-top:4px">${esc(x.m)}</div>
    <div class="small num" style="margin-top:3px"><b>${fp(x.a.f)}</b> saison (${x.a.k}/${x.a.n}) · cote estimée ${f2(x.eo)}</div>
    <label class="small muted" style="display:block;margin-top:6px">Cote du bookmaker (optionnel)<input class="lo" data-lo="${i}" inputmode="decimal" placeholder="ex. ${f2(x.eo)}" value="${x.real?String(x.l.o).replace(".",","):""}"></label></div>
    <div class="od num">${f2(x.o)}<small>${x.real?"cote saisie":"cote estimée"}</small><button class="add" data-rm="${i}">Retirer</button></div></div>`;
@@ -364,7 +399,12 @@ function comboBlock(I,key,title){
 }
 function viewCart(){
   let h=`<h2>Panier (pari combiné)</h2>`;
-  if(!CART.length) return h+`<div class="empty">Panier vide. Touchez « + Panier » sur un pari (onglets Top safe, Match ou Calculateur) pour comparer plusieurs sélections et préparer un « Mon match ».</div>`;
+  const nL=CART.length, gsel=V.cartGame&&gById(V.cartGame)?V.cartGame:(D.games[0]&&D.games[0].id);
+  h+=`<div class="card"><b>Combiné A — je compose mon combiné</b> <span class="muted small">jusqu'à 10 paris, au choix (même match ou non)</span>
+   <div class="ctl" style="margin-top:6px"><label>Match pour la nouvelle ligne<select id="cgame">${D.games.map(g=>`<option value="${esc(g.id)}" ${g.id===gsel?"selected":""}>${esc(AB[g.a])} – ${esc(AB[g.h])} (${hhmm(g.when)})</option>`).join("")}</select></label>
+   <button class="add" data-newleg="1" ${nL>=10?"disabled":""}>+ Ajouter une ligne (${nL}/10)</button></div>
+   <div class="small muted">Chaque ligne se modifie : joueur (des deux équipes du match), statistique, seuil. Les cotes saisies sont effacées quand tu changes le pari.</div></div>`;
+  if(!CART.length) return h+`<div class="empty">Aucune ligne. Touche « + Ajouter une ligne », ou « + Panier » sur un pari (onglets Top safe, Match ou Calculateur).</div>`;
   const I=CART.map(legInfo);
   const order=[]; I.forEach((x,i)=>{const g=x.g||"none"; let o=order.find(q=>q.g===g); if(!o){o={g,idx:[]};order.push(o);} o.idx.push(i);});
   h+=`<div class="ctl"><label>Mise (€)<input class="lo" id="mise" inputmode="decimal" value="${String(MISE).replace(".",",")}"></label></div>`;
@@ -449,6 +489,12 @@ $("#view").addEventListener("click",e=>{
   const ac=e.target.closest("[data-addc]"); if(ac){ac.dataset.addc.split(";").forEach(q=>{const [pid,st,t]=q.split("|"); if(!CART.some(x=>x.pid==+pid&&x.s===st&&x.t==+t)) CART.push({pid:+pid,s:st,t:+t});}); saveC(); ac.textContent="Ajouté ✓"; ac.disabled=true; return;}
   const ad=e.target.closest("[data-add]"); if(ad){const [pid,st,t]=ad.dataset.add.split("|"); const co=$("#co"), ov=co?num(co.value):null; const ex=CART.find(x=>x.pid==+pid&&x.s===st&&x.t==+t); if(ex){if(ov>1)ex.o=ov;} else CART.push(ov>1?{pid:+pid,s:st,t:+t,o:ov}:{pid:+pid,s:st,t:+t}); saveC(); ad.textContent="Ajouté ✓"; ad.disabled=true; return;}
   if(e.target.closest("[data-gocart]")){V.tab="cart";render();return;}
+  const nl=e.target.closest("[data-newleg]"); if(nl){
+    const g=gById(V.cartGame&&gById(V.cartGame)?V.cartGame:D.games[0].id); if(!g||CART.length>=10) return;
+    const pool=BYTEAM[g.h].concat(BYTEAM[g.a]).filter(q=>!isOut(g,q.id)&&q.av[0]>=S.mpg).sort((u,v)=>v.av[0]-u.av[0]);
+    const q=pool.find(z=>!CART.some(c=>c.pid===z.id))||pool[0]||BYTEAM[g.h][0]; if(!q) return;
+    const r=seasonRows(q), th=THP.PTS.find(t=>freq(r,"PTS",t).f<=0.8)||THP.PTS[0];
+    CART.push({pid:q.id,s:"PTS",t:th}); saveC(); rerender(); return;}
   const rm=e.target.closest("[data-rm]"); if(rm){CART.splice(+rm.dataset.rm,1);saveC();rerender();return;}
   if(e.target.closest("[data-clear]")){CART=[];saveC();rerender();return;}
   const ms=e.target.closest("[data-ms]"); if(ms){V.ms=ms.dataset.ms;V.mt=null;rerender();return;}
@@ -476,6 +522,10 @@ $("#view").addEventListener("change",e=>{
   else if(id==="mn"){S.minN=Math.max(3,Math.round(+e.target.value)||DEF.minN);saveS();rerender();}
   else if(id==="scope"){V.topScope=e.target.value;rerender();}
   else if(id==="kind"){V.topK=+e.target.value;rerender();}
+  else if(id==="cgame"){V.cartGame=e.target.value;rerender();}
+  else if(e.target.dataset.lp!==undefined){const L=CART[+e.target.dataset.lp]; if(L){L.pid=+e.target.value; delete L.o; saveC(); rerender();}}
+  else if(e.target.dataset.ls!==undefined){const L=CART[+e.target.dataset.ls]; if(L){L.s=e.target.value; const r=seasonRows(PID[L.pid]); L.t=THP[L.s].find(t=>freq(r,L.s,t).f<=0.8)||THP[L.s][0]; delete L.o; saveC(); rerender();}}
+  else if(e.target.dataset.lt!==undefined){const L=CART[+e.target.dataset.lt]; if(L){L.t=+e.target.value; delete L.o; saveC(); rerender();}}
   else if(e.target.dataset.lo!==undefined){const i=+e.target.dataset.lo, v=num(e.target.value); if(CART[i]){if(v>1)CART[i].o=v; else delete CART[i].o; saveC(); rerender();}}
   else if(e.target.dataset.bk!==undefined){const v=num(e.target.value); if(v>1)BK[e.target.dataset.bk]=v; else delete BK[e.target.dataset.bk]; try{localStorage.setItem("nba_bk",JSON.stringify(BK));}catch(x){} rerender();}
   else if(id==="mise"){MISE=num(e.target.value)||10; try{localStorage.setItem("nba_mise",String(MISE));}catch(x){} rerender();}
