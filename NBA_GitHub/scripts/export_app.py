@@ -61,6 +61,10 @@ for st, col in CONC.items():
     r0 = s0.rank(method="min"); r1 = s1.rank(method="min")
     for a in s0.index: dconc.setdefault(a, {})[st] = [round(float(s0[a]), 1), int(r0[a]), int(r1[a])]
 for a in teams: teams[a]["dc"] = dconc.get(a, {})
+# historique des scores de la saison (domicile 1/0, points marqués, points encaissés) : sert aux fréquences réelles des paris d'équipe
+for a in teams:
+    _g = T[T.equipe == a].sort_values("date")
+    teams[a]["tg"] = [[days(r.date), 1 if r.lieu == "Domicile" else 0, int(r.PTS), int(r.PTS_c), aidx.get(r.adv, -1)] for r in _g.itertuples()]
 
 # ---------------- joueurs ----------------
 Hs = J[(J.saison == SEAS) & (J.competition == "Saison régulière")]
