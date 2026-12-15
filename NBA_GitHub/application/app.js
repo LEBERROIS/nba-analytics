@@ -276,17 +276,20 @@ const disc=`<div class="warn">Les cotes affichées sont des <b>estimations</b> c
 /* importance d'un joueur dans son équipe : place au classement des minutes / des points, part des points de l'équipe */
 function impact(id){
   const p=PID[id]; if(!p) return null; const L=BYTEAM[p.t], av=p.av, T=TEAMS[p.t];
-  const rm=[...L].sort((x,y)=>y.av[0]-x.av[0]).findIndex(x=>x.id===id)+1, rp=[...L].sort((x,y)=>y.av[1]-x.av[1]).findIndex(x=>x.id===id)+1;
-  const part=T.s&&T.s.PTS?av[1]/T.s.PTS[0]:null;
-  const niv=rm<=5?"titulaire":rm<=8?"rotation":"petit rôle";
-  return {t:p.t,rm,rp,part,niv,av};
+  const rk=k=>[...L].sort((x,y)=>y.av[k]-x.av[k]).findIndex(x=>x.id===id)+1;
+  const rm=rk(0), niv=rm<=5?"titulaire":rm<=8?"rotation":"petit rôle";
+  /* la stat où il pèse le plus dans son équipe : rang dans l'équipe, puis part du total de l'équipe */
+  const S2=[[1,"marqueur","pts","PTS"],[2,"rebondeur","reb","REB"],[3,"passeur","passes","AST"]].map(([k,nom,u,c])=>{const tot=T.s&&T.s[c]?T.s[c][0]:null; return {nom,u,v:av[k],r:rk(k),part:tot?av[k]/tot:null};});
+  S2.sort((x,y)=>x.r-y.r||(y.part||0)-(x.part||0));
+  const best=S2.filter((x,n)=>n===0||x.r<=2).slice(0,2);
+  return {t:p.t,rm,niv,av,best};
 }
 function absBlock(g,ab){
   if(!ab.length) return `<div class="line"><span class="muted small">Aucun absent déclaré dans le rapport</span></div>`;
   const by={}; ab.forEach(a=>{const im=impact(a.id); const t=im?im.t:-1; (by[t]=by[t]||[]).push({a,im});});
   return Object.keys(by).sort((x,y)=>(+x===g.a?-1:1)).map(t=>{
     const rows=by[t].sort((x,y)=>(y.im?y.im.av[0]:0)-(x.im?x.im.av[0]:0));
-    return `<div class="line abt"><b>${+t>=0?esc(AB[+t]):"Équipe non identifiée"}</b> <span class="muted small">absents</span>${rows.map(({a,im})=>`<div class="abp"><span class="pill ${stTag(a.s)}" style="background:${STC[a.s]||""};color:#222">${esc(a.p)} · ${FR[a.s]||a.s}</span>${im?` <span class="small num imp"><b>${im.niv}</b> · ${im.rm===1?"1<sup>er</sup>":im.rm+"<sup>e</sup>"} aux minutes (${f1(im.av[0])} min) · ${im.rp===1?"1<sup>er</sup>":im.rp+"<sup>e</sup>"} marqueur (${f1(im.av[1])} pts${im.part?", "+Math.round(im.part*100)+" % des points de l\'équipe":""})</span>`:` <span class="muted small">peu de données (rôle limité)</span>`}</div>`).join("")}</div>`;
+    return `<div class="line abt"><b>${+t>=0?esc(AB[+t]):"Équipe non identifiée"}</b> <span class="muted small">absents</span>${rows.map(({a,im})=>`<div class="abp"><span class="pill ${stTag(a.s)}" style="background:${STC[a.s]||""};color:#222">${esc(a.p)} · ${FR[a.s]||a.s}</span>${im?` <span class="small num imp"><b>${im.niv}</b> · ${f1(im.av[0])} min (${im.rm===1?"1<sup>er</sup>":im.rm+"<sup>e</sup>"}) · ${im.best.map(x=>`<b>${x.r===1?"1<sup>er</sup>":x.r+"<sup>e</sup>"} ${x.nom}</b> (${f1(x.v)} ${x.u}${x.part?", "+Math.round(x.part*100)+" % du total de l\'équipe":""})`).join(" · ")}</span>`:` <span class="muted small">peu de données (rôle limité)</span>`}</div>`).join("")}</div>`;
   }).join("");
 }
 function viewSoiree(){
