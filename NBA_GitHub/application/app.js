@@ -4,6 +4,8 @@ const D=window.NBA; if(!D){document.getElementById("view").textContent="Données
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fp=x=>x==null?"–":Math.round(x*100)+"%";
+const fcl=f=>f==null?"":f>=0.75?"hi":f>=0.55?"md":"lo";   /* vert ≥ 75 %, orange 55–75 %, rouge < 55 % */
+const fb=f=>`<b class="fq ${fcl(f)} num">${fp(f)}</b>`;
 const f2=x=>x==null?"–":x.toFixed(2).replace(".",",");
 const SL={PTS:"points",REB:"rebonds",AST:"passes","3PM":"tirs à 3 pts",PR:"pts + reb",PA:"pts + passes",RA:"reb + passes",PRA:"pts + reb + passes"};
 const tl=(t,s)=>"+"+(t-0.5).toFixed(1).replace(".",",")+" "+(SL[s]||s);
@@ -14,17 +16,39 @@ const ord=n=>n===1?"1er":n+"e";
 const DEF=D.cfg; let S={marge:DEF.marge,cotemin:DEF.cotemin,minN:DEF.minN,role:DEF.role.slice(),mpg:20};
 try{const j=localStorage.getItem("nba_reglages"); if(j) S=Object.assign(S,JSON.parse(j));}catch(e){}
 const saveS=()=>{try{localStorage.setItem("nba_reglages",JSON.stringify(S));}catch(e){}};
+/* types de paris autorisés dans les classements (oui/non par statistique) */
+const onT=s=>!Array.isArray(S.types)||S.types.includes(s);
+const TNAME={PTS:"Points",REB:"Rebonds",AST:"Passes","3PM":"3 points",PR:"Pts+reb",PA:"Pts+passes",RA:"Reb+passes",PRA:"Pts+reb+passes"};
+function typeChips(){
+  const all=STATS.every(onT), simple=["PTS","REB","AST","3PM"], only4=STATS.every(x=>onT(x)===simple.includes(x));
+  return `<div class="card typebox"><b>Types de paris</b> <span class="muted small">touche pour activer ou désactiver</span>
+  <div class="chips" style="margin-top:8px">${STATS.map(x=>`<button aria-pressed="${onT(x)}" data-ty="${x}">${onT(x)?"✓ ":""}${esc(TNAME[x]||x)}</button>`).join("")}</div>
+  <div class="chips" style="margin-top:6px"><span class="muted small" style="align-self:center">Paris d'équipe :</span>${EQK.map(([k,l])=>`<button aria-pressed="${onEQ(k)}" data-eqt="${k}">${onEQ(k)?"✓ ":""}${l}</button>`).join("")}</div>
+  <div class="chips" style="margin-top:6px"><button class="mini" aria-pressed="${all}" data-typ="all">Tous</button><button class="mini" aria-pressed="${only4}" data-typ="simples">Sans les cumuls (points, rebonds, passes, 3 points)</button></div></div>`;
+}
 
 /* ---------- index des données ---------- */
 const TEAMS=D.teams, AB=TEAMS.map(t=>t.a), PLY=D.players, PID={}; PLY.forEach(p=>PID[p.id]=p);
 const BYTEAM=AB.map(()=>[]); PLY.forEach(p=>BYTEAM[p.t].push(p)); BYTEAM.forEach(l=>l.sort((a,b)=>b.av[0]-a.av[0]));
 const STATS=D.stats, THR=D.thr;
+/* cotes Winamax relevées (vidéos d'écran) : cote réelle quand elle existe, sinon estimation */
+const CO={}; (function(){const C=window.NBA_COTES; if(!C||!C.games) return; for(const gid in C.games){for(const r of C.games[gid].p){const k=r[0]+"|"+r[1]; const e=CO[k]||(CO[k]={g:gid,m:{}}); e.m[r[2]]=r[3];}}})();
+const realOdd=(pid,s,t,g)=>{const c=CO[pid+"|"+s]; return c&&g&&c.g===g.id&&c.m[t]!=null?c.m[t]:null;};
+const realThr=(pid,s,g)=>{const c=CO[pid+"|"+s]; return c&&g&&c.g===g.id?Object.keys(c.m).map(Number).sort((a,b)=>a-b):null;};
 /* seuils PARIABLES : grille proposée par les bookmakers (points et combinés de points par paliers de 5, autres : tous les x,5) */
 const gridOK=(s,t)=>(!(["PTS","PR","PA","PRA"].includes(s))||t%5===0)&&t>=({REB:2,AST:2,"3PM":2,RA:3}[s]||1);
 const THP=Object.fromEntries(STATS.map(s=>[s,THR[s].filter(t=>gridOK(s,t))]));
 const LABD={PTS:"points concédés",REB:"rebonds concédés",AST:"passes concédées","3PM":"tirs à 3 pts concédés",PR:"points + rebonds concédés",PA:"points + passes concédés",RA:"rebonds + passes concédés",PRA:"points + rebonds + passes concédés"};
 const sv=(r,s)=>s==="PTS"?r[5]:s==="REB"?r[6]:s==="AST"?r[7]:s==="3PM"?r[8]:s==="PR"?r[5]+r[6]:s==="PA"?r[5]+r[7]:s==="RA"?r[6]+r[7]:r[5]+r[6]+r[7];
 const seasonRows=p=>p.g.filter(r=>r[3]===0);
+/* ajustement à l'adversaire : les matchs joués contre des défenses proches de celle de l'adversaire du soir (stat concédée comparable) pèsent plus lourd dans la fréquence ; poids plancher 0,2 pour garder un échantillon utile */
+const _adjc={};
+function adjRows(p,opp){
+  const rows=seasonRows(p); if(S.noadj||opp==null||opp<0) return rows;
+  const key=p.id+"|"+opp; if(_adjc[key]&&_adjc[key].n===rows.length) return _adjc[key].r;
+  const to=TEAMS[opp].dc||{}; const r=rows.map(x=>{const z=TEAMS[x[1]]&&TEAMS[x[1]].dc; if(!z) return x; const y=x.slice(); y.W={}; for(const s in to){const a=z[s],b=to[s]; y.W[s]=(a&&b&&a[0]>0&&b[0]>0)?Math.max(0.2,Math.exp(-Math.pow(Math.log(a[0]/b[0]),2)/(2*0.05*0.05))):1;} return y;});
+  _adjc[key]={n:rows.length,r}; return r;
+}
 /* absence d'un coéquipier un jour d : aucun match enregistré ce jour-là, alors qu'il a déjà joué (et rejoue) pour la saison concernée */
 const dayIdx={}; const dset=id=>dayIdx[id]||(dayIdx[id]=(()=>{const q=PID[id]; const m=new Map(); if(q) q.g.forEach(r=>m.set(r[0],r[3])); return m;})());
 function absentOn(id,d,sf){const q=PID[id]; if(!q) return null; const m=dset(id); if(m.has(d)) return false;
@@ -43,7 +67,7 @@ function rowsFor(p,scope,where,opp,abs,grp){
   if(scope==="10") r=r.slice(-10);
   return r;
 }
-function freq(rows,s,t){let k=0;for(const r of rows) if(sv(r,s)>=t)k++; return {k,n:rows.length,f:rows.length?k/rows.length:null};}
+function freq(rows,s,t){let k=0,w=0,wk=0;for(const r of rows){const x=r.W?(r.W[s]!=null?r.W[s]:1):1; w+=x; if(sv(r,s)>=t){k++;wk+=x;}} return {k,n:rows.length,f:rows.length?(w?wk/w:0):null};}
 const CAL=[-0.0442,0.8876,0.3938]; // calibration sur ~760 cotes Winamax réelles (3 matchs, 12/12/2026)
 const calP=(f,n)=>{n=n||22; const fs=(f*n+1)/(n+2), q=Math.min(.98,Math.max(.02,fs)), x=Math.log(q/(1-q)); return 1/(1+Math.exp(-(CAL[0]*x*x+CAL[1]*x+CAL[2])));};
 const calInv=p=>{const y=Math.log(p/(1-p)), d=CAL[1]*CAL[1]-4*CAL[0]*(CAL[2]-y), x=(-CAL[1]+Math.sqrt(Math.max(0,d)))/(2*CAL[0]); return 1/(1+Math.exp(-x));};
@@ -77,19 +101,20 @@ const rankCol=r=>r==null?"transparent":`hsl(${Math.round(120*(1-(r-1)/29))} 62% 
 
 /* ---------- meilleur pari d'un joueur ---------- */
 function bestBet(p,opp,g){
-  const rows=seasonRows(p); const n=rows.length; if(n<S.minN) return null;
+  const rows=adjRows(p,opp); const n=rows.length; if(n<S.minN) return null;
   const last=rows.slice(-10); let best=null;
-  for(const s of STATS){
-    for(const t of THP[s]){
+  for(const s of STATS){ if(!onT(s)) continue;
+    for(const t of (realThr(p.id,s,g)||THP[s])){
       const a=freq(rows,s,t); if(!a.k||a.f<0.04) break;
-      const o=est(a.f); if(o>=S.cotemin){
-        const b=freq(last,s,t); const c={p,s,t,k:a.k,n,f:a.f,f10:b.f,o,fo:fair(a.f)};
+      if(isEx(p.id,s,t)) continue;
+      const ro=realOdd(p.id,s,t,g), o=ro!=null?ro:est(a.f); if(o>=Math.max(S.cotemin,S.lmin||0)){ if(S.lmax&&o>S.lmax) break;
+        const b=freq(last,s,t); const c={p,s,t,k:a.k,n,f:a.f,f10:b.f,o,fo:fair(a.f),real:ro!=null};
         if(!best||c.f>best.f+1e-9||(Math.abs(c.f-best.f)<1e-9&&(c.f10>best.f10+1e-9||(Math.abs(c.f10-best.f10)<1e-9&&n>best.n)))) best=c;
         break;
       }
     }
   }
-  return best;
+  return (best&&S.fmin&&best.f<S.fmin-1e-9)?null:best;
 }
 function notes(c,g,side){
   const out=[]; const opp=side==="h"?g.a:g.h;
@@ -114,45 +139,82 @@ function betsFor(games,minOdds){
 
 /* ---------- combinés « safe » autour d'une cote cherchée ---------- */
 function wilson(k,n){if(!n)return 0;const z=1.64,p=k/n,d=1+z*z/n;return (p+z*z/(2*n)-z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n)))/d;}
+const exK=(pid,st,t)=>pid+"|"+st+"|"+t; const isEx=(pid,st,t)=>(S.excl||[]).includes(exK(pid,st,t));
+const COMB=["PTS","REB","AST","3PM","EQ"];
+/* paris d'équipe (cotes Winamax relevées) : probabilité = la plus prudente entre le modèle (loi normale sur les points attendus) et la probabilité du marché sans marge */
+const PhiE=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p;};
+const EQK=[["win","Vainqueur"],["hcp","Handicap"],["tot","Total du match"],["tt","Total d'une équipe"]];
+const onEQ=k=>!S.eqoff&&(!Array.isArray(S.eqt)||S.eqt.includes(k));
+const EQL={};
+function teamLegs(g){
+  const T=((window.NBA_COTES&&window.NBA_COTES.games||{})[g.id]||{}).T, e=expect(g); if(!T||!e) return [];
+  const H=TEAMS[g.h],A=TEAMS[g.a], sdm=Math.sqrt((H.sd||10)**2+(A.sd||10)**2), mg=e.eh-e.ea, ng=Math.min(H.ng||0,A.ng||0), out=[]; let i=0;
+  /* fréquence réelle de la saison : part des matchs de l'équipe (ou des deux équipes) où le pari aurait passé */
+  /* ajustement à l'adversaire : chaque match passé est ramené à ce qu'il aurait été contre l'adversaire du soir (défense et attaque moyennes de l'adversaire de l'époque comparées à celles de l'adversaire du soir) */
+  let hs=0,hn=0; TEAMS.forEach(t=>(t.tg||[]).forEach(r=>{if(r[1]){hs+=r[2]-r[3];hn++;}})); const hca=hn?hs/hn/2:0;   /* avantage du terrain : moitié de l'écart moyen à domicile */
+  const adj=(rows,me,opp,homeTonight)=>rows.map(r=>{const z=TEAMS[r[4]]; if(!z||!z.s.PTSC||!opp.s.PTSC) return r;
+    let pts=r[2]-(z.s.PTSC[0]-opp.s.PTSC[0]), al=r[3]-(z.s.PTS[0]-opp.s.PTS[0]);
+    const pz=(me.s.PACE[0]+z.s.PACE[0])/2, pt=(me.s.PACE[0]+opp.s.PACE[0])/2, k=pz>0?pt/pz:1; pts*=k; al*=k;   /* rythme : même match joué à la vitesse du soir */
+    const dv=(homeTonight?1:-1)-(r[1]?1:-1); pts+=dv*hca/2; al-=dv*hca/2;                                          /* lieu : domicile / extérieur */
+    return [r[0],r[1],pts,al,r[4]];});
+  const hh=adj(H.tg||[],H,A,true), aa=adj(A.tg||[],A,H,false);
+  const hist=(fh,fa)=>{let k=0,n=0; if(fh){hh.forEach(r=>{n++;if(fh(r))k++;});} if(fa){aa.forEach(r=>{n++;if(fa(r))k++;});} return n>=8?{k:Math.round(k),n,f:(k+1)/(n+2)}:null;};
+  const add=(k,lab,pm,o,po,hs)=>{ if(!(o>1)||po==null||!onEQ(k.slice(0,3)==="tth"||k.slice(0,3)==="tta"?"tt":k.slice(0,3))) return; const f=Math.min(pm,po,hs?hs.f:1); out.push({eq:true,g,side:"h",p:{id:"EQ|"+g.id+"|"+k,n:lab,t:g.h},s:"EQ",t:i++,lab,f,fm:pm,fo:po,hk:hs?hs.k:null,hn:hs?hs.n:null,k:hs?hs.k:0,n:hs?hs.n:ng,o,real:true}); };
+  const two=(k,l1,l2,o1,o2,pm1,h1,h2)=>{const s=1/o1+1/o2; add(k,l1,pm1,o1,(1/o1)/s,h1); add(k,l2,1-pm1,o2,(1/o2)/s,h2);};
+  if(T.res){const s=1/T.res.h+1/T.res.x+1/T.res.a; add("win",AB[g.h]+" gagne",PhiE(mg/sdm),T.res.h,(1/T.res.h)/s,hist(r=>r[2]>r[3])); add("win",AB[g.a]+" gagne",1-PhiE(mg/sdm),T.res.a,(1/T.res.a)/s,hist(null,r=>r[2]>r[3]));}
+  else if(T.win) two("win",AB[g.h]+" gagne",AB[g.a]+" gagne",T.win.h,T.win.a,PhiE(mg/sdm),hist(r=>r[2]>r[3]),hist(null,r=>r[2]>r[3]));
+  (T.hcp||[]).forEach(r=>two("hcp"+r.l,AB[g.h]+" "+(r.l>0?"+":"")+String(r.l).replace(".",","),AB[g.a]+" "+(-r.l>0?"+":"")+String(-r.l).replace(".",","),r.h,r.a,PhiE((mg+r.l)/sdm),hist(x=>x[2]-x[3]+r.l>0),hist(null,x=>x[2]-x[3]-r.l>0)));
+  (T.tot||[]).forEach(r=>two("tot"+r.l,"Match : plus de "+String(r.l).replace(".",","),"Match : moins de "+String(r.l).replace(".",","),r.p,r.m,1-PhiE((r.l-e.tot)/sdm),hist(x=>x[2]+x[3]>r.l,x=>x[2]+x[3]>r.l),hist(x=>x[2]+x[3]<r.l,x=>x[2]+x[3]<r.l)));
+  (T.tth||[]).forEach(r=>two("tth"+r.l,AB[g.h]+" : plus de "+String(r.l).replace(".",","),AB[g.h]+" : moins de "+String(r.l).replace(".",","),r.p,r.m,1-PhiE((r.l-e.eh)/(H.sd||10)),hist(x=>x[2]>r.l),hist(x=>x[2]<r.l)));
+  (T.tta||[]).forEach(r=>two("tta"+r.l,AB[g.a]+" : plus de "+String(r.l).replace(".",","),AB[g.a]+" : moins de "+String(r.l).replace(".",","),r.p,r.m,1-PhiE((r.l-e.ea)/(A.sd||10)),hist(null,x=>x[2]>r.l),hist(null,x=>x[2]<r.l)));
+  out.forEach(x=>{EQL[exK(x.p.id,x.s,x.t)]=x.lab+" ("+AB[g.a]+"–"+AB[g.h]+")";});
+  return out;
+}
 function comboSearch(games,K,T,W0){
   if(K===99){ /* « au mieux » : on essaie 1 à 10 paris, autant de joueurs qu'il faut, et on garde les combinés les plus sûrs */
-    let all=[]; for(let k=1;k<=(T>12?14:10);k++) all=all.concat(comboSearch(games,k,T,120));
-    all.sort((a,b)=>b.lb-a.lb||b.n-a.n); return all;
+    let all=[]; const ks=T>30?[8,10,12,14,16,18,20]:T>12?[2,3,4,5,6,7,8,10,12,14]:[1,2,3,4,5,6,7,8,9,10];
+    for(const k of ks) all=all.concat(comboSearch(games,k,T,100));
+    all.sort((a,b)=>b.sm-a.sm||b.n-a.n); return all;
   }
   const fl=calInv(Math.pow(1/(T*(1+S.marge)),1/K)), legs=[];
   for(const g of games) for(const side of["h","a"]){
     const t=side==="h"?g.h:g.a;
     for(const p of BYTEAM[t]){
       if(isOut(g,p.id)||p.av[0]<S.mpg) continue;
-      const rows=seasonRows(p); if(rows.length<S.minN) continue;
+      const rows=adjRows(p,side==="h"?g.a:g.h); if(rows.length<S.minN) continue;
       const mine=[];
-      for(const s of STATS){
+      for(const s of STATS){ if(!onT(s)) continue;
         let ok=[];
-        for(const th of THR[s]){const a=freq(rows,s,th); if(!a.k) break; if(a.f>=Math.max(fl-(K>3?0.24:0.14),0.4)) ok.push({p,g,side,s,t:th,f:a.f,k:a.k,n:rows.length,o:est(a.f)});}
-        ok.slice(-2).forEach(x=>{if(x.o>=1.05) mine.push(x);});
+        for(const th of (realThr(p.id,s,g)||THR[s])){const a=freq(rows,s,th); if(!a.k) break; const ro=realOdd(p.id,s,th,g); if(a.f>=Math.max(fl-(K>3?0.24:0.14),0.4)) ok.push({p,g,side,s,t:th,f:a.f,k:a.k,n:rows.length,o:ro!=null?ro:est(a.f),real:ro!=null});}
+        ok.filter(x=>!isEx(x.p.id,x.s,x.t)&&x.o>=(S.lmin||1.02)&&(!S.lmax||x.o<=S.lmax)&&(!S.fmin||x.f>=S.fmin-1e-9)).slice(-2).forEach(x=>mine.push(x));
       }
-      mine.sort((a,b)=>b.f-a.f); mine.slice(0,3).forEach(x=>legs.push(x));
+      mine.sort((a,b)=>(Math.round(b.f*100)-(COMB.includes(b.s)?0:3))-(Math.round(a.f*100)-(COMB.includes(a.s)?0:3))); mine.slice(0,3).forEach(x=>legs.push(x));
     }
   }
-  legs.sort((a,b)=>Math.abs(a.f-fl-0.03)-Math.abs(b.f-fl-0.03)); const pool=legs.slice(0,K>3?140:K===3?45:110);
-  pool.forEach(l=>{const m=new Map(); seasonRows(l.p).forEach(r=>m.set(r[0],sv(r,l.s)>=l.t)); l.m=m;});
+  for(const g of games) teamLegs(g).filter(x=>!isEx(x.p.id,x.s,x.t)&&x.f>=Math.max(fl-(K>3?0.24:0.14),0.4)&&x.o>=(S.lmin||1.02)&&(!S.lmax||x.o<=S.lmax)&&(!S.fmin||x.f>=S.fmin-1e-9)).forEach(x=>legs.push(x));
+  const pen=l=>COMB.includes(l.s)?0:0.03; /* à égalité, les paris simples (combinables dans un même match) passent avant les performances */
+  const lo=Math.log(T)/K, sc=l=>Math.round(Math.abs(l.f-fl-0.03)*100)/100+pen(l)+0.001*Math.abs(Math.log(l.o)-lo);   /* f arrondie au point : les quasi-égalités se départagent par la cote visée */
+  legs.sort((a,b)=>sc(a)-sc(b)); const NP=K>3?140:K===3?75:220, NE=K>3?30:K===3?12:25, pool=legs.filter(x=>!x.eq).slice(0,NP).concat(legs.filter(x=>x.eq).slice(0,NE));
+  pool.forEach(l=>{if(l.eq) return; const m=new Map(); adjRows(l.p,l.side==="h"?l.g.a:l.g.h).forEach(r=>m.set(r[0],sv(r,l.s)>=l.t)); l.m=m;});
   const out=[], idx=[];
+  const okPerf=sel=>sel.every(a=>COMB.includes(a.s)||sel.every(b=>b===a||b.g.id!==a.g.id)); /* règle Winamax : une performance (pts+reb, pts+passes…) ne se combine pas avec un autre pari du même match */
   const stat=sel=>{
+    if(!okPerf(sel)) return null;
     // joueurs d'une même équipe : fréquence observée ensemble ; équipes différentes : produit (indépendance)
-    const grp={}; sel.forEach(x=>(grp[x.p.t]=grp[x.p.t]||[]).push(x));
-    let fj=1,lb=1,nmin=1e9,corr=false;
+    const grp={}; sel.filter(x=>!x.eq).forEach(x=>(grp[x.p.t]=grp[x.p.t]||[]).push(x));
+    let fj=1,lb=1,sm=1,nmin=1e9,corr=false,og=1; const eqs=sel.filter(x=>x.eq); eqs.forEach(x=>{fj*=x.f;lb*=x.f;sm*=x.f;nmin=Math.min(nmin,x.n||nmin);og*=x.o;});
     for(const t in grp){
       const q=grp[t]; let n=0,k=0;
       for(const d of q[0].m.keys()){ if(q.every(x=>x.m.has(d))){n++; if(q.every(x=>x.m.get(d)))k++;} }
       if(n<S.minN||!k) return null;
-      fj*=k/n; lb*=wilson(k,n); nmin=Math.min(nmin,n); if(q.length>1) corr=true;
+      fj*=k/n; lb*=wilson(k,n); sm*=(k+1)/(n+2); nmin=Math.min(nmin,n); if(q.length>1) corr=true; og*=(q.length===1?q[0].o:est(k/n,n));   /* cote = produit des cotes de chaque équipe */
     }
-    return {legs:sel,n:nmin,fj,lb,corr,multi:Object.keys(grp).length>1,prod:sel.reduce((a,x)=>a*x.o,1)};
+    return {legs:sel,n:nmin,fj,lb,sm,corr,og,eq:eqs.length>0,multi:Object.keys(grp).length>1,prod:sel.reduce((a,x)=>a*x.o,1)};
   };
   const test=sel=>{
     if(new Set(sel.map(x=>x.p.id+"|"+x.s)).size<sel.length) return;
     const r=stat(sel); if(!r) return;
-    const o=est(r.fj); if(o<T||o>T*1.35) return;
+    const o=r.og; if(o<T||o>T*1.35) return;
     r.o=o; out.push(r);
   };
   if(K>3){
@@ -165,39 +227,40 @@ function comboSearch(games,K,T,W0){
         for(let j=b.i+1;j<pool.length;j++){
           const l=pool[j]; if(used.has(l.p.id+"|"+l.s)) continue;
           const sel=b.sel.concat([l]); const r=stat(sel); if(!r) continue;
-          if(est(r.fj)>T*1.35) continue;      // trop de paris : cote déjà dépassée
-          nx.push({sel,i:j,lb:r.lb,fj:r.fj});
+          if(r.og>T*1.35) continue;      // trop de paris : cote déjà dépassée
+          nx.push({sel,i:j,lb:r.lb,sm:r.sm,fj:r.fj,og:r.og});
         }
       }
       /* on garde les combinés dont la cote avance au bon rythme vers la cote visée, puis les plus solides */
-      const tg=Math.log(T*1.12)*step/K; nx.forEach(b=>{b.d=Math.round(Math.abs(Math.log(est(b.fj))-tg)/0.06);});
-      nx.sort((a,b)=>a.d-b.d||b.lb-a.lb); beam=nx.slice(0,W); if(!beam.length) break;
+      const tg=Math.log(T*1.12)*step/K; nx.forEach(b=>{b.d=Math.round(Math.abs(Math.log(b.og)-tg)/0.06);});
+      nx.sort((a,b)=>a.d-b.d||b.sm-a.sm); beam=nx.slice(0,W); if(!beam.length) break;
     }
     beam.filter(b=>b.sel.length===K).forEach(b=>test(b.sel));
-    out.sort((a,b)=>b.lb-a.lb||b.n-a.n); return out;
+    out.sort((a,b)=>b.sm-a.sm||b.n-a.n); return out;
   }
-  if(K===1){ pool.forEach(l=>test([l])); out.sort((a,b)=>b.lb-a.lb||b.n-a.n); return out; }
+  if(K===1){ pool.forEach(l=>test([l])); out.sort((a,b)=>b.sm-a.sm||b.n-a.n); return out; }
   for(let i=0;i<pool.length;i++) for(let j=i+1;j<pool.length;j++){
     if(K===2) test([pool[i],pool[j]]); else for(let l=j+1;l<pool.length;l++) test([pool[i],pool[j],pool[l]]);
   }
-  out.sort((a,b)=>b.lb-a.lb||b.n-a.n); return out;
+  out.sort((a,b)=>b.sm-a.sm||b.n-a.n); return out;
 }
 function comboCard(c,rank){
   const warn=[]; if(c.n<12) warn.push(`<b>Échantillon court</b> : ${c.n} matchs en commun`);
-  const teams=c.legs.map(x=>x.p.t); if(new Set(teams).size<teams.length) warn.push("Joueurs de la <b>même équipe</b> : fréquence observée sur les matchs où ils ont tous joué");
+  const teams=c.legs.filter(x=>!x.eq).map(x=>x.p.t); if(new Set(teams).size<teams.length) warn.push("Joueurs de la <b>même équipe</b> : fréquence observée sur les matchs où ils ont tous joué");
+  if(c.eq) warn.push("<b>Pari d'équipe</b> : probabilité = la plus prudente entre la fréquence réelle de la saison (scores des équipes, ajustés à l'adversaire, au rythme et au lieu), le modèle (points attendus) et la probabilité Winamax sans marge ; indépendance supposée avec les autres paris (approximation)");
   if(c.multi) warn.push("Équipes différentes : fréquence = produit des fréquences de chaque équipe (indépendance supposée)");
   return `<div class="card bet"><div class="rk num">${rank}</div><div>
-   ${c.legs.map(x=>`<div><b>${esc(x.p.n)}</b> <span class="muted">${esc(AB[x.p.t])}</span> · <b class="num">${tl(x.t,x.s)}</b> <span class="muted num">(${fp(x.f)} · cote ${f2(x.o)})</span></div>`).join("")}
-   <div class="small num" style="margin-top:3px">Ensemble : <b>${fp(c.fj)}</b> · fourchette basse ${fp(c.lb)} · ${c.n} matchs min.</div></div>
-   <div class="od num">${f2(c.o)}<small>cote estimée</small><button class="add" data-addc="${c.legs.map(x=>x.p.id+"|"+x.s+"|"+x.t).join(";")}">+ Panier</button></div>
+   ${c.legs.map(x=>`<div><label class="exc" title="Ne plus proposer ce pari"><input type="checkbox" data-sel="${exK(x.p.id,x.s,x.t)}" ${V.sel&&V.sel.includes(exK(x.p.id,x.s,x.t))?"checked":""}></label> ${x.eq?`<b>${esc(x.lab)}</b> <span class="muted">${esc(AB[x.g.a])} – ${esc(AB[x.g.h])}</span>`:`<b>${esc(x.p.n)}</b> <span class="muted">${esc(AB[x.p.t])}</span> · <b class="pari num">${tl(x.t,x.s)}</b>`} ${fb(x.f)} <span class="muted small num">cote ${f2(x.o)}${x.real?" (Winamax)":""}</span></div>`).join("")}
+   <div class="small num" style="margin-top:3px">Ensemble : ${fb(c.fj)} · fourchette basse ${fb(c.lb)} · <span class="muted">${c.n} matchs min.</span></div></div>
+   <div class="od num">${f2(c.o)}<small>cote estimée</small><button class="add" data-addc="${c.legs.filter(x=>!x.eq).map(x=>x.p.id+"|"+x.s+"|"+x.t).join(";")}">+ Panier</button></div>
    <div class="nt">${warn.join("<br>")}</div></div>`;
 }
 function betCard(b,rank){
   const g=b.g, tm=AB[b.side==="h"?g.h:g.a], mt=AB[g.a]+" – "+AB[g.h];
-  return `<div class="card bet"><div class="rk num">${rank}</div><div><div class="nm">${esc(b.p.n)} <span class="muted">${esc(tm)}</span></div>
-  <div><b class="num">${tl(b.t,b.s)}</b> · <span class="muted">${esc(mt)}</span></div>
-  <div class="small num" style="margin-top:3px"><b>${fp(b.f)}</b> saison (${b.k}/${b.n}) · <b>${fp(b.f10)}</b> sur 10</div></div>
-  <div class="od num">${f2(b.o)}<small>cote estimée</small><button class="add" data-add="${b.p.id}|${b.s}|${b.t}">+ Panier</button></div>
+  return `<div class="card bet"><div class="rk num">${rank}</div><div><div class="nm"><label class="exc" title="Ne plus proposer ce pari"><input type="checkbox" data-sel="${exK(b.p.id,b.s,b.t)}" ${V.sel&&V.sel.includes(exK(b.p.id,b.s,b.t))?"checked":""}></label> ${esc(b.p.n)} <span class="muted">${esc(tm)}</span></div>
+  <div><b class="pari num">${tl(b.t,b.s)}</b> <span class="muted small">${esc(mt)}</span></div>
+  <div class="small num frow">${fb(b.f)} <span class="muted">saison (${b.k}/${b.n})</span> ${fb(b.f10)} <span class="muted">sur 10</span></div></div>
+  <div class="od num">${f2(b.o)}<small>${b.real?"cote Winamax":"cote estimée"}</small><button class="add" data-add="${b.p.id}|${b.s}|${b.t}">+ Panier</button></div>
   <div class="nt">${notes(b,g,b.side).join("<br>")}</div></div>`;
 }
 
@@ -210,6 +273,22 @@ function dayLabel(when){const [d]=when.split(" ");const [y,m,j]=d.split("-").map
 const hhmm=w=>w.split(" ")[1];
 const disc=`<div class="warn">Les cotes affichées sont des <b>estimations</b> calées sur de vraies cotes Winamax (finale NBA Cup du 11/12), pas les cotes réelles de Winamax ou Betclic ; l'écart typique reste de l'ordre de 25 %. Une fréquence passée n'est pas une probabilité.</div>`;
 
+/* importance d'un joueur dans son équipe : place au classement des minutes / des points, part des points de l'équipe */
+function impact(id){
+  const p=PID[id]; if(!p) return null; const L=BYTEAM[p.t], av=p.av, T=TEAMS[p.t];
+  const rm=[...L].sort((x,y)=>y.av[0]-x.av[0]).findIndex(x=>x.id===id)+1, rp=[...L].sort((x,y)=>y.av[1]-x.av[1]).findIndex(x=>x.id===id)+1;
+  const part=T.s&&T.s.PTS?av[1]/T.s.PTS[0]:null;
+  const niv=rm<=5?"titulaire":rm<=8?"rotation":"petit rôle";
+  return {t:p.t,rm,rp,part,niv,av};
+}
+function absBlock(g,ab){
+  if(!ab.length) return `<div class="line"><span class="muted small">Aucun absent déclaré dans le rapport</span></div>`;
+  const by={}; ab.forEach(a=>{const im=impact(a.id); const t=im?im.t:-1; (by[t]=by[t]||[]).push({a,im});});
+  return Object.keys(by).sort((x,y)=>(+x===g.a?-1:1)).map(t=>{
+    const rows=by[t].sort((x,y)=>(y.im?y.im.av[0]:0)-(x.im?x.im.av[0]:0));
+    return `<div class="line abt"><b>${+t>=0?esc(AB[+t]):"Équipe non identifiée"}</b> <span class="muted small">absents</span>${rows.map(({a,im})=>`<div class="abp"><span class="pill ${stTag(a.s)}" style="background:${STC[a.s]||""};color:#222">${esc(a.p)} · ${FR[a.s]||a.s}</span>${im?` <span class="small num imp"><b>${im.niv}</b> · ${im.rm===1?"1<sup>er</sup>":im.rm+"<sup>e</sup>"} aux minutes (${f1(im.av[0])} min) · ${im.rp===1?"1<sup>er</sup>":im.rp+"<sup>e</sup>"} marqueur (${f1(im.av[1])} pts${im.part?", "+Math.round(im.part*100)+" % des points de l\'équipe":""})</span>`:` <span class="muted small">peu de données (rôle limité)</span>`}</div>`).join("")}</div>`;
+  }).join("");
+}
 function viewSoiree(){
   let h=`<h2>Matchs à venir</h2>`;
   if(!D.games.length) return h+`<div class="empty">Aucun match à venir dans les données. Relancez ACTUALISER.bat.</div>`;
@@ -219,22 +298,33 @@ function viewSoiree(){
     const H=TEAMS[g.h], A=TEAMS[g.a], e=expect(g), ab=absOfGame(g).filter(a=>a.s==="Out"||a.s==="Doubtful"||a.s==="Questionable");
     h+=`<button class="card game" data-g="${esc(g.id)}"><div class="teams"><span>${esc(AB[g.a])}</span><span class="at">à</span><span>${esc(AB[g.h])}</span><span class="when num">${hhmm(g.when)}</span></div>
     <div class="rec num">${esc(A.n)} ${A.w!=null?`(${A.w}–${A.l})`:""} · ${esc(H.n)} ${H.w!=null?`(${H.w}–${H.l})`:""}</div>
-    ${e?`<div class="line num">Rythme ${f1(e.pace)} poss. · total ≈ <b>${Math.round(e.tot)}</b> (${Math.round(e.lo)} à ${Math.round(e.hi)}) · ${e.eh>=e.ea?esc(AB[g.h])+" +"+f1(e.eh-e.ea):esc(AB[g.a])+" +"+f1(e.ea-e.eh)}</div>`:""}
-    <div class="line">${ab.length?ab.map(a=>`<span class="pill ${stTag(a.s)}" style="background:${STC[a.s]||""};color:#222">${esc(a.p)} · ${FR[a.s]||a.s}</span>`).join(" "):`<span class="muted small">Aucun absent déclaré dans le rapport</span>`}</div></button>`;
+    ${e?`<div class="line num chipsrow"><span class="kc tot"><small>Total</small><b>${Math.round(e.tot)}</b><i>${Math.round(e.lo)}–${Math.round(e.hi)}</i></span><span class="kc fav ${Math.abs(e.eh-e.ea)>=12?"big":""}"><small>Favori</small><b>${e.eh>=e.ea?esc(AB[g.h]):esc(AB[g.a])}</b><i>+${f1(Math.abs(e.eh-e.ea))}</i></span><span class="kc"><small>Rythme</small><b>${f1(e.pace)}</b><i>poss.</i></span></div>`:""}
+    ${absBlock(g,ab)}</div></button>`;
   }
   return h+`<p class="muted small">Estimations tirées des moyennes d'équipe (saison). Total = fourchette ± un écart-type. Touchez un match pour l'analyse.</p>`;
 }
 
+function exclPanel(){
+  const ex=S.excl||[], n=(V.sel||[]).length;
+  const lab=k=>{if(EQL[k]) return EQL[k]; const [pid,st,t]=k.split("|"); const q=PID[+pid]; return (q?q.n:pid)+" · "+tl(+t,st);};
+  return `<div class="typebox"><b>Paris à ne plus proposer</b> ${ex.length?`<span class="muted small">(${ex.length})</span>`:""}
+  <div class="small muted" style="margin:4px 0">Coche la case à côté d'un pari, puis lance la recherche : il ne sera plus proposé. Utile pour chercher une cote plus haute sans retomber sur les paris déjà joués.</div>
+  <button class="mini" data-exgo="1" ${n?"":"disabled"}>Exclure les ${n} pari${n>1?"s":""} coché${n>1?"s":""} et relancer</button>
+  ${ex.length?`<div class="chips" style="margin-top:8px">${ex.map(k=>`<button class="mini" data-unex="${esc(k)}">✕ ${esc(lab(k))}</button>`).join("")}<button class="mini" data-exall="1">Tout réactiver</button></div>`:""}</div>`;
+}
 function viewTop(){
   const K=V.topK||99;
   let h=`<h2>Mon top « safe »</h2>
   <div class="ctl"><label>Cote recherchée${K>1?" (totale)":" (minimum)"}<input type="number" id="cm" step="0.05" min="1.01" value="${S.cotemin}"></label>
-  <label>Type de pari<select id="kind"><option value="99" ${K===99?"selected":""}>Au mieux (le plus sûr : 1 à 10 paris, autant de joueurs que nécessaire)</option>${[1,2,3,4,5,6,7,8,9,10].map(k=>`<option value="${k}" ${K===k?"selected":""}>${k===1?"Simple (1 joueur)":"Combiné de "+k+" paris"}</option>`).join("")}</select></label>
+  <label>Type de pari<select id="kind"><option value="99" ${K===99?"selected":""}>Au mieux (le plus sûr : 1 à 10 paris, autant de joueurs que nécessaire)</option>${[1,2,3,4,5,6,7,8,9,10].map(k=>`<option value="${k}" ${K===k?"selected":""}>${k===1?"Simple (1 joueur)":"Combiné de "+k+" paris"}</option>`).join("")}</select></label><div class="sub" style="margin:-4px 0 8px">Règle Winamax : dans un même match, une performance (pts+reb, pts+passes…) ne se combine avec aucun autre pari. Elle peut figurer dans un combiné si elle est le seul pari de son match.</div>
+  <label>Cote min par sélection<input type="number" id="lmin" step="0.05" min="1" placeholder="aucune" value="${S.lmin||""}"></label>
+  <label>Cote max par sélection<input type="number" id="lmax" step="0.05" min="1" placeholder="aucune" value="${S.lmax||""}"></label>
+  <label>Fréquence min par pari<select id="fmin"><option value="0">Aucune</option>${[50,60,70,75,80,85,90,95].map(x=>`<option value="${x}" ${Math.round((S.fmin||0)*100)===x?"selected":""}>${x} % et plus</option>`).join("")}</select></label>
   <label>Matchs minimum<input type="number" id="mn" step="1" min="3" value="${S.minN}"></label>
   <label>Périmètre<select id="scope"><option value="all">Toute la soirée</option>${D.games.map(g=>`<option value="${esc(g.id)}" ${V.topScope===g.id?"selected":""}>${esc(AB[g.a])} – ${esc(AB[g.h])} (${hhmm(g.when)})</option>`).join("")}</select></label></div>`;
   const gs=(V.topScope&&V.topScope!=="all")?D.games.filter(g=>g.id===V.topScope):D.games;
   const N=(V.topScope&&V.topScope!=="all")?10:15;
-  h+=disc;
+  h+=typeChips(); h+=exclPanel(); h+=disc;
   if(K===1){
     const L=betsFor(gs).slice(0,N);
     h+=L.length?L.map((b,i)=>betCard(b,i+1)).join(""):`<div class="empty">Aucun pari ne respecte ces critères. Baissez la cote cherchée ou le nombre de matchs.</div>`;
@@ -285,7 +375,7 @@ function top8(t,g,s,th){
 function mirror(g){
   const s=V.ms||"PTS", T=THR[s]; let th=V.mt; if(th==null||!T.includes(th)) th=T[Math.min(T.length-1,Math.floor(T.length/3))];
   const A=top8(g.a,g,s,th), H=top8(g.h,g,s,th), n=Math.max(A.length,H.length);
-  const cell=x=>x?`<td class="pl"><b>${esc(x.p.n)}</b><span class="small num"><br>Moy. ${f1(x.ms)} saison · ${f1(x.m10)} sur 10<br>${tl(th,s)} : <b>${fp(x.fs.f)}</b> saison · <b>${fp(x.f10.f)}</b> sur 10</span></td>`:`<td class="pl"></td>`;
+  const cell=x=>x?`<td class="pl"><b>${esc(x.p.n)}</b><span class="small num"><br>Moy. ${f1(x.ms)} saison · ${f1(x.m10)} sur 10<br>${tl(th,s)} : ${fb(x.fs.f)} saison · ${fb(x.f10.f)} sur 10</span></td>`:`<td class="pl"></td>`;
   let rows=""; for(let i=0;i<n;i++) rows+=`<tr>${cell(A[i])}<td class="l num">${i+1}</td>${cell(H[i])}</tr>`;
   return `<div class="card"><b>Top 8 des deux équipes (par minutes jouées)</b> <span class="muted small">rang 1 face à rang 1, joueurs « Out » exclus</span>
   <div class="chips" style="margin-top:8px">${STATS.map(x=>`<button aria-pressed="${x===s}" data-ms="${x}">${x}</button>`).join("")}</div>
@@ -309,7 +399,7 @@ function viewMatch(){
   h+=`<div class="card"><b>Confrontation des équipes</b> <span class="muted small">(valeur et rang : 10 derniers matchs puis saison)</span><table class="cmp" style="margin-top:6px"><thead><tr><td class="v small">10 d.</td><td class="v small">Saison</td><td class="l"><b>${esc(AB[g.a])} | ${esc(AB[g.h])}</b></td><td class="v small">Saison</td><td class="v small">10 d.</td></tr></thead><tbody>${D.rg.map(r=>cmp4(r[0],r[1],g)).join("")}</tbody></table>
   <div class="small muted">Rang 1 = meilleur de la ligue (pour les stats concédées ou les pertes : celle qui en concède le moins). Vert = proche du 1er, rouge = proche du 30e.</div></div></div>`;
   const L=betsFor([g]).slice(0,10);
-  h+=`<div><h3>Top 10 des paris du match</h3>${disc}${L.length?L.map((b,i)=>betCard(b,i+1)).join(""):`<div class="empty">Aucun pari avec ces critères.</div>`}</div></div>`;
+  h+=`<div><h3>Top 10 des paris du match</h3>${typeChips()}${disc}${L.length?L.map((b,i)=>betCard(b,i+1)).join(""):`<div class="empty">Aucun pari avec ces critères.</div>`}</div></div>`;
   return h+LEG;
 }
 
@@ -353,7 +443,7 @@ function viewTend(){
   const trend=(a,b)=>a.f-b.f>=0.1?"↑ en hausse":a.f-b.f<=-0.1?"↓ en baisse":"→ stable";
   h+=`<div class="card" style="padding:6px"><table class="cmp tend"><thead><tr><td class="l">#</td><td class="pl l">Joueur</td><td class="v small">P1</td><td class="v small">P2</td><td class="v small">${T.mode==="N"?"Lieu du soir":"DOM | EXT"}</td><td class="v small">Cote</td></tr></thead><tbody>`+
    L.map((o,i)=>`<tr><td class="l num">${i+1}</td><td class="pl"><b>${esc(o.p.n)}</b> <span class="muted small">${esc(AB[o.p.t])}${T.mode==="N"?" · vs "+esc(AB[o.opp]):""}</span><br><span class="small muted">${trend(o.a,o.b)}</span></td>
-   <td class="v num">${fp(o.a.f)}<br><span class="small muted">${o.a.k}/${o.a.n}</span></td><td class="v num">${fp(o.b.f)}<br><span class="small muted">${o.b.k}/${o.b.n}</span></td>
+   <td class="v num">${fb(o.a.f)}<br><span class="small muted">${o.a.k}/${o.a.n}</span></td><td class="v num">${fb(o.b.f)}<br><span class="small muted">${o.b.k}/${o.b.n}</span></td>
    <td class="v num small">${T.mode==="N"?`<b>${o.home?"DOM":"EXT"}</b><br>${o.w.n?fp(o.w.f)+" ("+o.w.k+"/"+o.w.n+")":"–"}`:`${o.d.n?fp(o.d.f):"–"} | ${o.e.n?fp(o.e.f):"–"}`}</td>
    <td class="v num"><b>${f2(o.cote)}</b></td></tr>`).join("")+`</tbody></table></div>`;
   if(out.length>40&&!T.more) h+=`<button class="gear more" data-tdmore="1">+ Afficher les ${Math.min(60,out.length-40)} suivants</button>`; else if(T.more&&out.length>40) h+=`<button class="gear more" data-tdmore="0">− Replier (top 40)</button>`;
@@ -393,7 +483,7 @@ function comboBlock(I,key,title){
   let verdict="";
   if(bk&&fj&&n>=S.minN){const fo=1/fj; verdict=`<div class="small" style="margin-top:6px">Cote du combiné saisie <b class="num">${f2(bk)}</b> contre cote équitable <b class="num">${f2(fo)}</b> d'après la fréquence observée (${k}/${n}) : ${bk>=fo*1.15?"la cote saisie est <b>supérieure</b> à ce que l'historique suggère":bk<=fo*0.85?"la cote saisie est <b>inférieure</b> à ce que l'historique suggère":"proche de ce que l'historique suggère"}. Fréquence historique, pas une probabilité.</div>`;}
   return `<div class="card"><b>${esc(title)}</b>
-  <div class="big"><div><b class="num">${f2(prodO)}</b><span>${allReal?"produit des cotes saisies":anyReal?"produit (cotes saisies et estimées)":"produit des cotes estimées"}</span></div><div><b class="num">${oj?f2(oj):"–"}</b><span>estimée d'après les matchs observés (${k}/${n})</span></div><div><b class="num">${fp(indep)}</b><span>fréquence si indépendants</span></div><div><b class="num">${fj==null?"–":fp(fj)}</b><span>fréquence observée ensemble</span></div></div>
+  <div class="big"><div class="oz"><b class="num">${f2(prodO)}</b><span>${allReal?"produit des cotes saisies":anyReal?"produit (cotes saisies et estimées)":"produit des cotes estimées"}</span></div><div class="oz"><b class="num">${oj?f2(oj):"–"}</b><span>estimée d'après les matchs observés (${k}/${n})</span></div><div class="fz ${fcl(indep)}"><b class="num">${fp(indep)}</b><span>fréquence si indépendants</span></div><div class="fz ${fcl(fj)}"><b class="num">${fj==null?"–":fp(fj)}</b><span>fréquence observée ensemble</span></div></div>
   <label class="small muted" style="display:block;margin-top:8px">Cote du combiné affichée par le bookmaker (« Mon match », optionnel)<input class="lo" data-bk="${esc(key)}" inputmode="decimal" placeholder="ex. ${f2(prodO)}" value="${bk?String(bk).replace(".",","):""}"></label>
   <div class="small" style="margin-top:8px">Gain potentiel pour <b class="num">${f2(MISE)}</b> € misés : <b class="num">${f2(gain)} €</b> (cote ${f2(ref)} ${bk?"saisie":"produit"}).</div>${verdict}
   ${n<S.minN?`<div class="warn"><b>Échantillon trop court</b> (${n} match${n>1?"s":""} en commun, minimum ${S.minN}) : la cote observée n'est pas fiable.</div>`:""}
@@ -448,6 +538,7 @@ function viewCalc(){
   const c=calcState(), p=PID[c.pid], nx=nextOpp(p);
   const ids=c.ab.filter(Boolean), rows=rowsFor(p,c.scope,c.where,nx?nx.o:-1,ids), a=freq(rows,c.s,c.th);
   const s10=freq(rowsFor(p,"10",c.where,nx?nx.o:-1,ids),c.s,c.th);
+  const ROc=realOdd(p.id,c.s,c.th,nx&&nx.g);
   const T=THR[c.s], idx=T.indexOf(c.th), lo=Math.max(0,Math.min(idx-6,T.length-13)), hi=Math.min(T.length,lo+13);
   let h=`<h2>Calculateur de seuil</h2><div class="ctl"><label>Équipe<select id="ct">${TEAMS.map((t,i)=>`<option value="${i}" ${i===c.t?"selected":""}>${esc(t.n)}</option>`).join("")}</select></label>
   <label>Joueur<select id="cp">${BYTEAM[c.t].map(x=>`<option value="${x.id}" ${x.id===c.pid?"selected":""}>${esc(x.n)}</option>`).join("")}</select></label></div>`;
@@ -460,10 +551,11 @@ function viewCalc(){
   <div class="seg" role="group" aria-label="Échantillon"><button aria-pressed="${c.scope==="s"}" data-sc="s">Saison</button><button aria-pressed="${c.scope==="10"}" data-sc="10">10 derniers</button><button aria-pressed="${c.scope==="2s"}" data-sc="2s">2 saisons</button></div>
   <div class="seg" role="group" aria-label="Lieu"><button aria-pressed="${c.where==="tous"}" data-w="tous">Tous</button><button aria-pressed="${c.where==="dom"}" data-w="dom">Domicile</button><button aria-pressed="${c.where==="ext"}" data-w="ext">Extérieur</button>${nx?`<button aria-pressed="${c.where==="adv"}" data-w="adv">vs ${esc(AB[nx.o])}</button>`:""}</div></div>`;
   h+=`<div class="card"><div class="muted small">${esc(p.n)} · ${tl(c.th,c.s)} · ${esc(c.scope==="s"?"saison 2026-27":c.scope==="10"?"10 derniers matchs":"2026-27 et 2025-26")}</div>
-  <div class="big"><div><b class="num">${a.n?fp(a.f):"–"}</b><span>${a.k}/${a.n} matchs</span></div><div><b class="num">${s10.n?fp(s10.f):"–"}</b><span>sur 10 derniers (${s10.k}/${s10.n})</span></div>
-  <div><b class="num">${f2(fair(a.f))}</b><span>cote équitable (1 ÷ fréquence)</span></div><div><b class="num">${f2(est(a.f))}</b><span>cote estimée (calée Winamax)</span></div></div>
+  <div class="big"><div class="fz ${fcl(a.n?a.f:null)}"><b class="num">${a.n?fp(a.f):"–"}</b><span>${a.k}/${a.n} matchs</span></div><div class="fz ${fcl(s10.n?s10.f:null)}"><b class="num">${s10.n?fp(s10.f):"–"}</b><span>sur 10 derniers (${s10.k}/${s10.n})</span></div>
+  <div><b class="num">${f2(fair(a.f))}</b><span>cote équitable (1 ÷ fréquence)</span></div><div class="oz"><b class="num">${f2(ROc!=null?ROc:est(a.f))}</b><span>${ROc!=null?"cote Winamax relevée":"cote estimée (calée Winamax)"}</span></div></div>
+  <div class="sub" style="margin:4px 0">${(()=>{const sr=seasonRows(p); if(sr.length<8) return ""; const m=sr.reduce((x,r)=>x+sv(r,c.s),0)/sr.length; return "Ligne Winamax probable (Plus/Moins) : environ "+(Math.round(m-0.5)+0.5).toString().replace(".",",")+" (moyenne saison "+m.toFixed(1).replace(".",",")+" ; sur les relevés du 14/12, écart moyen entre la ligne et la moyenne : 0,4 à 0,6 sur 3 pts, passes, rebonds ; environ 2 sur les cumuls avec points)";})()}</div>
   <div class="ctl" style="margin:6px 0;align-items:end"><label class="small muted">Cote du bookmaker (optionnel)<input class="lo" id="co" inputmode="decimal" placeholder="ex. ${f2(est(a.f))}"></label><button class="add" data-add="${p.id}|${c.s}|${c.th}">+ Ajouter au panier</button>${CART.length?`<button class="add" data-gocart="1">Voir le panier (${CART.length})</button>`:""}</div>${a.n<S.minN?`<div class="warn">Échantillon court (${a.n} matchs, minimum ${S.minN}) : à prendre avec prudence.</div>`:""}
-  <div class="ladder">${T.slice(lo,hi).map(t=>{const q=freq(rows,c.s,t),o=est(q.f);return `<button class="rung" data-th="${t}" ${t===c.th?'aria-current="true"':""}><span class="t num">+${(t-0.5).toFixed(1).replace(".",",")}</span><span class="bar"><i style="width:${q.n?Math.round(q.f*100):0}%"></i></span><span class="p num">${q.n?fp(q.f):"–"}</span><span class="o num">${o?f2(o):"–"}</span></button>`;}).join("")}</div></div>`;
+  <div class="ladder">${T.slice(lo,hi).map(t=>{const q=freq(rows,c.s,t),rr=realOdd(p.id,c.s,t,nx&&nx.g),o=rr!=null?rr:est(q.f);return `<button class="rung" data-th="${t}" ${t===c.th?'aria-current="true"':""}><span class="t num">+${(t-0.5).toFixed(1).replace(".",",")}</span><span class="bar ${fcl(q.n?q.f:null)}"><i style="width:${q.n?Math.round(q.f*100):0}%"></i></span><span class="p num">${q.n?fb(q.f):"–"}</span><span class="o num">${o?f2(o):"–"}${rr!=null?"✓":""}</span></button>`;}).join("")}</div><div class="small muted">✓ = cote Winamax relevée (sinon estimée)</div></div>`;
   if(ids.length){
     const gA=rowsFor(p,c.scope,c.where,nx?nx.o:-1,ids,"ABS"), gP=rowsFor(p,c.scope,c.where,nx?nx.o:-1,ids,"PRES");
     const mean=(R)=>R.length?R.reduce((t,r)=>t+sv(r,c.s),0)/R.length:null, line=(lab,R)=>{const q=freq(R,c.s,c.th);return `<tr><td>${lab}</td><td class="num">${R.length}</td><td class="num">${R.length?fp(q.f):"–"}</td><td class="num">${f1(mean(R))}</td></tr>`;};
@@ -480,7 +572,25 @@ function viewCalc(){
 }
 
 /* ---------- rendu et événements ---------- */
-function viewNow(){return V.tab==="soiree"?viewSoiree():V.tab==="top"?viewTop():V.tab==="match"?viewMatch():V.tab==="tend"?viewTend():V.tab==="cart"?viewCart():viewCalc();}
+function viewEq(){
+  const C=(window.NBA_COTES&&window.NBA_COTES.games)||{};
+  let h=`<h2>Équipes</h2><div class="small muted" style="margin-bottom:8px">Cotes Winamax relevées sur tes vidéos d'écran (seules les lignes affichées à l'écran sont lues, donc la couverture est partielle). Aucune ligne n'est inventée. Vérifie sur Winamax avant de parier.</div>`;
+  let n=0;
+  for(const g of D.games){
+    const T=(C[g.id]||{}).T; if(!T) continue; n++;
+    const hn=AB[g.h],an=AB[g.a], f=x=>Number(x).toFixed(2).replace(".",","), L=x=>String(x).replace(".",",");
+    let b="";
+    if(T.res) b+=`<div class="hdr2"><span>Résultat (1N2)</span><span class="num">${esc(hn)} ${f(T.res.h)} · Nul ${f(T.res.x)} · ${esc(an)} ${f(T.res.a)}</span></div>`;
+    if(T.win) b+=`<div class="hdr2"><span>Vainqueur</span><span class="num">${esc(hn)} ${f(T.win.h)} · ${esc(an)} ${f(T.win.a)}</span></div>`;
+    const tb=(t,rows,fn)=>rows&&rows.length?`<div style="margin-top:6px"><b class="small">${t}</b><table class="cmp"><tbody>${rows.map(fn).join("")}</tbody></table></div>`:"";
+    b+=tb("Handicap",T.hcp,r=>`<tr><td class="pl">${esc(hn)} ${r.l>0?"+":""}${L(r.l)}</td><td class="num">${f(r.h)}</td><td class="num">${f(r.a)}</td><td class="pl">${esc(an)} ${-r.l>0?"+":""}${L(-r.l)}</td></tr>`);
+    const pm=r=>`<tr><td class="pl">Plus de ${L(r.l)}</td><td class="num">${f(r.p)}</td><td class="num">${f(r.m)}</td><td class="pl">Moins de ${L(r.l)}</td></tr>`;
+    b+=tb("Total de points du match",T.tot,pm)+tb("Points "+esc(hn),T.tth,pm)+tb("Points "+esc(an),T.tta,pm);
+    h+=`<div class="card"><b>${esc(an)} – ${esc(hn)}</b> <span class="muted small">${esc(dayLabel(g.when))} · ${hhmm(g.when)}</span>${b||'<div class="small muted">Aucune ligne lue.</div>'}</div>`;
+  }
+  return n?h:h+`<div class="empty">Aucune cote d'équipe disponible.</div>`;
+}
+function viewNow(){return V.tab==="eq"?viewEq():V.tab==="soiree"?viewSoiree():V.tab==="top"?viewTop():V.tab==="match"?viewMatch():V.tab==="tend"?viewTend():V.tab==="cart"?viewCart():viewCalc();}
 function render(){
   const v=$("#view");
   v.innerHTML=viewNow();
@@ -490,6 +600,9 @@ function render(){
 function rerender(){const y=window.scrollY; const v=$("#view"); v.innerHTML=viewNow(); window.scrollTo(0,y);}
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]"); if(b){V.tab=b.dataset.t;render();}});
 $("#view").addEventListener("click",e=>{
+  const xg=e.target.closest("[data-exgo]"); if(xg){S.excl=Array.from(new Set((S.excl||[]).concat(V.sel||[]))); V.sel=[]; saveS(); rerender(); return;}
+  const ux=e.target.closest("[data-unex]"); if(ux){S.excl=(S.excl||[]).filter(z=>z!==ux.dataset.unex); saveS(); rerender(); return;}
+  if(e.target.closest("[data-exall]")){S.excl=[]; saveS(); rerender(); return;}
   const g=e.target.closest("[data-g]"); if(g){V.gid=g.dataset.g;V.tab="match";render();return;}
   const ac=e.target.closest("[data-addc]"); if(ac){ac.dataset.addc.split(";").forEach(q=>{const [pid,st,t]=q.split("|"); if(!CART.some(x=>x.pid==+pid&&x.s===st&&x.t==+t)) CART.push({pid:+pid,s:st,t:+t});}); saveC(); ac.textContent="Ajouté ✓"; ac.disabled=true; return;}
   const ad=e.target.closest("[data-add]"); if(ad){const [pid,st,t]=ad.dataset.add.split("|"); const co=$("#co"), ov=co?num(co.value):null; const ex=CART.find(x=>x.pid==+pid&&x.s===st&&x.t==+t); if(ex){if(ov>1)ex.o=ov;} else CART.push(ov>1?{pid:+pid,s:st,t:+t,o:ov}:{pid:+pid,s:st,t:+t}); saveC(); ad.textContent="Ajouté ✓"; ad.disabled=true; return;}
@@ -502,6 +615,9 @@ $("#view").addEventListener("click",e=>{
     CART.push({pid:q.id,s:"PTS",t:th}); saveC(); rerender(); return;}
   const rm=e.target.closest("[data-rm]"); if(rm){CART.splice(+rm.dataset.rm,1);saveC();rerender();return;}
   if(e.target.closest("[data-clear]")){CART=[];saveC();rerender();return;}
+  const eqb=e.target.closest("[data-eqt]"); if(eqb){const k=eqb.dataset.eqt, cur=EQK.map(z=>z[0]).filter(onEQ), nx=cur.includes(k)?cur.filter(z=>z!==k):cur.concat([k]); S.eqoff=false; S.eqt=nx.length===EQK.length?null:nx; if(!nx.length) S.eqoff=true; saveS(); rerender(); return;}
+  const ty=e.target.closest("[data-ty]"); if(ty){const x=ty.dataset.ty, cur=STATS.filter(onT); const nx=onT(x)?cur.filter(z=>z!==x):cur.concat([x]); if(nx.length){S.types=STATS.filter(z=>nx.includes(z));saveS();rerender();} return;}
+  const tp=e.target.closest("[data-typ]"); if(tp){S.types=tp.dataset.typ==="all"?STATS.slice():["PTS","REB","AST","3PM"].filter(z=>STATS.includes(z)); saveS(); rerender(); return;}
   const ms=e.target.closest("[data-ms]"); if(ms){V.ms=ms.dataset.ms;V.mt=null;rerender();return;}
   const tm=e.target.closest("[data-tdm]"); if(tm){tendCalc();V.td.mode=tm.dataset.tdm;V.td.e1=-1;V.td.e2=-1;V.td.more=false;rerender();return;}
   const ts=e.target.closest("[data-tds]"); if(ts){tendCalc();V.td.s=ts.dataset.tds;V.td.th=null;rerender();return;}
@@ -515,6 +631,7 @@ $("#view").addEventListener("click",e=>{
 });
 $("#view").addEventListener("change",e=>{
   const id=e.target.id;
+  if(e.target.dataset.sel!==undefined){const k=e.target.dataset.sel; V.sel=(V.sel||[]).filter(z=>z!==k); if(e.target.checked) V.sel.push(k); const b=$("[data-exgo]"); if(b){const n=V.sel.length; b.disabled=!n; b.textContent="Exclure les "+n+" pari"+(n>1?"s":"")+" coché"+(n>1?"s":"")+" et relancer";} return;}
   if(id==="gsel"){V.gid=e.target.value;rerender();}
   else if(id==="mt"){V.mt=+e.target.value;rerender();}
   else if(id&&id.startsWith("td_")){tendCalc(); const T=V.td, v=e.target.value;
@@ -524,6 +641,8 @@ $("#view").addEventListener("change",e=>{
   else if(id==="cp"){V.calc.pid=+e.target.value;V.calc.ab=[0,0,0];rerender();}
   else if(e.target.dataset.ab!==undefined){V.calc.ab[+e.target.dataset.ab]=+e.target.value;rerender();}
   else if(id==="cm"){S.cotemin=Math.max(1.01,+e.target.value||DEF.cotemin);saveS();rerender();}
+  else if(id==="lmin"||id==="lmax"){const x=parseFloat(String(e.target.value).replace(",",".")); S[id]=x>=1?x:null; if(S.lmin&&S.lmax&&S.lmin>S.lmax){const t=S.lmin;S.lmin=S.lmax;S.lmax=t;} saveS();rerender();}
+  else if(id==="fmin"){S.fmin=(+e.target.value||0)/100||null;saveS();rerender();}
   else if(id==="mn"){S.minN=Math.max(3,Math.round(+e.target.value)||DEF.minN);saveS();rerender();}
   else if(id==="scope"){V.topScope=e.target.value;rerender();}
   else if(id==="kind"){V.topK=+e.target.value;rerender();}
