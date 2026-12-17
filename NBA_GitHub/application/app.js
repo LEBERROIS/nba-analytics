@@ -78,6 +78,11 @@ const CALI=(window.NBA_COTES&&window.NBA_COTES.cal)||null; const CAL=(CALI&&CALI
 const calP=(f,n)=>{n=n||22; const fs=(f*n+1)/(n+2), q=Math.min(.98,Math.max(.02,fs)), x=Math.log(q/(1-q)); return 1/(1+Math.exp(-(CAL[0]*x*x+CAL[1]*x+CAL[2])));};
 const calInv=p=>{const y=Math.log(p/(1-p)), d=CAL[1]*CAL[1]-4*CAL[0]*(CAL[2]-y), x=(-CAL[1]+Math.sqrt(Math.max(0,d)))/(2*CAL[0]); return 1/(1+Math.exp(-x));};
 const fair=f=>f>0?1/f:null, est=(f,n)=>f>0?Math.max(1.01,1/(calP(f,n)*(1+S.marge))):null;
+/* modèle fin (si calé) : fréquence saison + 10 derniers matchs + type de pari ; sinon calage de base */
+const CST=["PTS","REB","AST","3PM","PR","PA","RA","PRA"], lgt=q=>Math.log(q/(1-q)), xfq=(f,n)=>lgt(Math.min(.98,Math.max(.02,(f*n+1)/(n+2))));
+const estX=(f,s,f10)=>{ const R=CALI&&CALI.r; if(!(f>0)) return null; if(!R||!s||f10==null||!CST.includes(s)) return est(f);
+  const x=xfq(f,22), y=xfq(f10,10), v=[x*x*x,x*x,x,1,y,y*x].concat(CST.slice(1).map(k=>s===k?1:0)).concat(CST.slice(1).map(k=>s===k?x:0));
+  let z=0; for(let i=0;i<v.length;i++) z+=R[i]*v[i]; return Math.max(1.01,(1+Math.exp(-z))/(1+S.marge)); };
 
 /* ---------- absences ---------- */
 const ABS=D.abs||[];
@@ -117,7 +122,7 @@ function bestBet(p,opp,g){
     for(const t of (realThr(p.id,s,g)||(S.onlyReal?[]:THP[s]))){
       const a=freq(rows,s,t); if(!a.k||a.f<0.04) break;
       if(isEx(p.id,s,t)) continue;
-      const ro=realOdd(p.id,s,t,g), o=ro!=null?ro:est(a.f); if(o>=Math.max(S.cotemin,S.lmin||0)){ if(S.lmax&&o>S.lmax) break;
+      const ro=realOdd(p.id,s,t,g), o=ro!=null?ro:estX(a.f,s,freq(rows.slice(-10),s,t).f); if(o>=Math.max(S.cotemin,S.lmin||0)){ if(S.lmax&&o>S.lmax) break;
         const b=freq(last,s,t), b5=freq(rows.slice(-5),s,t); if((S.fmin&&a.f<S.fmin-1e-9)||(S.f10min&&b.f<S.f10min-1e-9)||(S.f5min&&b5.f<S.f5min-1e-9)) continue; const c={p,s,t,k:a.k,n,f:a.f,f10:b.f,f5:b5.f,o,fo:fair(a.f),real:ro!=null};
         if(!best||c.f>best.f+1e-9||(Math.abs(c.f-best.f)<1e-9&&(c.f10>best.f10+1e-9||(Math.abs(c.f10-best.f10)<1e-9&&n>best.n)))) best=c;
         break;
@@ -214,7 +219,7 @@ function baseLegs(){
       const p=PID[+pid]; if(!p||(g.h!==p.t&&g.a!==p.t)) continue;
       const side=g.h===p.t?"h":"a", rows=adjRows(p,side==="h"?g.a:g.h); if(!rows.length) break;
       const a=freq(rows,s,t), ro=realOdd(p.id,s,t,g);
-      leg={p,g,side,s,t,f:a.f,f10:freq(rows.slice(-10),s,t).f,f5:freq(rows.slice(-5),s,t).f,k:a.k,n:rows.length,o:ro!=null?ro:est(a.f),real:ro!=null,ou:ro!=null&&isOU(p.id,s,t,g)};
+      leg={p,g,side,s,t,f:a.f,f10:freq(rows.slice(-10),s,t).f,f5:freq(rows.slice(-5),s,t).f,k:a.k,n:rows.length,o:ro!=null?ro:estX(a.f,s,freq(rows.slice(-10),s,t).f),real:ro!=null,ou:ro!=null&&isOU(p.id,s,t,g)};
       const m=new Map(); rows.forEach(r=>m.set(r[0],sv(r,s)>=t)); leg.m=m; break;
     }
     if(leg){leg.base=true; out.push(leg);}
@@ -246,7 +251,7 @@ function comboSearch(games,K,T,W0){
       const mine=[];
       for(const s of STATS){ if(!onT(s)) continue;
         let ok=[];
-        for(const th of (realThr(p.id,s,g)||(S.onlyReal?[]:THR[s]))){const a=freq(rows,s,th); if(!a.k) break; const ro=realOdd(p.id,s,th,g); if(a.f>=Math.max(fl-(K>3?0.24:0.14),0.4)) ok.push({p,g,side,s,t:th,f:a.f,f10:freq(rows.slice(-10),s,th).f,f5:freq(rows.slice(-5),s,th).f,k:a.k,n:rows.length,o:ro!=null?ro:est(a.f),real:ro!=null,ou:ro!=null&&isOU(p.id,s,th,g)});}
+        for(const th of (realThr(p.id,s,g)||(S.onlyReal?[]:THR[s]))){const a=freq(rows,s,th); if(!a.k) break; const ro=realOdd(p.id,s,th,g); if(a.f>=Math.max(fl-(K>3?0.24:0.14),0.4)) ok.push({p,g,side,s,t:th,f:a.f,f10:freq(rows.slice(-10),s,th).f,f5:freq(rows.slice(-5),s,th).f,k:a.k,n:rows.length,o:ro!=null?ro:estX(a.f,s,freq(rows.slice(-10),s,th).f),real:ro!=null,ou:ro!=null&&isOU(p.id,s,th,g)});}
         ok.filter(x=>!isEx(x.p.id,x.s,x.t)&&x.o>=(S.lmin||1.02)&&(!S.lmax||x.o<=S.lmax)&&(!S.fmin||x.f>=S.fmin-1e-9)&&(!S.f10min||x.f10>=S.f10min-1e-9)&&(!S.f5min||x.f5>=S.f5min-1e-9)&&(!S.onlyReal||x.real)).slice(-2).forEach(x=>mine.push(x));
       }
       mine.sort((a,b)=>(Math.round(b.f*100)-(COMB.includes(b.s)&&!b.ou?0:3))-(Math.round(a.f*100)-(COMB.includes(a.s)&&!a.ou?0:3))); mine.slice(0,3).forEach(x=>legs.push(x));
@@ -691,7 +696,7 @@ function viewTend(){
 }
 
 function legInfo(l){
-  const p=PID[l.pid], rows=seasonRows(p), a=freq(rows,l.s,l.t), nx=nextOpp(p), eo=est(a.f), real=l.o>1;
+  const p=PID[l.pid], rows=seasonRows(p), a=freq(rows,l.s,l.t), nx=nextOpp(p), eo=estX(a.f,l.s,freq(rows.slice(-10),l.s,l.t).f), real=l.o>1;
   return {l,p,a,o:real?l.o:eo,eo,real,fo:fair(a.f),g:nx?nx.g.id:null,m:nx?AB[nx.g.a]+" – "+AB[nx.g.h]:"pas de match prévu"};
 }
 let BK={}; try{BK=JSON.parse(localStorage.getItem("nba_bk")||"{}");}catch(e){}
@@ -830,10 +835,10 @@ function viewCalc(){
   <div class="seg" role="group" aria-label="Lieu"><button aria-pressed="${c.where==="tous"}" data-w="tous">Tous</button><button aria-pressed="${c.where==="dom"}" data-w="dom">Domicile</button><button aria-pressed="${c.where==="ext"}" data-w="ext">Extérieur</button>${nx?`<button aria-pressed="${c.where==="adv"}" data-w="adv">vs ${esc(AB[nx.o])}</button>`:""}</div></div>`;
   h+=`<div class="card"><div class="muted small">${esc(p.n)} · ${tl(c.th,c.s)} · ${esc(c.scope==="s"?"saison 2026-27":c.scope==="10"?"10 derniers matchs":"2026-27 et 2025-26")}</div>
   <div class="big"><div class="fz ${fcl(a.n?a.f:null)}"><b class="num">${a.n?fp(a.f):"–"}</b><span>${a.k}/${a.n} matchs</span></div><div class="fz ${fcl(s10.n?s10.f:null)}"><b class="num">${s10.n?fp(s10.f):"–"}</b><span>sur 10 derniers (${s10.k}/${s10.n})</span></div>
-  <div><b class="num">${f2(fair(a.f))}</b><span>cote équitable (1 ÷ fréquence)</span></div><div class="oz"><b class="num">${f2(ROc!=null?ROc:est(a.f))}</b><span>${ROc!=null?"cote Winamax relevée":"cote estimée (calée Winamax)"}</span></div></div>
+  <div><b class="num">${f2(fair(a.f))}</b><span>cote équitable (1 ÷ fréquence)</span></div><div class="oz"><b class="num">${f2(ROc!=null?ROc:estX(a.f,c.s,freq(rows.slice(-10),c.s,c.th).f))}</b><span>${ROc!=null?"cote Winamax relevée":"cote estimée (calée Winamax)"}</span></div></div>
   <div class="sub" style="margin:4px 0">${(()=>{const sr=seasonRows(p); if(sr.length<8) return ""; const m=sr.reduce((x,r)=>x+sv(r,c.s),0)/sr.length; return "Ligne Winamax probable (Plus/Moins) : environ "+(Math.round(m-0.5)+0.5).toString().replace(".",",")+" (moyenne saison "+m.toFixed(1).replace(".",",")+" ; sur les relevés du 14/12, écart moyen entre la ligne et la moyenne : 0,4 à 0,6 sur 3 pts, passes, rebonds ; environ 2 sur les cumuls avec points)";})()}</div>
-  <div class="ctl" style="margin:6px 0;align-items:end"><label class="small muted">Cote du bookmaker (optionnel)<input class="lo" id="co" inputmode="decimal" placeholder="ex. ${f2(est(a.f))}"></label><button class="add" data-add="${p.id}|${c.s}|${c.th}">+ Ajouter au panier</button>${CART.length?`<button class="add" data-gocart="1">Voir le panier (${CART.length})</button>`:""}</div>${a.n<S.minN?`<div class="warn">Échantillon court (${a.n} matchs, minimum ${S.minN}) : à prendre avec prudence.</div>`:""}
-  <div class="ladder">${T.slice(lo,hi).map(t=>{const q=freq(rows,c.s,t),rr=realOdd(p.id,c.s,t,nx&&nx.g),o=rr!=null?rr:est(q.f);return `<button class="rung" data-th="${t}" ${t===c.th?'aria-current="true"':""}><span class="t num">+${(t-0.5).toFixed(1).replace(".",",")}</span><span class="bar ${fcl(q.n?q.f:null)}"><i style="width:${q.n?Math.round(q.f*100):0}%"></i></span><span class="p num">${q.n?fb(q.f):"–"}</span><span class="o num">${o?f2(o):"–"}${rr!=null?"✓":""}</span></button>`;}).join("")}</div><div class="small muted">✓ = cote Winamax relevée (sinon estimée)</div></div>`;
+  <div class="ctl" style="margin:6px 0;align-items:end"><label class="small muted">Cote du bookmaker (optionnel)<input class="lo" id="co" inputmode="decimal" placeholder="ex. ${f2(estX(a.f,c.s,freq(rows.slice(-10),c.s,c.th).f))}"></label><button class="add" data-add="${p.id}|${c.s}|${c.th}">+ Ajouter au panier</button>${CART.length?`<button class="add" data-gocart="1">Voir le panier (${CART.length})</button>`:""}</div>${a.n<S.minN?`<div class="warn">Échantillon court (${a.n} matchs, minimum ${S.minN}) : à prendre avec prudence.</div>`:""}
+  <div class="ladder">${T.slice(lo,hi).map(t=>{const q=freq(rows,c.s,t),rr=realOdd(p.id,c.s,t,nx&&nx.g),o=rr!=null?rr:estX(q.f,c.s,freq(rows.slice(-10),c.s,t).f);return `<button class="rung" data-th="${t}" ${t===c.th?'aria-current="true"':""}><span class="t num">+${(t-0.5).toFixed(1).replace(".",",")}</span><span class="bar ${fcl(q.n?q.f:null)}"><i style="width:${q.n?Math.round(q.f*100):0}%"></i></span><span class="p num">${q.n?fb(q.f):"–"}</span><span class="o num">${o?f2(o):"–"}${rr!=null?"✓":""}</span></button>`;}).join("")}</div><div class="small muted">✓ = cote Winamax relevée (sinon estimée)</div></div>`;
   if(ids.length){
     const gA=rowsFor(p,c.scope,c.where,nx?nx.o:-1,ids,"ABS"), gP=rowsFor(p,c.scope,c.where,nx?nx.o:-1,ids,"PRES");
     const mean=(R)=>R.length?R.reduce((t,r)=>t+sv(r,c.s),0)/R.length:null, line=(lab,R)=>{const q=freq(R,c.s,c.th);return `<tr><td>${lab}</td><td class="num">${R.length}</td><td class="num">${R.length?fp(q.f):"–"}</td><td class="num">${f1(mean(R))}</td></tr>`;};
