@@ -305,6 +305,20 @@ function comboSearch(games,K,T,W0){
   }
   out.sort((a,b)=>b.sm-a.sm||b.n-a.n); return out;
 }
+/* fréquence recalculée sur les matchs où les coéquipiers « Out » ce soir manquaient déjà (joueurs à plus de 15 min et 5 matchs cette saison) */
+const _absc={};
+function absMates(p,g){ if(!g) return [];
+  const k=p.id+"|"+g.id; if(_absc[k]) return _absc[k];
+  const L=absOfGame(g).filter(a=>a.s==="Out"&&a.id&&a.id!==p.id&&PID[a.id]&&PID[a.id].t===p.t).map(a=>PID[a.id]).filter(q=>q.av[0]>=15&&seasonRows(q).length>=5).sort((a,b)=>b.av[0]-a.av[0]);
+  return _absc[k]=L;}
+function absFreq(p,g,s,t){
+  const L=absMates(p,g); if(!L.length) return null;
+  const rows=seasonRows(p); let ids=L.map(q=>q.id), r=rows.filter(x=>absGroup(x,ids)==="ABS");
+  if(r.length<3&&ids.length>1){ ids=[ids[0]]; r=rows.filter(x=>absGroup(x,ids)==="ABS"); }
+  const k=r.filter(x=>sv(x,s)>=t).length;
+  return {k,n:r.length,f:r.length?k/r.length:null,names:ids.map(id=>PID[id].n.split(" ").slice(-1)[0]).join(", ")};}
+function absLine(x,cls){ if(x.eq) return ""; const a=absFreq(x.p,x.g,x.s,x.t); if(!a) return "";
+  return ` <span class="absf${cls?" "+cls:""}">${a.n?fb(a.f):'<b class="muted">—</b>'} <span class="muted small">sans ${esc(a.names)} (${a.k}/${a.n})${a.n&&a.n<5?" · peu de matchs":""}</span></span>`;}
 function eqFreq(x){ /* paris d'équipe : les trois fréquences côte à côte, pour juger soi-même */
   const it=(v,lab)=>`<span class="eqf">${v==null?'<b class="muted">—</b>':fb(v)} <span class="muted small">${lab}</span></span>`;
   return `<span class="eqfs">${it(x.fh,"saison"+(x.hn?` (${x.hk}/${x.hn})`:""))}${it(x.fm,"modèle")}${it(x.fo,"Winamax")}</span><span class="muted small">Classé sur la plus basse : ${fp(x.f)}</span>`;
@@ -315,7 +329,7 @@ function comboCard(c,rank){
   if(c.eq) warn.push((c.legs.some(x=>x.est)?"<b>Cote et ligne ESTIMÉES</b> pour au moins un pari d'équipe (pas de cote Winamax relevée pour ce match) : à vérifier sur Winamax. ":"")+"<b>Pari d'équipe</b> : probabilité = la plus prudente entre la fréquence réelle de la saison (scores des équipes, ajustés à l'adversaire, au rythme et au lieu), le modèle (points attendus) et la probabilité Winamax sans marge ; indépendance supposée avec les autres paris (approximation)");
   if(c.multi) warn.push("Équipes différentes : fréquence = produit des fréquences de chaque équipe (indépendance supposée)");
   return `<div class="card bet combo"><div class="rk num">${rank}</div><div>
-   ${c.legs.map(x=>`<div class="leg${x.base?" isbase":""}${x.eq?" eqleg":""}"><div class="li">${x.base?'<span class="btag">BASE</span> ':""}<label class="exc" title="Ne plus proposer ce pari"><input type="checkbox" data-sel="${exK(x.p.id,x.s,x.t)}" ${V.sel&&V.sel.includes(exK(x.p.id,x.s,x.t))?"checked":""}></label> ${x.eq?`<b>${esc(x.lab)}</b> <span class="muted">${esc(AB[x.g.a])} – ${esc(AB[x.g.h])}</span>`:`<b>${esc(x.p.n)}</b> <span class="muted">${esc(AB[x.p.t])}</span> · <b class="pari num">${tl(x.t,x.s)}</b>${x.ou?' <span class="muted small">(Plus/Moins)</span>':''}`} ${x.eq?eqFreq(x):fb(x.f)}${x.eq?'':` <span class="muted small">saison</span> ${fb(x.f10)} <span class="muted small">sur 10</span> ${fb(x.f5)} <span class="muted small">sur 5</span>`} <span class="muted small num">· cote <b>${f2(x.o)}</b>${x.real?" (Winamax)":""}</span>${legNote(x)}<button class="bbtn${x.base?" on":""}" data-base="${esc(exK(x.p.id,x.s,x.t))}">${x.base?"✕ Retirer de la base":"📌 Mettre en base"}</button></div>${x.eq?"":miniChart(x.p,x.s,x.t)}</div>`).join("")}
+   ${c.legs.map(x=>`<div class="leg${x.base?" isbase":""}${x.eq?" eqleg":""}"><div class="li">${x.base?'<span class="btag">BASE</span> ':""}<label class="exc" title="Ne plus proposer ce pari"><input type="checkbox" data-sel="${exK(x.p.id,x.s,x.t)}" ${V.sel&&V.sel.includes(exK(x.p.id,x.s,x.t))?"checked":""}></label> ${x.eq?`<b>${esc(x.lab)}</b> <span class="muted">${esc(AB[x.g.a])} – ${esc(AB[x.g.h])}</span>`:`<b>${esc(x.p.n)}</b> <span class="muted">${esc(AB[x.p.t])}</span> · <b class="pari num">${tl(x.t,x.s)}</b>${x.ou?' <span class="muted small">(Plus/Moins)</span>':''}`} ${x.eq?eqFreq(x):fb(x.f)}${x.eq?'':` <span class="muted small">saison</span> ${fb(x.f10)} <span class="muted small">sur 10</span> ${fb(x.f5)} <span class="muted small">sur 5</span>${absLine(x)}`} <span class="muted small num">· cote <b>${f2(x.o)}</b>${x.real?" (Winamax)":""}</span>${legNote(x)}<button class="bbtn${x.base?" on":""}" data-base="${esc(exK(x.p.id,x.s,x.t))}">${x.base?"✕ Retirer de la base":"📌 Mettre en base"}</button></div>${x.eq?"":miniChart(x.p,x.s,x.t)}</div>`).join("")}
    <div class="small num" style="margin-top:3px">Ensemble : ${fb(c.fj)} · fourchette basse ${fb(c.lb)} · <span class="muted">${c.n} matchs min.</span> · <b>${c.ng||new Set(c.legs.map(x=>x.g.id)).size} rencontre${(c.ng||new Set(c.legs.map(x=>x.g.id)).size)>1?"s":""}</b> <span class="muted">(max ${Math.max(...Object.values(c.legs.reduce((m,x)=>(m[x.g.id]=(m[x.g.id]||0)+1,m),{})))} paris par match)</span></div></div>
    <div class="od num">${f2(c.o)}<small>${c.legs.every(x=>x.real)?(c.corr?"produit des cotes Winamax, à vérifier dans Mon match":"cote Winamax"):"cote estimée"}</small><button class="add" data-addc="${c.legs.filter(x=>!x.eq).map(x=>x.p.id+"|"+x.s+"|"+x.t).join(";")}">+ Panier</button></div>
    <div class="nt">${warn.join("<br>")}</div></div>`;
@@ -325,7 +339,7 @@ function betCard(b,rank){
   return `<div class="card bet"><div class="rk num">${rank}</div><div><div class="nm"><label class="exc" title="Ne plus proposer ce pari"><input type="checkbox" data-sel="${exK(b.p.id,b.s,b.t)}" ${V.sel&&V.sel.includes(exK(b.p.id,b.s,b.t))?"checked":""}></label> ${esc(b.p.n)} <span class="muted">${esc(tm)}</span></div>
   <div><b class="pari num">${tl(b.t,b.s)}</b> <span class="muted small">${esc(mt)}</span></div>
   <button class="bbtn${isBase(exK(b.p.id,b.s,b.t))?" on":""}" data-base="${esc(exK(b.p.id,b.s,b.t))}">${isBase(exK(b.p.id,b.s,b.t))?"✕ Retirer de la base":"📌 Mettre en base (combinés)"}</button>
-  <div class="small num frow">${fb(b.f)} <span class="muted">saison (${b.k}/${b.n})</span> ${fb(b.f10)} <span class="muted">sur 10</span> ${fb(b.f5)} <span class="muted">sur 5</span></div></div>
+  <div class="small num frow">${fb(b.f)} <span class="muted">saison (${b.k}/${b.n})</span> ${fb(b.f10)} <span class="muted">sur 10</span> ${fb(b.f5)} <span class="muted">sur 5</span>${absLine(b)}</div></div>
   <div class="od num">${f2(b.o)}<small>${b.real?"cote Winamax":"cote estimée"}</small><button class="add" data-add="${b.p.id}|${b.s}|${b.t}">+ Panier</button></div>
   <div class="nt">${notes(b,g,b.side).join("<br>")}</div></div>`;
 }
@@ -473,6 +487,7 @@ const LEG=`<details class="card"><summary><b>Légende des abréviations</b></sum
 <b>DOM</b> à domicile · <b>EXT</b> à l'extérieur · <b>P1 / P2</b> période 1 / période 2 · <b>k/n</b> réussites / matchs · <b>10 d.</b> 10 derniers matchs · <b>moy.</b> moyenne<br>
 <b>ORtg / DRtg / Net rating</b> efficacité offensive / défensive / différence (estimées, pour 100 possessions) · <b>rang</b> 1er = meilleur de la ligue (30e = pire)<br>
 <b>Out</b> absent · <b>Très incertain</b> (Doubtful) · <b>Incertain</b> (Questionable) · <b>Probable</b><br>
+<b>sans X (k/n)</b> fréquence du joueur sur les seuls matchs de la saison où ses coéquipiers absents ce soir (« Out », plus de 15 min de moyenne) manquaient déjà ; si l'échantillon est trop petit avec tous, seul le plus important est gardé ; indicative, elle ne sert pas au classement<br>
 <b>Paris d'équipe, 3 fréquences</b> — <b>saison</b> : part des matchs de la saison où le pari aurait gagné, chaque match étant corrigé selon l'adversaire du soir, le rythme et le lieu (réussites/matchs entre parenthèses) · <b>modèle</b> : probabilité calculée à partir du score prévu des deux équipes · <b>Winamax</b> : probabilité que donne la cote Winamax une fois sa marge retirée (— si pas de cote relevée). Le site classe les paris sur la plus basse des trois, par prudence.<br>
 <b>Blow out</b> écart final très large (15 ou 20 points et plus) · <b>Cote estimée</b> calée sur de vraies cotes Winamax, jamais la cote d'un bookmaker.</div></details>`;
 function viewMatch(){
