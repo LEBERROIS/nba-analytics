@@ -414,6 +414,53 @@ function impactBlock(g){
   }
   return out.length?`<div class="imps"><div class="small muted">Qui en profite d'habitude quand ils manquent :</div>${out.join("")}</div>`:"";
 }
+
+/* ---------- Bilan : estimations d'avant-match (calculées avec les seuls matchs joués avant) contre le résultat réel ---------- */
+let _BL=null;
+function bilanData(){ if(_BL) return _BL;
+  const G=[], SUM={}, PG={};
+  TEAMS.forEach((T,t)=>(T.tg||[]).forEach(r=>{ if(r[1]===1) G.push({d:r[0],h:t,a:r[4],ph:r[2],pa:r[3]}); }));
+  PLY.forEach(p=>p.g.forEach(r=>{ if(r[3]!==0) return; const k=r[0]+"|"+r[1]; const z=SUM[k]||(SUM[k]={reb:0,ast:0,tpm:0}); z.reb+=r[6]; z.ast+=r[7]; z.tpm+=r[8]; (PG[k]=PG[k]||[]).push({p,r}); }));
+  G.sort((x,y)=>y.d-x.d); return _BL={G,SUM,PG};
+}
+function bPrior(t,d){ const {SUM}=bilanData(); const rows=(TEAMS[t].tg||[]).filter(r=>r[0]<d); const n=rows.length; if(!n) return null;
+  const m=f=>rows.reduce((a,r)=>a+f(r),0)/n, sf=(r,k)=>(SUM[r[0]+"|"+r[4]]||{})[k]||0, sa=(r,k)=>(SUM[r[0]+"|"+t]||{})[k]||0;
+  return {n,pf:m(r=>r[2]),pa:m(r=>r[3]),rf:m(r=>sf(r,"reb")),ra:m(r=>sa(r,"reb")),af:m(r=>sf(r,"ast")),aa:m(r=>sa(r,"ast")),tf:m(r=>sf(r,"tpm")),ta:m(r=>sa(r,"tpm"))};}
+const _bL={};
+function bLeague(d){ if(_bL[d]) return _bL[d]; const {SUM}=bilanData(); let n=0,p=0,rb=0,as=0,tp=0;
+  TEAMS.forEach((T,t)=>(T.tg||[]).forEach(r=>{ if(r[0]>=d) return; const z=SUM[r[0]+"|"+r[4]]||{}; n++; p+=r[2]; rb+=z.reb||0; as+=z.ast||0; tp+=z.tpm||0; }));
+  return _bL[d]=n?{pts:p/n,reb:rb/n,ast:as/n,tpm:tp/n}:null;}
+function bEstimate(g){ const H=bPrior(g.h,g.d), A=bPrior(g.a,g.d), L=bLeague(g.d); if(!H||!A||!L||H.n<5||A.n<5) return null;
+  return {ph:H.pf+A.pa-L.pts, pa:A.pf+H.pa-L.pts, rh:H.rf+A.ra-L.reb, ra:A.rf+H.ra-L.reb, ah:H.af+A.aa-L.ast, aa:A.af+H.aa-L.ast, th:H.tf+A.ta-L.tpm, ta:A.tf+H.ta-L.tpm};}
+const dLab=d=>{const t=new Date(2026,0,1+d).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}); return t.charAt(0).toUpperCase()+t.slice(1);};
+function bPlayers(g,t,opp){ const {PG}=bilanData(); const L=(PG[g.d+"|"+opp]||[]).map(({p,r})=>{ const pr=p.g.filter(x=>x[3]===0&&x[0]<g.d); if(pr.length<3) return null;
+    const m=i=>pr.reduce((a,x)=>a+x[i],0)/pr.length; return {p,r,n:pr.length,min:m(4),e:[m(5),m(6),m(7),m(8)]};}).filter(Boolean).sort((a,b)=>b.min-a.min).slice(0,6);
+  if(!L.length) return "";
+  const c=(real,est)=>{const d=real-est, cl=Math.abs(d)<Math.max(1,est*0.15)?"":d>0?"up":"dn"; return `<td class="num ${cl}"><b>${real}</b><span class="muted"> / ${f1(est)}</span></td>`;};
+  return `<table class="btab"><thead><tr><td>${esc(AB[t])}</td><td>Pts</td><td>Reb</td><td>Pas</td><td>3 pts</td></tr></thead><tbody>${L.map(x=>`<tr><td class="pl">${esc(x.p.n)} <span class="muted small num">${x.r[4]} min</span></td>${c(x.r[5],x.e[0])}${c(x.r[6],x.e[1])}${c(x.r[7],x.e[2])}${c(x.r[8],x.e[3])}</tr>`).join("")}</tbody></table>`;}
+function viewBilan(){
+  const {G}=bilanData(); let h=`<h2>Bilan : estimations contre réalité</h2>`;
+  if(!G.length) return h+`<div class="empty">Aucun match joué dans les données.</div>`;
+  const days=[...new Set(G.map(g=>g.d))]; const d=days.includes(V.bday)?V.bday:days[0]; V.bday=d;
+  const all=G.map(g=>({g,e:bEstimate(g)})).filter(x=>x.e), ok=x=>(x.e.ph>x.e.pa)===(x.g.ph>x.g.pa);
+  const sm=L=>L.length?{n:L.length,w:L.filter(ok).length,mae:L.reduce((a,x)=>a+Math.abs((x.e.ph+x.e.pa)-(x.g.ph+x.g.pa)),0)/L.length,mp:L.reduce((a,x)=>a+Math.abs(x.e.ph-x.g.ph)+Math.abs(x.e.pa-x.g.pa),0)/(2*L.length)}:null;
+  const day=all.filter(x=>x.g.d===d), S1=sm(day), S2=sm(all);
+  h+=`<div class="ctl"><label>Journée<select id="bday">${days.slice(0,40).map(x=>`<option value="${x}" ${x===d?"selected":""}>${esc(dLab(x))}</option>`).join("")}</select></label></div>`;
+  const box=(lab,S)=>S?`<div class="card"><b>${lab}</b> <span class="muted small">(${S.n} match${S.n>1?"s":""})</span><div class="small num" style="margin-top:4px">Vainqueur annoncé juste : <b>${S.w}/${S.n}</b> (${fp(S.w/S.n)}) · Écart moyen sur le total du match : <b>${f1(S.mae)} pts</b> · sur les points d'une équipe : <b>${f1(S.mp)} pts</b></div></div>`:"";
+  h+=`<div class="two">${box("Cette journée",S1)}${box("Depuis le début de la saison",S2)}</div>`;
+  for(const g of G.filter(x=>x.d===d)){ const e=bEstimate(g), A=AB[g.a], H=AB[g.h];
+    h+=`<div class="card bil"><div class="teams"><b>${esc(A)}</b> <span class="muted">à</span> <b>${esc(H)}</b> <span class="num" style="margin-left:auto"><b>${g.pa} – ${g.ph}</b></span></div>`;
+    if(!e){ h+=`<div class="small muted">Pas assez de matchs joués avant (5 par équipe) pour une estimation.</div></div>`; continue; }
+    const row=(lab,ea,ra,eh,rh)=>{const cc=(r,e)=>{const d=r-e; return `<td class="num ${Math.abs(d)<Math.max(1,e*0.05)?"":d>0?"up":"dn"}"><b>${r}</b><span class="muted"> / ${f1(e)}</span></td>`;}; return `<tr><td>${lab}</td>${cc(ra,ea)}${cc(rh,eh)}</tr>`;};
+    const z=k=>{const {SUM}=bilanData(); return [(SUM[g.d+"|"+g.h]||{})[k]||0,(SUM[g.d+"|"+g.a]||{})[k]||0];}; const [rA,rH]=z("reb"),[aA,aH]=z("ast"),[tA,tH]=z("tpm");
+    const fav=e.ph>=e.pa?H:A, win=g.ph>g.pa?H:A, good=fav===win;
+    h+=`<table class="btab"><thead><tr><td><span class="muted small">réel / estimé</span></td><td>${esc(A)}</td><td>${esc(H)}</td></tr></thead><tbody>
+      ${row("Points",e.pa,g.pa,e.ph,g.ph)}${row("Rebonds",e.ra,rA,e.rh,rH)}${row("Passes",e.aa,aA,e.ah,aH)}${row("Paniers à 3 pts",e.ta,tA,e.th,tH)}</tbody></table>
+      <div class="small num" style="margin-top:4px">Total : <b>${g.ph+g.pa}</b> <span class="muted">/ ${f1(e.ph+e.pa)} estimé (${(g.ph+g.pa)-(e.ph+e.pa)>=0?"+":""}${f1((g.ph+g.pa)-(e.ph+e.pa))})</span> · Favori : <b>${esc(fav)}</b> de ${f1(Math.abs(e.ph-e.pa))} pts → ${good?'<b class="up">gagné</b>':'<b class="dn">perdu</b>'} (${esc(win)} de ${Math.abs(g.ph-g.pa)})</div>
+      <details style="margin-top:6px"><summary class="small"><b>Joueurs</b> : réel / moyenne avant le match</summary>${bPlayers(g,g.a,g.h)}${bPlayers(g,g.h,g.a)}</details></div>`;
+  }
+  return h+`<p class="muted small">Estimations recalculées comme avant le match : uniquement avec les matchs joués avant ce jour-là (même méthode que la Soirée : attaque de l'équipe + défense adverse − moyenne de la ligue). Pour les joueurs, l'estimation est sa moyenne de la saison avant le match. En vert : au-dessus de l'estimation, en rouge : en dessous.</p>`;
+}
 function viewSoiree(){
   let h=`<h2>Matchs à venir</h2>`;
   if(!D.games.length) return h+`<div class="empty">Aucun match à venir dans les données. Relancez ACTUALISER.bat.</div>`;
@@ -774,7 +821,7 @@ function viewEq(){
   }
   return n?h:h+`<div class="empty">Aucune cote d'équipe disponible.</div>`;
 }
-function viewNow(){return V.tab==="eq"?viewEq():V.tab==="soiree"?viewSoiree():V.tab==="top"?viewTop():V.tab==="match"?viewMatch():V.tab==="tend"?viewTend():V.tab==="cart"?viewCart():V.tab==="suivi"?viewSuivi():viewCalc();}
+function viewNow(){return V.tab==="eq"?viewEq():V.tab==="soiree"?viewSoiree():V.tab==="top"?viewTop():V.tab==="match"?viewMatch():V.tab==="bilan"?viewBilan():V.tab==="cart"?viewCart():V.tab==="suivi"?viewSuivi():viewCalc();}
 function render(){
   const v=$("#view");
   v.innerHTML=viewNow();
@@ -846,6 +893,7 @@ $("#view").addEventListener("change",e=>{
   else if(id==="mpg"){S.mpg=Math.min(48,nN(e.target.value,20));saveS();rerender();}
   else if(id==="scope"){V.topScope=e.target.value;rerender();}
   else if(id==="kind"){V.topK=+e.target.value;rerender();}
+  else if(id==="bday"){V.bday=+e.target.value;rerender();}
   else if(id==="am_g"){V.amg=e.target.value;V.amo=true;rerender();}
   else if(id==="nmatch"){S.nMatch=+e.target.value||0;saveS();rerender();}
   else if(id==="maxperg"){S.maxPerG=+e.target.value||0;saveS();rerender();}
