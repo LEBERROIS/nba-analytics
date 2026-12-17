@@ -181,6 +181,43 @@ table.cmp td.l{color:var(--acc);font-weight:700}
 .typebox{padding:12px}
 .chips button.mini{min-height:38px;padding:7px 11px;font-size:12.5px}
 .abt{margin-top:6px}.abp{margin:3px 0 0 0}.imp{color:var(--mut)}.imp b{color:var(--ink)}.exc{display:inline-flex;align-items:center;margin-right:4px;vertical-align:middle}.exc input{width:22px;height:22px;accent-color:var(--acc);margin:0}
+
+/* cartes de combinés : paris sur toute la largeur, cote en dessous (lisible sur téléphone) */
+.bet>*{min-width:0}
+.bet .od small{max-width:150px;margin-left:auto}
+.bet.combo{grid-template-columns:30px minmax(0,1fr)}
+.bet.combo .od{grid-column:2;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;text-align:left}
+.bet.combo .od small{margin:0;max-width:none;flex:1 1 140px}
+.bet.combo .od .add{margin-left:auto}
+.bet.combo .nt{grid-column:2}
+.bet.combo .leg{padding:6px 0;border-bottom:1px solid var(--line)}
+.bet.combo .leg:last-of-type{border-bottom:0}
+.bet .ln{margin-top:3px;font-size:13px}.bet .ln b{color:var(--ink)}
+
+.bet.combo .leg{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:10px;align-items:start}
+.mc{color:var(--mut)}
+.mc svg{display:block;background:var(--surf2);border-radius:6px}
+.mc-l{font-size:11px;text-align:center;margin-top:2px}
+.mc-l b{color:var(--ink)}
+.seg{display:flex;align-items:center;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.seg button{min-height:36px;padding:6px 12px;border-radius:18px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font-weight:700;font-size:13px}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+
+.mc .c5,.mc .c10,.mc .cs{display:none}
+.mc[data-m="5"] .c5,.mc[data-m="10"] .c10,.mc[data-m="s"] .cs{display:block}
+.mcbs{display:flex;gap:3px;margin-top:4px}
+.mc[data-m="5"] [data-mc="5"],.mc[data-m="10"] [data-mc="10"],.mc[data-m="s"] [data-mc="s"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.mcb{display:block;flex:1;width:100%;min-height:32px;padding:4px 2px;border-radius:8px;border:1px solid var(--line);background:var(--surf);color:var(--acc);font-weight:700;font-size:12px}
+
+.bbtn{display:inline-block;margin-top:6px;min-height:34px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font-weight:700;font-size:12px}
+.bbtn.on{border-color:var(--acc);color:var(--acc)}
+.btag{display:inline-block;background:var(--acc);color:#fff;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800;vertical-align:middle}
+.leg.isbase{background:color-mix(in srgb,var(--acc) 8%,transparent);border-radius:8px;padding:6px}
+.typebox.base{border-color:var(--acc)}
+
+.sv{border-left:5px solid var(--line)}.sv.W{border-left-color:#1f9d55}.sv.L{border-left-color:#d64545}.sv.P{border-left-color:#e0a100}
+.svh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.svl{padding:4px 0;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -197,6 +234,7 @@ table.cmp td.l{color:var(--acc);font-weight:700}
   <button role="tab" data-t="tend"><b>↗</b>Tendances</button>
   <button role="tab" data-t="calc"><b>≡</b>Calculateur</button>
   <button role="tab" data-t="cart"><b>+</b>Panier<span id="cartn"></span></button>
+  <button role="tab" data-t="suivi"><b>✓</b>Mes paris</button>
 </nav>
 <div class="sheet" id="sheet"><div class="in" id="sheetin"></div></div>
 <script src="data.js"></script>
