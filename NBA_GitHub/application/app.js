@@ -17,6 +17,9 @@ const nN=(v,d)=>{const x=Math.round(+v); return String(v).trim()!==""&&isFinite(
 if(D.games&&D.games.length){D.games.sort((x,y)=>x.when<y.when?-1:x.when>y.when?1:0); const d0=D.games[0].id.slice(0,8); D.games=D.games.filter(g=>g.id.slice(0,8)===d0);} /* uniquement la prochaine soirée */
 const DEF=D.cfg; let S={marge:DEF.marge,cotemin:DEF.cotemin,minN:DEF.minN,role:DEF.role.slice(),mpg:20,onlyReal:true};
 try{const j=localStorage.getItem("nba_reglages"); if(j) S=Object.assign(S,JSON.parse(j));}catch(e){}
+/* source des cotes : Winamax et/ou mes estimations */
+const syncOdds=()=>{ if(S.useReal===undefined){S.useReal=true; S.useEst=S.onlyReal===false;} if(!S.useReal&&!S.useEst) S.useReal=true; S.onlyReal=S.useReal&&!S.useEst; S.onlyEst=S.useEst&&!S.useReal; };
+syncOdds();
 const saveS=()=>{try{localStorage.setItem("nba_reglages",JSON.stringify(S));}catch(e){}};
 /* types de paris autorisés dans les classements (oui/non par statistique) */
 const onT=s=>!Array.isArray(S.types)||S.types.includes(s);
@@ -35,9 +38,9 @@ const BYTEAM=AB.map(()=>[]); PLY.forEach(p=>BYTEAM[p.t].push(p)); BYTEAM.forEach
 const STATS=D.stats, THR=D.thr;
 /* cotes Winamax relevées (vidéos d'écran) : cote réelle quand elle existe, sinon estimation */
 const CO={}; (function(){const C=window.NBA_COTES; if(!C||!C.games) return; for(const gid in C.games){for(const r of C.games[gid].p){const k=r[0]+"|"+r[1]; const e=CO[k]||(CO[k]={g:gid,m:{}}); e.m[r[2]]=r[3]; if(r[4]===1)(e.ou||(e.ou={}))[r[2]]=1;}}})();
-const realOdd=(pid,s,t,g)=>{const c=CO[pid+"|"+s]; return c&&g&&c.g===g.id&&c.m[t]!=null?c.m[t]:null;};
-const isOU=(pid,s,t,g)=>{const c=CO[pid+"|"+s]; return !!(c&&g&&c.g===g.id&&c.ou&&c.ou[t]);};
-const realThr=(pid,s,g)=>{const c=CO[pid+"|"+s]; return c&&g&&c.g===g.id?Object.keys(c.m).map(Number).sort((a,b)=>a-b):null;};
+const realOdd=(pid,s,t,g)=>{if(S.onlyEst) return null; const c=CO[pid+"|"+s]; return c&&g&&c.g===g.id&&c.m[t]!=null?c.m[t]:null;};
+const isOU=(pid,s,t,g)=>{if(S.onlyEst) return false; const c=CO[pid+"|"+s]; return !!(c&&g&&c.g===g.id&&c.ou&&c.ou[t]);};
+const realThr=(pid,s,g)=>{if(S.onlyEst) return null; const c=CO[pid+"|"+s]; return c&&g&&c.g===g.id?Object.keys(c.m).map(Number).sort((a,b)=>a-b):null;};
 /* seuils PARIABLES : grille proposée par les bookmakers (points et combinés de points par paliers de 5, autres : tous les x,5) */
 const gridOK=(s,t)=>(!(["PTS","PR","PA","PRA"].includes(s))||t%5===0)&&t>=({REB:2,AST:2,"3PM":2,RA:3}[s]||1);
 const THP=Object.fromEntries(STATS.map(s=>[s,THR[s].filter(t=>gridOK(s,t))]));
@@ -162,6 +165,7 @@ const onEQ=k=>!S.eqoff&&(!Array.isArray(S.eqt)||S.eqt.includes(k));
 const EQL={};
 function teamLegs(g){
   let T=((window.NBA_COTES&&window.NBA_COTES.games||{})[g.id]||{}).T; const e=expect(g); if(!e) return []; let est=false;
+  if(S.onlyEst) T=null;
   if(!T){ if(S.onlyReal) return []; est=true; T=null; }
   const H=TEAMS[g.h],A=TEAMS[g.a], sdm=Math.sqrt((H.sd||10)**2+(A.sd||10)**2), mg=e.eh-e.ea, ng=Math.min(H.ng||0,A.ng||0), out=[]; let i=0;
   /* fréquence réelle de la saison : part des matchs de l'équipe (ou des deux équipes) où le pari aurait passé */
@@ -174,12 +178,12 @@ function teamLegs(g){
     return [r[0],r[1],pts,al,r[4]];});
   const hh=adj(H.tg||[],H,A,true), aa=adj(A.tg||[],A,H,false);
   const hist=(fh,fa)=>{let k=0,n=0; if(fh){hh.forEach(r=>{n++;if(fh(r))k++;});} if(fa){aa.forEach(r=>{n++;if(fa(r))k++;});} return n>=8?{k:Math.round(k),n,f:(k+1)/(n+2)}:null;};
-  const add=(k,lab,pm,o,po,hs)=>{ if(!(o>1)||po==null||!onEQ(k.slice(0,3)==="tth"||k.slice(0,3)==="tta"?"tt":k.slice(0,3))) return; const f=Math.min(pm,po,hs?hs.f:1); out.push({eq:true,g,side:"h",p:{id:"EQ|"+g.id+"|"+k.replace(/[-\d.]+$/,""),n:lab,t:g.h},s:"EQ",t:i++,lab,f,fm:pm,fo:po,hk:hs?hs.k:null,hn:hs?hs.n:null,k:hs?hs.k:0,n:hs?hs.n:ng,o,real:true}); };
+  const add=(k,lab,pm,o,po,hs)=>{ if(!(o>1)||po==null||!onEQ(k.slice(0,3)==="tth"||k.slice(0,3)==="tta"?"tt":k.slice(0,3))) return; const f=Math.min(pm,po,hs?hs.f:1); out.push({eq:true,g,side:"h",p:{id:"EQ|"+g.id+"|"+k.replace(/[-\d.]+$/,""),n:lab,t:g.h},s:"EQ",t:i++,lab,f,fm:pm,fo:po,fh:hs?hs.f:null,hk:hs?hs.k:null,hn:hs?hs.n:null,k:hs?hs.k:0,n:hs?hs.n:ng,o,real:true}); };
   const two=(k,l1,l2,o1,o2,pm1,h1,h2)=>{const s=1/o1+1/o2; add(k,l1,pm1,o1,(1/o1)/s,h1); add(k,l2,1-pm1,o2,(1/o2)/s,h2);};
   if(est){ /* pas de cotes Winamax relevées pour ce match : lignes et cotes ESTIMÉES (probabilité centrale = moyenne modèle / fréquence, marge de 7 %) ; la proba retenue reste la plus basse des deux */
     const rd=x=>Math.round(x-0.5)+0.5, M=1.07;
     const pair=(k,l1,l2,pm1,h1,h2)=>{ const c1=h1?(pm1+h1.f)/2:pm1, c2=h2?((1-pm1)+h2.f)/2:1-pm1; const f1=Math.min(pm1,h1?h1.f:1), f2=Math.min(1-pm1,h2?h2.f:1);
-      [[l1,c1,f1,h1],[l2,c2,f2,h2]].forEach(([lab,c,f,hs])=>{ const o=1/(Math.min(.97,Math.max(.03,c))*M); if(o>1.02){ out.push({eq:true,est:true,g,side:"h",p:{id:"EQ|"+g.id+"|"+k.replace(/[-\d.]+$/,""),n:lab,t:g.h},s:"EQ",t:i++,lab:lab+" (estimé)",f,fm:c,fo:null,hk:hs?hs.k:null,hn:hs?hs.n:null,k:hs?hs.k:0,n:hs?hs.n:ng,o,real:false}); } }); };
+      [[l1,c1,f1,h1,pm1],[l2,c2,f2,h2,1-pm1]].forEach(([lab,c,f,hs,pm])=>{ const o=1/(Math.min(.97,Math.max(.03,c))*M); if(o>1.02){ out.push({eq:true,est:true,g,side:"h",p:{id:"EQ|"+g.id+"|"+k.replace(/[-\d.]+$/,""),n:lab,t:g.h},s:"EQ",t:i++,lab:lab+" (estimé)",f,fm:pm,fo:null,fh:hs?hs.f:null,hk:hs?hs.k:null,hn:hs?hs.n:null,k:hs?hs.k:0,n:hs?hs.n:ng,o,real:false}); } }); };
     if(onEQ("win")) pair("win",AB[g.h]+" gagne",AB[g.a]+" gagne",PhiE(mg/sdm),hist(r=>r[2]>r[3]),hist(null,r=>r[2]>r[3]));
     if(onEQ("hcp")) [0,3,6,9].forEach(d=>{const l=rd(-mg)+d, L=String(l).replace(".",","); pair("hcp"+l,AB[g.h]+" "+(l>0?"+":"")+L,AB[g.a]+" "+(-l>0?"+":"")+String(-l).replace(".",","),PhiE((mg+l)/sdm),hist(x=>x[2]-x[3]+l>0),hist(null,x=>x[2]-x[3]-l>0));});
     if(onEQ("tot")) [-10,-5,0,5,10].forEach(d=>{const l=rd(e.tot)+d, L=String(l).replace(".",","); pair("tot"+l,"Match : plus de "+L,"Match : moins de "+L,1-PhiE((l-e.tot)/sdm),hist(x=>x[2]+x[3]>l,x=>x[2]+x[3]>l),hist(x=>x[2]+x[3]<l,x=>x[2]+x[3]<l));});
@@ -301,13 +305,17 @@ function comboSearch(games,K,T,W0){
   }
   out.sort((a,b)=>b.sm-a.sm||b.n-a.n); return out;
 }
+function eqFreq(x){ /* paris d'équipe : les trois fréquences côte à côte, pour juger soi-même */
+  const it=(v,lab)=>`<span class="eqf">${v==null?'<b class="muted">—</b>':fb(v)} <span class="muted small">${lab}</span></span>`;
+  return `<span class="eqfs">${it(x.fh,"saison"+(x.hn?` (${x.hk}/${x.hn})`:""))}${it(x.fm,"modèle")}${it(x.fo,"Winamax")}</span><span class="muted small">Classé sur la plus basse : ${fp(x.f)}</span>`;
+}
 function comboCard(c,rank){
   const warn=[]; if(c.n<12) warn.push(`<b>Échantillon court</b> : ${c.n} matchs en commun`);
   const teams=c.legs.filter(x=>!x.eq).map(x=>x.p.t); if(new Set(teams).size<teams.length) warn.push("Joueurs de la <b>même équipe</b> : fréquence observée sur les matchs où ils ont tous joué");
   if(c.eq) warn.push((c.legs.some(x=>x.est)?"<b>Cote et ligne ESTIMÉES</b> pour au moins un pari d'équipe (pas de cote Winamax relevée pour ce match) : à vérifier sur Winamax. ":"")+"<b>Pari d'équipe</b> : probabilité = la plus prudente entre la fréquence réelle de la saison (scores des équipes, ajustés à l'adversaire, au rythme et au lieu), le modèle (points attendus) et la probabilité Winamax sans marge ; indépendance supposée avec les autres paris (approximation)");
   if(c.multi) warn.push("Équipes différentes : fréquence = produit des fréquences de chaque équipe (indépendance supposée)");
   return `<div class="card bet combo"><div class="rk num">${rank}</div><div>
-   ${c.legs.map(x=>`<div class="leg${x.base?" isbase":""}"><div class="li">${x.base?'<span class="btag">BASE</span> ':""}<label class="exc" title="Ne plus proposer ce pari"><input type="checkbox" data-sel="${exK(x.p.id,x.s,x.t)}" ${V.sel&&V.sel.includes(exK(x.p.id,x.s,x.t))?"checked":""}></label> ${x.eq?`<b>${esc(x.lab)}</b> <span class="muted">${esc(AB[x.g.a])} – ${esc(AB[x.g.h])}</span>`:`<b>${esc(x.p.n)}</b> <span class="muted">${esc(AB[x.p.t])}</span> · <b class="pari num">${tl(x.t,x.s)}</b>${x.ou?' <span class="muted small">(Plus/Moins)</span>':''}`} ${fb(x.f)}${x.eq?'':` <span class="muted small">saison</span> ${fb(x.f10)} <span class="muted small">sur 10</span> ${fb(x.f5)} <span class="muted small">sur 5</span>`} <span class="muted small num">· cote <b>${f2(x.o)}</b>${x.real?" (Winamax)":""}</span>${legNote(x)}<button class="bbtn${x.base?" on":""}" data-base="${esc(exK(x.p.id,x.s,x.t))}">${x.base?"✕ Retirer de la base":"📌 Mettre en base"}</button></div>${x.eq?"":miniChart(x.p,x.s,x.t)}</div>`).join("")}
+   ${c.legs.map(x=>`<div class="leg${x.base?" isbase":""}${x.eq?" eqleg":""}"><div class="li">${x.base?'<span class="btag">BASE</span> ':""}<label class="exc" title="Ne plus proposer ce pari"><input type="checkbox" data-sel="${exK(x.p.id,x.s,x.t)}" ${V.sel&&V.sel.includes(exK(x.p.id,x.s,x.t))?"checked":""}></label> ${x.eq?`<b>${esc(x.lab)}</b> <span class="muted">${esc(AB[x.g.a])} – ${esc(AB[x.g.h])}</span>`:`<b>${esc(x.p.n)}</b> <span class="muted">${esc(AB[x.p.t])}</span> · <b class="pari num">${tl(x.t,x.s)}</b>${x.ou?' <span class="muted small">(Plus/Moins)</span>':''}`} ${x.eq?eqFreq(x):fb(x.f)}${x.eq?'':` <span class="muted small">saison</span> ${fb(x.f10)} <span class="muted small">sur 10</span> ${fb(x.f5)} <span class="muted small">sur 5</span>`} <span class="muted small num">· cote <b>${f2(x.o)}</b>${x.real?" (Winamax)":""}</span>${legNote(x)}<button class="bbtn${x.base?" on":""}" data-base="${esc(exK(x.p.id,x.s,x.t))}">${x.base?"✕ Retirer de la base":"📌 Mettre en base"}</button></div>${x.eq?"":miniChart(x.p,x.s,x.t)}</div>`).join("")}
    <div class="small num" style="margin-top:3px">Ensemble : ${fb(c.fj)} · fourchette basse ${fb(c.lb)} · <span class="muted">${c.n} matchs min.</span> · <b>${c.ng||new Set(c.legs.map(x=>x.g.id)).size} rencontre${(c.ng||new Set(c.legs.map(x=>x.g.id)).size)>1?"s":""}</b> <span class="muted">(max ${Math.max(...Object.values(c.legs.reduce((m,x)=>(m[x.g.id]=(m[x.g.id]||0)+1,m),{})))} paris par match)</span></div></div>
    <div class="od num">${f2(c.o)}<small>${c.legs.every(x=>x.real)?(c.corr?"produit des cotes Winamax, à vérifier dans Mon match":"cote Winamax"):"cote estimée"}</small><button class="add" data-addc="${c.legs.filter(x=>!x.eq).map(x=>x.p.id+"|"+x.s+"|"+x.t).join(";")}">+ Panier</button></div>
    <div class="nt">${warn.join("<br>")}</div></div>`;
@@ -379,8 +387,8 @@ function exclPanel(){
   <button class="mini" data-exgo="1" ${n?"":"disabled"}>Exclure les ${n} pari${n>1?"s":""} coché${n>1?"s":""} et relancer</button>
   ${ex.length?`<div class="chips" style="margin-top:8px">${ex.map(k=>`<button class="mini" data-unex="${esc(k)}">✕ ${esc(lab(k))}</button>`).join("")}<button class="mini" data-exall="1">Tout réactiver</button></div>`:""}</div>`;
 }
-function noRealNote(gs){const C=(window.NBA_COTES&&window.NBA_COTES.games)||{}; const m=gs.filter(g=>!C[g.id]); return S.onlyReal&&m.length?`<div class="warn"><b>Cotes Winamax uniquement</b> : pas encore de cotes relevées pour ${m.map(g=>esc(AB[g.a])+" – "+esc(AB[g.h])).join(", ")}, ${m.length>1?"ces matchs ne sont":"ce match n'est"} donc pas proposé${m.length>1?"s":""}. Envoie une vidéo Winamax, ou décoche la case pour voir les estimations.</div>`:"";}
-function betCtl(){return `<label class="chk"><input type="checkbox" id="oreal" ${S.onlyReal?"checked":""}> Cotes Winamax uniquement (sans estimation)</label>
+function noRealNote(gs){const C=(window.NBA_COTES&&window.NBA_COTES.games)||{}; const m=gs.filter(g=>!C[g.id]); return S.onlyReal&&m.length?`<div class="warn"><b>Cotes Winamax uniquement</b> : pas encore de cotes relevées pour ${m.map(g=>esc(AB[g.a])+" – "+esc(AB[g.h])).join(", ")}, ${m.length>1?"ces matchs ne sont":"ce match n'est"} donc pas proposé${m.length>1?"s":""}. Envoie une vidéo Winamax, ou coche « Mes estimations » pour les voir.</div>`:"";}
+function betCtl(){return `<div class="oddsrc"><span class="muted small">Cotes utilisées :</span><label class="chk"><input type="checkbox" id="oreal" ${S.useReal?"checked":""}> Cotes Winamax</label><label class="chk"><input type="checkbox" id="oest" ${S.useEst?"checked":""}> Mes estimations</label><span class="muted small">${S.onlyReal?"Seuls les paris avec une cote Winamax relevée sont proposés.":S.onlyEst?"Toutes les cotes sont estimées, même là où une cote Winamax existe.":"Cote Winamax quand elle existe, sinon estimation."}</span></div>
   <label>Cote min par sélection<input type="number" id="lmin" step="0.05" min="1" placeholder="aucune" value="${S.lmin||""}"></label>
   <label>Cote max par sélection<input type="number" id="lmax" step="0.05" min="1" placeholder="aucune" value="${S.lmax||""}"></label>
   <label>Fréquence min par pari<select id="fmin"><option value="0">Aucune</option>${[50,60,70,75,80,85,90,95].map(x=>`<option value="${x}" ${Math.round((S.fmin||0)*100)===x?"selected":""}>${x} % et plus</option>`).join("")}</select></label>
@@ -411,7 +419,7 @@ function viewTop(){ $("#view").classList.remove("chS");
   if(gs.length<(S.nMatch||0)) return h+`<div class="empty">Le périmètre choisi ne contient que ${gs.length} match${gs.length>1?"s":""} : impossible d'en combiner ${S.nMatch}. Choisis « Toute la soirée » ou baisse le nombre de matchs.</div>`;
   const C=comboSearch(gs,K,S.cotemin).slice(0,10);
   h+=C.length?C.map((c,i)=>comboCard(c,i+1)).join(""):`<div class="empty">Aucun combiné ${K===99?"":"de "+K+" paris "}n'atteint cette cote avec assez de matchs en commun (${S.minN} minimum)${S.nMatch||S.maxPerG?` en respectant ${S.nMatch?S.nMatch+" match"+(S.nMatch>1?"s":"")+" différent"+(S.nMatch>1?"s":""):""}${S.nMatch&&S.maxPerG?" et ":""}${S.maxPerG?S.maxPerG+" pari"+(S.maxPerG>1?"s":"")+" max par match":""}`:""}. Essaie une cote plus basse, un périmètre plus large${S.nMatch||S.maxPerG?", d'autres réglages de matchs":""} ou moins de matchs minimum.</div>`;
-  return h+`<p class="muted small">Classement par fréquence basse (intervalle de confiance). Pour des joueurs de la même équipe, c'est la réussite simultanée observée sur les matchs de la saison où tous ont joué ; pour des équipes différentes, le produit des fréquences, pour ne pas favoriser les petits échantillons. Cote estimée = calibrée sur des cotes Winamax réelles à partir de la fréquence observée, comprise entre ta cote et ×1,35. Un combiné reste bien plus risqué que chaque pari seul.</p>`;
+  return h+`<p class="muted small">Classement par fréquence basse (intervalle de confiance). Pour des joueurs de la même équipe, c'est la réussite simultanée observée sur les matchs de la saison où tous ont joué ; pour des équipes différentes, le produit des fréquences, pour ne pas favoriser les petits échantillons. Cote estimée = calibrée sur des cotes Winamax réelles à partir de la fréquence observée, comprise entre ta cote et ×1,35. Un combiné reste bien plus risqué que chaque pari seul.</p>`+LEG;
 }
 
 /* ---- outils d'analyse de match ---- */
@@ -465,6 +473,7 @@ const LEG=`<details class="card"><summary><b>Légende des abréviations</b></sum
 <b>DOM</b> à domicile · <b>EXT</b> à l'extérieur · <b>P1 / P2</b> période 1 / période 2 · <b>k/n</b> réussites / matchs · <b>10 d.</b> 10 derniers matchs · <b>moy.</b> moyenne<br>
 <b>ORtg / DRtg / Net rating</b> efficacité offensive / défensive / différence (estimées, pour 100 possessions) · <b>rang</b> 1er = meilleur de la ligue (30e = pire)<br>
 <b>Out</b> absent · <b>Très incertain</b> (Doubtful) · <b>Incertain</b> (Questionable) · <b>Probable</b><br>
+<b>Paris d'équipe, 3 fréquences</b> — <b>saison</b> : part des matchs de la saison où le pari aurait gagné, chaque match étant corrigé selon l'adversaire du soir, le rythme et le lieu (réussites/matchs entre parenthèses) · <b>modèle</b> : probabilité calculée à partir du score prévu des deux équipes · <b>Winamax</b> : probabilité que donne la cote Winamax une fois sa marge retirée (— si pas de cote relevée). Le site classe les paris sur la plus basse des trois, par prudence.<br>
 <b>Blow out</b> écart final très large (15 ou 20 points et plus) · <b>Cote estimée</b> calée sur de vraies cotes Winamax, jamais la cote d'un bookmaker.</div></details>`;
 function viewMatch(){
   if(!D.games.length) return `<h2>Match</h2><div class="empty">Aucun match à venir dans les données.</div>`;
@@ -767,7 +776,9 @@ $("#view").addEventListener("change",e=>{
   else if(id==="cm"){S.cotemin=Math.max(1.01,+e.target.value||DEF.cotemin);saveS();rerender();}
   else if(id==="lmin"||id==="lmax"){const x=parseFloat(String(e.target.value).replace(",",".")); S[id]=x>=1?x:null; if(S.lmin&&S.lmax&&S.lmin>S.lmax){const t=S.lmin;S.lmin=S.lmax;S.lmax=t;} saveS();rerender();}
   else if(id==="fmin"){S.fmin=(+e.target.value||0)/100||null;saveS();rerender();}
-  else if(id==="oreal"){S.onlyReal=e.target.checked;saveS();rerender();}
+  else if(id==="oreal"||id==="oest"){ if(id==="oreal") S.useReal=e.target.checked; else S.useEst=e.target.checked;
+    if(!S.useReal&&!S.useEst){ if(id==="oreal") S.useEst=true; else S.useReal=true; }  /* au moins une source cochée */
+    syncOdds(); saveS(); rerender();}
   else if(id==="f10min"){S.f10min=(+e.target.value||0)/100||null;saveS();rerender();}
   else if(id==="f5min"){S.f5min=(+e.target.value||0)/100||null;saveS();rerender();}
   else if(id==="mn"){S.minN=nN(e.target.value,DEF.minN);saveS();rerender();}
