@@ -74,7 +74,7 @@ function rowsFor(p,scope,where,opp,abs,grp){
   return r;
 }
 function freq(rows,s,t){let k=0,w=0,wk=0;for(const r of rows){const x=r.W?(r.W[s]!=null?r.W[s]:1):1; w+=x; if(sv(r,s)>=t){k++;wk+=x;}} return {k,n:rows.length,f:rows.length?(w?wk/w:0):null};}
-const CAL=[-0.0442,0.8876,0.3938]; // calibration sur ~760 cotes Winamax réelles (3 matchs, 12/12/2026)
+const CALI=(window.NBA_COTES&&window.NBA_COTES.cal)||null; const CAL=(CALI&&CALI.c)||[-0.0442,0.8876,0.3938]; // calage des cotes estimées sur toutes les cotes Winamax relevées (recalculé à chaque nouvel envoi, dans cotes.js)
 const calP=(f,n)=>{n=n||22; const fs=(f*n+1)/(n+2), q=Math.min(.98,Math.max(.02,fs)), x=Math.log(q/(1-q)); return 1/(1+Math.exp(-(CAL[0]*x*x+CAL[1]*x+CAL[2])));};
 const calInv=p=>{const y=Math.log(p/(1-p)), d=CAL[1]*CAL[1]-4*CAL[0]*(CAL[2]-y), x=(-CAL[1]+Math.sqrt(Math.max(0,d)))/(2*CAL[0]); return 1/(1+Math.exp(-x));};
 const fair=f=>f>0?1/f:null, est=(f,n)=>f>0?Math.max(1.01,1/(calP(f,n)*(1+S.marge))):null;
@@ -956,7 +956,7 @@ $("#view").addEventListener("change",e=>{
 });
 /* réglages */
 function openSheet(){
-  $("#sheetin").innerHTML=`<h2>Réglages</h2><div class="ctl"><label>Marge supplémentaire sur les cotes estimées (%) – 0 = calage Winamax<input type="number" id="r_m" step="1" min="0" max="30" value="${Math.round(S.marge*100)}"></label>
+  $("#sheetin").innerHTML=`<h2>Réglages</h2><div class="ctl">${CALI?`<div class="small muted" style="flex-basis:100%">Cotes estimées calées sur ${CALI.n.toLocaleString("fr-FR")} cotes Winamax (${CALI.soirees} soirées, mise à jour du ${esc(CALI.date)}) : écart moyen ${String(CALI.ecart).replace(".",",")} % (contre ${String(CALI.ancien).replace(".",",")} % avec l'ancien calage).</div>`:""}<label>Marge supplémentaire sur les cotes estimées (%) – 0 = calage Winamax<input type="number" id="r_m" step="1" min="0" max="30" value="${Math.round(S.marge*100)}"></label>
   <label>Cote estimée minimale<input type="number" id="r_c" step="0.05" min="1.01" value="${S.cotemin}"></label><label>Matchs minimum<input type="number" id="r_n" min="0" value="${S.minN}"></label><label>Minutes moyennes minimum (tops)<input type="number" id="r_g" min="0" max="40" value="${S.mpg}"></label></div>
   <div class="ctl"><label>Gros marqueur (pts)<input type="number" id="r_0" value="${S.role[0]}"></label><label>Gros rebondeur (reb)<input type="number" id="r_1" value="${S.role[1]}"></label><label>Gros passeur (pas.)<input type="number" id="r_2" value="${S.role[2]}"></label><label>Beaucoup de tirs (tirs tentés)<input type="number" id="r_3" value="${S.role[3]}"></label></div>
   <div class="warn">Données : matchs jusqu'au ${esc(D.last)} · application générée le ${esc(D.gen)}${D.absrep?" · rapport d'absences du "+esc(D.absrep):" · aucun rapport d'absences lu"}.<br>Pour mettre à jour : lancez ACTUALISER.bat sur le PC.</div>
