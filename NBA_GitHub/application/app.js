@@ -87,7 +87,11 @@ function roleOf(id){
   if(a[1]>=S.role[0]) r.push("gros marqueur"); if(a[2]>=S.role[1]) r.push("gros rebondeur"); if(a[3]>=S.role[2]) r.push("gros passeur"); if(a[4]>=S.role[3]) r.push("prend beaucoup de tirs");
   return r.join(", ");
 }
-const absOfGame=g=>ABS.filter(a=>a.m===AB[g.a]+"@"+AB[g.h]);
+/* absences ajoutées à la main (dernière minute, oubli du rapport) ou joueur annoncé absent qui joue finalement */
+let MANU=[]; try{MANU=JSON.parse(localStorage.getItem("nba_absmanu")||"[]");}catch(e){}
+const saveManu=()=>{try{localStorage.setItem("nba_absmanu",JSON.stringify(MANU));}catch(e){} for(const k in _absc) delete _absc[k];};
+const absOfGame=g=>{const m=AB[g.a]+"@"+AB[g.h], man=MANU.filter(x=>x.gid===g.id&&PID[x.id]), ids=new Set(man.map(x=>x.id));
+  return ABS.filter(a=>a.m===m&&!ids.has(a.id)).concat(man.map(x=>({m,team:AB[PID[x.id].t],p:PID[x.id].n,id:x.id,s:x.s,r:"ajouté à la main",man:true})));};
 const isOut=(g,id)=>absOfGame(g).some(a=>a.id===id&&a.s==="Out");
 const stTag=s=>s==="Out"?"out":(s==="Doubtful"||s==="Questionable"||s==="Probable")?"q":"";
 const offStatus=id=>{const L=ABS.filter(a=>a.id===id).map(a=>a.s); return L.includes("Out")?"Out":L.includes("Doubtful")?"Doubtful":L.includes("Questionable")?"Questionable":L.includes("Probable")?"Probable":"";};
@@ -319,6 +323,20 @@ function absFreq(p,g,s,t){
   return {k,n:r.length,f:r.length?k/r.length:null,names:ids.map(id=>PID[id].n.split(" ").slice(-1)[0]).join(", ")};}
 function absLine(x,cls){ if(x.eq) return ""; const a=absFreq(x.p,x.g,x.s,x.t); if(!a) return "";
   return ` <span class="absf${cls?" "+cls:""}">${a.n?fb(a.f):'<b class="muted">—</b>'} <span class="muted small">sans ${esc(a.names)} (${a.k}/${a.n})${a.n&&a.n<5?" · peu de matchs":""}</span></span>`;}
+function absPanel(gs){ /* encadré : ajouter un absent de dernière minute ou annuler une absence */
+  const gl=gs.filter(g=>g&&g.when); if(!gl.length) return "";
+  const g0=gById(V.amg)&&gl.some(g=>g.id===V.amg)?gById(V.amg):gl[0];
+  const pl=[g0.a,g0.h].flatMap(t=>BYTEAM[t].map(p=>({p,t})));
+  const mine=MANU.map((x,i)=>({x,i})).filter(o=>gl.some(g=>g.id===o.x.gid)&&PID[o.x.id]);
+  const off=absOfGame(g0).filter(a=>a.s==="Out"&&!a.man).map(a=>esc(a.p.split(" ").slice(-1)[0])).join(", ");
+  return `<details class="card" ${mine.length||V.amo?"open":""}><summary><b>Absences de dernière minute</b> <span class="muted small">${mine.length?mine.length+" ajout"+(mine.length>1?"s":""):"ajoute un absent ou annule une absence"}</span></summary>
+  <div class="ctl" style="margin-top:8px">${gl.length>1?`<label>Match<select id="am_g">${gl.map(g=>`<option value="${esc(g.id)}" ${g.id===g0.id?"selected":""}>${esc(AB[g.a])} – ${esc(AB[g.h])}</option>`).join("")}</select></label>`:""}
+  <label>Joueur<select id="am_p">${pl.map(o=>`<option value="${o.p.id}">${esc(AB[o.t])} · ${esc(o.p.n)}${isOut(g0,o.p.id)?" (Out)":""}</option>`).join("")}</select></label>
+  <label>Statut<select id="am_s"><option value="Out">Absent (Out)</option><option value="Questionable">Incertain</option><option value="Available">Joue finalement</option></select></label>
+  <button class="mini" data-absadd="${esc(g0.id)}" style="align-self:end;min-height:40px">Ajouter</button></div>
+  ${off?`<div class="small muted">Déjà « Out » d'après la mise à jour (${esc(AB[g0.a])} – ${esc(AB[g0.h])}) : ${off}</div>`:""}
+  ${mine.length?`<div class="chips" style="margin-top:6px">${mine.map(o=>{const g=gById(o.x.gid); return `<button class="mini" data-absdel="${o.i}" title="Retirer">${esc(PID[o.x.id].n)} · ${o.x.s==="Out"?"absent":o.x.s==="Available"?"joue":"incertain"}${g?` <span class="muted">(${esc(AB[g.a])}–${esc(AB[g.h])})</span>`:""} ✕</button>`;}).join("")}</div>`:""}
+  <div class="small muted" style="margin-top:6px">Pris en compte partout : un absent n'est plus proposé, et la fréquence « sans X » des coéquipiers est recalculée. Enregistré sur cet appareil uniquement.</div></details>`;}
 function eqFreq(x){ /* paris d'équipe : les trois fréquences côte à côte, pour juger soi-même */
   const it=(v,lab)=>`<span class="eqf">${v==null?'<b class="muted">—</b>':fb(v)} <span class="muted small">${lab}</span></span>`;
   return `<span class="eqfs">${it(x.fh,"saison"+(x.hn?` (${x.hk}/${x.hn})`:""))}${it(x.fm,"modèle")}${it(x.fo,"Winamax")}</span><span class="muted small">Classé sur la plus basse : ${fp(x.f)}</span>`;
@@ -372,6 +390,30 @@ function absBlock(g,ab){
     return `<div class="line abt"><b>${+t>=0?esc(AB[+t]):"Équipe non identifiée"}</b> <span class="muted small">absents</span>${rows.map(({a,im})=>`<div class="abp"><span class="pill ${stTag(a.s)}" style="background:${STC[a.s]||""};color:#222">${esc(a.p)} · ${FR[a.s]||a.s}</span>${im?` <span class="small num imp"><b>${im.niv}</b> · ${f1(im.av[0])} min (${im.rm===1?"1<sup>er</sup>":im.rm+"<sup>e</sup>"}) · ${im.best.map(x=>`<b>${x.r===1?"1<sup>er</sup>":x.r+"<sup>e</sup>"} ${x.nom}</b> (${f1(x.v)} ${x.u}${x.part?", "+Math.round(x.part*100)+" % du total de l\'équipe":""})`).join(" · ")}</span>`:` <span class="muted small">peu de données (rôle limité)</span>`}</div>`).join("")}</div>`;
   }).join("");
 }
+/* effet des absences du soir : qui en profite d'habitude (moyennes sur les matchs où ces coéquipiers manquaient déjà, contre les matchs où ils étaient là) */
+const IMPS=[["PTS",r=>r[5],3,"points"],["REB",r=>r[6],1.5,"rebonds"],["AST",r=>r[7],1.5,"passes"],["3PM",r=>r[8],0.7,"paniers à 3 pts"],["FGA",r=>r[9],2.5,"tirs tentés"],["MIN",r=>r[4],4,"minutes"]];
+function impactTeam(g,t){
+  const outs=absOfGame(g).filter(a=>a.s==="Out"&&a.id&&PID[a.id]&&PID[a.id].t===t).map(a=>PID[a.id]).filter(q=>q.av[0]>=15&&seasonRows(q).length>=5).sort((a,b)=>b.av[0]-a.av[0]);
+  if(!outs.length) return null;
+  const mean=(rows,f)=>rows.reduce((a,r)=>a+f(r),0)/rows.length, res=[];
+  for(const q of BYTEAM[t]){ if(q.av[0]<15||isOut(g,q.id)||outs.includes(q)) continue;
+    const rows=seasonRows(q); let ids=outs.map(o=>o.id), A=rows.filter(r=>absGroup(r,ids)==="ABS");
+    if(A.length<3&&ids.length>1){ids=[ids[0]]; A=rows.filter(r=>absGroup(r,ids)==="ABS");}
+    const P=rows.filter(r=>absGroup(r,ids)==="PRES"); if(A.length<3||P.length<3) continue;
+    const up=[]; for(const [k,f,th,lab] of IMPS){const a=mean(A,f), b=mean(P,f); if(a-b>=th&&a>=b*1.15) up.push({k,lab,a,b,sc:(a-b)/th});}
+    if(up.length) res.push({q,n:A.length,ids,up:up.sort((x,y)=>y.sc-x.sc).slice(0,3),sc:Math.max(...up.map(u=>u.sc))});
+  }
+  res.sort((x,y)=>y.sc-x.sc); return {outs,res:res.slice(0,4)};
+}
+function impactBlock(g){
+  const out=[];
+  for(const t of [g.a,g.h]){ const r=impactTeam(g,t); if(!r) continue;
+    const nm=q=>esc(q.n.split(" ").slice(-1)[0]);
+    if(!r.res.length){ out.push(`<div class="imp"><b>${esc(AB[t])}</b> sans ${r.outs.map(nm).join(", ")} : pas de joueur nettement au-dessus de ses moyennes habituelles dans ces cas-là.</div>`); continue; }
+    out.push(`<div class="imp"><b>${esc(AB[t])}</b> sans ${r.outs.map(nm).join(", ")} : ${r.res.map(x=>`<b>${esc(x.q.n)}</b> ${x.up.map(u=>`${u.lab} ${f1(u.a)} au lieu de ${f1(u.b)}`).join(", ")} <span class="muted">(${x.n} match${x.n>1?"s":""}${x.ids.length<r.outs.length?" sans "+x.ids.map(id=>nm(PID[id])).join(", "):""})</span>`).join(" · ")}</div>`);
+  }
+  return out.length?`<div class="imps"><div class="small muted">Qui en profite d'habitude quand ils manquent :</div>${out.join("")}</div>`:"";
+}
 function viewSoiree(){
   let h=`<h2>Matchs à venir</h2>`;
   if(!D.games.length) return h+`<div class="empty">Aucun match à venir dans les données. Relancez ACTUALISER.bat.</div>`;
@@ -382,9 +424,9 @@ function viewSoiree(){
     h+=`<button class="card game" data-g="${esc(g.id)}"><div class="teams"><span>${esc(AB[g.a])}</span><span class="at">à</span><span>${esc(AB[g.h])}</span><span class="when num">${hhmm(g.when)}</span></div>
     <div class="rec num">${esc(A.n)} ${A.w!=null?`(${A.w}–${A.l})`:""} · ${esc(H.n)} ${H.w!=null?`(${H.w}–${H.l})`:""}</div>
     ${e?`<div class="line num chipsrow"><span class="kc tot"><small>Total</small><b>${Math.round(e.tot)}</b><i>${Math.round(e.lo)}–${Math.round(e.hi)}</i></span><span class="kc fav ${Math.abs(e.eh-e.ea)>=12?"big":""}"><small>Favori</small><b>${e.eh>=e.ea?esc(AB[g.h]):esc(AB[g.a])}</b><i>+${f1(Math.abs(e.eh-e.ea))}</i></span><span class="kc"><small>Rythme</small><b>${f1(e.pace)}</b><i>poss.</i></span></div>`:""}
-    ${absBlock(g,ab)}</div></button>`;
+    ${absBlock(g,ab)}${impactBlock(g)}</div></button>`;
   }
-  return h+`<p class="muted small">Estimations tirées des moyennes d'équipe (saison). Total = fourchette ± un écart-type. Touchez un match pour l'analyse.</p>`;
+  return h+`<p class="muted small">Estimations tirées des moyennes d'équipe (saison). Total = fourchette ± un écart-type. « Qui en profite » : moyennes du joueur sur les matchs de la saison où les coéquipiers absents ce soir (Out, plus de 15 min de moyenne) manquaient déjà, comparées aux matchs où ils jouaient ; seules les hausses nettes sont affichées (au moins +3 points, +1,5 rebond ou passe, +0,7 panier à 3 pts, +2,5 tirs ou +4 minutes, et +15 %). Petits échantillons : à prendre comme une tendance. Touchez un match pour l'analyse.</p>`;
 }
 
 function basePanel(){
@@ -421,7 +463,7 @@ function viewTop(){ $("#view").classList.remove("chS");
   <label>Périmètre<select id="scope"><option value="all">Toute la soirée</option>${D.games.map(g=>`<option value="${esc(g.id)}" ${V.topScope===g.id?"selected":""}>${esc(AB[g.a])} – ${esc(AB[g.h])} (${hhmm(g.when)})</option>`).join("")}</select></label></div>`;
   const gs=(V.topScope&&V.topScope!=="all")?D.games.filter(g=>g.id===V.topScope):D.games;
   const N=(V.topScope&&V.topScope!=="all")?10:15;
-  h+=typeChips(); h+=basePanel(); h+=exclPanel(); h+=noRealNote(gs); h+=`<div class="seg"><span class="muted small">Graphiques :</span>${[["5","5 derniers"],["10","10 derniers"],["s","Saison"]].map(([k,l])=>`<button data-ch="${k}" class="${(S.chM||(S.chS?"s":"10"))===k?"on":""}">${l}</button>`).join("")}</div>`; h+=S.onlyReal?"":disc;
+  h+=typeChips(); h+=basePanel(); h+=absPanel(gs); h+=exclPanel(); h+=noRealNote(gs); h+=`<div class="seg"><span class="muted small">Graphiques :</span>${[["5","5 derniers"],["10","10 derniers"],["s","Saison"]].map(([k,l])=>`<button data-ch="${k}" class="${(S.chM||(S.chS?"s":"10"))===k?"on":""}">${l}</button>`).join("")}</div>`; h+=S.onlyReal?"":disc;
   if(K===1){
     const L=betsFor(gs).slice(0,N);
     h+=L.length?L.map((b,i)=>betCard(b,i+1)).join(""):`<div class="empty">Aucun pari ne respecte ces critères. Baissez la cote cherchée ou le nombre de matchs.</div>`;
@@ -500,6 +542,7 @@ function viewMatch(){
   h+=`<div class="two"><div>${mirror(g)}`;
   h+=`<div class="card"><b>Confrontation des équipes</b> <span class="muted small">(valeur et rang : 10 derniers matchs puis saison)</span><table class="cmp" style="margin-top:6px"><thead><tr><td class="v small">10 d.</td><td class="v small">Saison</td><td class="l"><b>${esc(AB[g.a])} | ${esc(AB[g.h])}</b></td><td class="v small">Saison</td><td class="v small">10 d.</td></tr></thead><tbody>${D.rg.map(r=>cmp4(r[0],r[1],g)).join("")}</tbody></table>
   <div class="small muted">Rang 1 = meilleur de la ligue (pour les stats concédées ou les pertes : celle qui en concède le moins). Vert = proche du 1er, rouge = proche du 30e.</div></div></div>`;
+  h+=absPanel([g]);
   const L=betsFor([g]).slice(0,10);
   h+=`<div><h3>Top 10 des paris du match</h3><div class="ctl"><label>Cote min (estimée)<input type="number" id="cm" step="0.05" min="1.01" value="${S.cotemin}"></label>${betCtl()}</div>${typeChips()}${noRealNote([g])}${S.onlyReal?"":disc}${L.length?L.map((b,i)=>betCard(b,i+1)).join(""):`<div class="empty">Aucun pari avec ces critères.</div>`}</div></div>`;
   return h+LEG;
@@ -745,6 +788,9 @@ $("#view").addEventListener("click",e=>{
   const ux=e.target.closest("[data-unex]"); if(ux){S.excl=(S.excl||[]).filter(z=>z!==ux.dataset.unex); saveS(); rerender(); return;}
   const bs=e.target.closest("[data-base]"); if(bs){const k=bs.dataset.base; S.base=isBase(k)?(S.base||[]).filter(z=>z!==k):(S.base||[]).concat([k]); saveS(); rerender(); return;}
   if(e.target.closest("[data-baseall]")){S.base=[]; saveS(); rerender(); return;}
+  const aa=e.target.closest("[data-absadd]"); if(aa){const gid=($("#am_g")||{}).value||aa.dataset.absadd, id=+$("#am_p").value, st=$("#am_s").value;
+    MANU=MANU.filter(x=>!(x.gid===gid&&x.id===id)); MANU.push({gid,id,s:st}); V.amo=true; saveManu(); rerender(); return;}
+  const adl=e.target.closest("[data-absdel]"); if(adl){MANU.splice(+adl.dataset.absdel,1); saveManu(); rerender(); return;}
   const mcb=e.target.closest("[data-mc]"); if(mcb){mcb.closest(".mc").dataset.m=mcb.dataset.mc; return;}
   const ch=e.target.closest("[data-ch]"); if(ch){S.chM=ch.dataset.ch; S.chS=S.chM==="s"; saveS(); ch.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===ch)); document.querySelectorAll(".mc").forEach(m=>m.dataset.m=S.chM); return;}
   if(e.target.closest("[data-exall]")){S.excl=[]; saveS(); rerender(); return;}
@@ -800,6 +846,7 @@ $("#view").addEventListener("change",e=>{
   else if(id==="mpg"){S.mpg=Math.min(48,nN(e.target.value,20));saveS();rerender();}
   else if(id==="scope"){V.topScope=e.target.value;rerender();}
   else if(id==="kind"){V.topK=+e.target.value;rerender();}
+  else if(id==="am_g"){V.amg=e.target.value;V.amo=true;rerender();}
   else if(id==="nmatch"){S.nMatch=+e.target.value||0;saveS();rerender();}
   else if(id==="maxperg"){S.maxPerG=+e.target.value||0;saveS();rerender();}
   else if(id==="cgame"){V.cartGame=e.target.value;rerender();}
