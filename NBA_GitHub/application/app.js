@@ -433,8 +433,10 @@ function bLeague(d){ if(_bL[d]) return _bL[d]; const {SUM}=bilanData(); let n=0,
 function bEstimate(g){ const H=bPrior(g.h,g.d), A=bPrior(g.a,g.d), L=bLeague(g.d); if(!H||!A||!L||H.n<5||A.n<5) return null;
   return {ph:H.pf+A.pa-L.pts, pa:A.pf+H.pa-L.pts, rh:H.rf+A.ra-L.reb, ra:A.rf+H.ra-L.reb, ah:H.af+A.aa-L.ast, aa:A.af+H.aa-L.ast, th:H.tf+A.ta-L.tpm, ta:A.tf+H.ta-L.tpm};}
 const dLab=d=>{const t=new Date(2026,0,1+d).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}); return t.charAt(0).toUpperCase()+t.slice(1);};
-function bPlayers(g,t,opp){ const {PG}=bilanData(); const L=(PG[g.d+"|"+opp]||[]).map(({p,r})=>{ const pr=p.g.filter(x=>x[3]===0&&x[0]<g.d); if(pr.length<3) return null;
-    const m=i=>pr.reduce((a,x)=>a+x[i],0)/pr.length; return {p,r,n:pr.length,min:m(4),e:[m(5),m(6),m(7),m(8)]};}).filter(Boolean).sort((a,b)=>b.min-a.min).slice(0,6);
+const BBASE={s:"saison",10:"10 derniers",5:"5 derniers"};
+function bPlayerRows(g,opp,base){ const {PG}=bilanData(); return (PG[g.d+"|"+opp]||[]).map(({p,r})=>{ const all=p.g.filter(x=>x[3]===0&&x[0]<g.d).sort((a,b)=>a[0]-b[0]); if(all.length<3) return null;
+    const pr=base==="s"?all:all.slice(-(+base)); const m=(rows,i)=>rows.reduce((a,x)=>a+x[i],0)/rows.length; return {p,r,n:pr.length,min:m(all,4),e:[m(pr,5),m(pr,6),m(pr,7),m(pr,8)]};}).filter(Boolean).sort((a,b)=>b.min-a.min).slice(0,6);}
+function bPlayers(g,t,opp){ const L=bPlayerRows(g,opp,S.bBase||"s");
   if(!L.length) return "";
   const c=(real,est)=>{const d=real-est, cl=Math.abs(d)<Math.max(1,est*0.15)?"":d>0?"up":"dn"; return `<td class="num ${cl}"><b>${real}</b><span class="muted"> / ${f1(est)}</span></td>`;};
   return `<table class="btab"><thead><tr><td>${esc(AB[t])}</td><td>Pts</td><td>Reb</td><td>Pas</td><td>3 pts</td></tr></thead><tbody>${L.map(x=>`<tr><td class="pl">${esc(x.p.n)} <span class="muted small num">${x.r[4]} min</span></td>${c(x.r[5],x.e[0])}${c(x.r[6],x.e[1])}${c(x.r[7],x.e[2])}${c(x.r[8],x.e[3])}</tr>`).join("")}</tbody></table>`;}
@@ -448,6 +450,11 @@ function viewBilan(){
   h+=`<div class="ctl"><label>Journée<select id="bday">${days.slice(0,40).map(x=>`<option value="${x}" ${x===d?"selected":""}>${esc(dLab(x))}</option>`).join("")}</select></label></div>`;
   const box=(lab,S)=>S?`<div class="card"><b>${lab}</b> <span class="muted small">(${S.n} match${S.n>1?"s":""})</span><div class="small num" style="margin-top:4px">Vainqueur annoncé juste : <b>${S.w}/${S.n}</b> (${fp(S.w/S.n)}) · Écart moyen sur le total du match : <b>${f1(S.mae)} pts</b> · sur les points d'une équipe : <b>${f1(S.mp)} pts</b></div></div>`:"";
   h+=`<div class="two">${box("Cette journée",S1)}${box("Depuis le début de la saison",S2)}</div>`;
+  const bb=S.bBase||"s", err={};
+  for(const k of ["s","10","5"]){ let n=0; const e=[0,0,0,0]; for(const g of G.filter(x=>x.d===d)) for(const opp of [g.h,g.a]) for(const x of bPlayerRows(g,opp,k)){ n++; for(let i=0;i<4;i++) e[i]+=Math.abs(x.r[5+i]-x.e[i]); } err[k]=n?e.map(v=>v/n):null; }
+  const best=i=>["s","10","5"].filter(k=>err[k]).sort((a,b)=>err[a][i]-err[b][i])[0];
+  h+=`<div class="card"><b>Joueurs : base de l'estimation</b><div class="seg" style="margin:6px 0">${["s","10","5"].map(k=>`<button data-bbase="${k}" class="${bb===k?"on":""}">${k==="s"?"Saison":k+" derniers"}</button>`).join("")}</div>
+  ${err.s?`<table class="btab"><thead><tr><td><span class="muted small">écart moyen, cette journée</span></td><td>Pts</td><td>Reb</td><td>Pas</td><td>3 pts</td></tr></thead><tbody>${["s","10","5"].map(k=>`<tr><td>${k==="s"?"Saison":k+" derniers"}</td>${[0,1,2,3].map(i=>`<td class="num ${best(i)===k?"up":""}">${f1(err[k][i])}</td>`).join("")}</tr>`).join("")}</tbody></table><div class="small muted">Plus l'écart est petit, plus la base a été juste (en vert : la meilleure par stat).</div>`:""}</div>`;
   for(const g of G.filter(x=>x.d===d)){ const e=bEstimate(g), A=AB[g.a], H=AB[g.h];
     h+=`<div class="card bil"><div class="teams"><b>${esc(A)}</b> <span class="muted">à</span> <b>${esc(H)}</b> <span class="num" style="margin-left:auto"><b>${g.pa} – ${g.ph}</b></span></div>`;
     if(!e){ h+=`<div class="small muted">Pas assez de matchs joués avant (5 par équipe) pour une estimation.</div></div>`; continue; }
@@ -457,9 +464,9 @@ function viewBilan(){
     h+=`<table class="btab"><thead><tr><td><span class="muted small">réel / estimé</span></td><td>${esc(A)}</td><td>${esc(H)}</td></tr></thead><tbody>
       ${row("Points",e.pa,g.pa,e.ph,g.ph)}${row("Rebonds",e.ra,rA,e.rh,rH)}${row("Passes",e.aa,aA,e.ah,aH)}${row("Paniers à 3 pts",e.ta,tA,e.th,tH)}</tbody></table>
       <div class="small num" style="margin-top:4px">Total : <b>${g.ph+g.pa}</b> <span class="muted">/ ${f1(e.ph+e.pa)} estimé (${(g.ph+g.pa)-(e.ph+e.pa)>=0?"+":""}${f1((g.ph+g.pa)-(e.ph+e.pa))})</span> · Favori : <b>${esc(fav)}</b> de ${f1(Math.abs(e.ph-e.pa))} pts → ${good?'<b class="up">gagné</b>':'<b class="dn">perdu</b>'} (${esc(win)} de ${Math.abs(g.ph-g.pa)})</div>
-      <details style="margin-top:6px"><summary class="small"><b>Joueurs</b> : réel / moyenne avant le match</summary>${bPlayers(g,g.a,g.h)}${bPlayers(g,g.h,g.a)}</details></div>`;
+      <details style="margin-top:6px" ${V.bopen?"open":""}><summary class="small"><b>Joueurs</b> : réel / moyenne ${esc(BBASE[S.bBase||"s"])} avant le match</summary>${bPlayers(g,g.a,g.h)}${bPlayers(g,g.h,g.a)}</details></div>`;
   }
-  return h+`<p class="muted small">Estimations recalculées comme avant le match : uniquement avec les matchs joués avant ce jour-là (même méthode que la Soirée : attaque de l'équipe + défense adverse − moyenne de la ligue). Pour les joueurs, l'estimation est sa moyenne de la saison avant le match. En vert : au-dessus de l'estimation, en rouge : en dessous.</p>`;
+  return h+`<p class="muted small">Estimations recalculées comme avant le match : uniquement avec les matchs joués avant ce jour-là (même méthode que la Soirée : attaque de l'équipe + défense adverse − moyenne de la ligue). Pour les joueurs, l'estimation est sa moyenne avant le match, sur la saison ou sur ses 10 ou 5 derniers matchs selon ton choix. En vert : au-dessus de l'estimation, en rouge : en dessous.</p>`;
 }
 function viewSoiree(){
   let h=`<h2>Matchs à venir</h2>`;
@@ -838,6 +845,7 @@ $("#view").addEventListener("click",e=>{
   const aa=e.target.closest("[data-absadd]"); if(aa){const gid=($("#am_g")||{}).value||aa.dataset.absadd, id=+$("#am_p").value, st=$("#am_s").value;
     MANU=MANU.filter(x=>!(x.gid===gid&&x.id===id)); MANU.push({gid,id,s:st}); V.amo=true; saveManu(); rerender(); return;}
   const adl=e.target.closest("[data-absdel]"); if(adl){MANU.splice(+adl.dataset.absdel,1); saveManu(); rerender(); return;}
+  const bbz=e.target.closest("[data-bbase]"); if(bbz){S.bBase=bbz.dataset.bbase; V.bopen=true; saveS(); rerender(); return;}
   const mcb=e.target.closest("[data-mc]"); if(mcb){mcb.closest(".mc").dataset.m=mcb.dataset.mc; return;}
   const ch=e.target.closest("[data-ch]"); if(ch){S.chM=ch.dataset.ch; S.chS=S.chM==="s"; saveS(); ch.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===ch)); document.querySelectorAll(".mc").forEach(m=>m.dataset.m=S.chM); return;}
   if(e.target.closest("[data-exall]")){S.excl=[]; saveS(); rerender(); return;}
