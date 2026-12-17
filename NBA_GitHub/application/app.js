@@ -430,12 +430,48 @@ const _bL={};
 function bLeague(d){ if(_bL[d]) return _bL[d]; const {SUM}=bilanData(); let n=0,p=0,rb=0,as=0,tp=0;
   TEAMS.forEach((T,t)=>(T.tg||[]).forEach(r=>{ if(r[0]>=d) return; const z=SUM[r[0]+"|"+r[4]]||{}; n++; p+=r[2]; rb+=z.reb||0; as+=z.ast||0; tp+=z.tpm||0; }));
   return _bL[d]=n?{pts:p/n,reb:rb/n,ast:as/n,tpm:tp/n}:null;}
+
+/* ---- absences d'un match passé et leur effet (uniquement avec les matchs joués avant) ---- */
+const _bAb={};
+function bPlayed(d,opp){ const {PG}=bilanData(); return new Set((PG[d+"|"+opp]||[]).map(o=>o.p.id)); }
+function bTeamPrior(t,d){ return (TEAMS[t].tg||[]).filter(r=>r[0]<d).sort((a,b)=>a[0]-b[0]); }
+function bAbsents(t,d,opp){ const k=t+"|"+d; if(_bAb[k]) return _bAb[k]; const {PG}=bilanData();
+  const rows=bTeamPrior(t,d), app={}, mn={}, last=new Set();
+  rows.forEach((r,i)=>(PG[r[0]+"|"+r[4]]||[]).forEach(({p,r:x})=>{ app[p.id]=(app[p.id]||0)+1; mn[p.id]=(mn[p.id]||0)+x[4]; if(i>=rows.length-5) last.add(p.id); }));
+  const now=bPlayed(d,opp);
+  const L=Object.keys(app).map(Number).filter(id=>app[id]>=5&&mn[id]/app[id]>=15&&last.has(id)&&!now.has(id)).sort((a,b)=>mn[b]/app[b]-mn[a]/app[a]);
+  return _bAb[k]=L.map(id=>({id,min:mn[id]/app[id]}));}
+function bSplit(rows,t,ids){ /* matchs de l'équipe t : avec tous ces joueurs absents / tous présents */
+  const A=[],P=[]; for(const r of rows){ const pl=bPlayed(r[0],r[4]); const na=ids.filter(id=>!pl.has(id)).length; if(na===ids.length) A.push(r); else if(na===0) P.push(r); } return {A,P}; }
+const bShr=n=>n/(n+20);   /* poids réglé sur la saison : au-delà, l'ajustement fait plus de bruit que de bien */
+function bTeamEff(t,d,ids,f){ /* effet sur une stat d'équipe (f(row) -> valeur), rétréci selon le nombre de matchs */
+  if(!ids.length) return 0; const rows=bTeamPrior(t,d); let sp=bSplit(rows,t,ids); if(sp.A.length<1&&ids.length>1) sp=bSplit(rows,t,[ids[0]]);
+  if(!sp.A.length||sp.P.length<3) return 0; const m=L=>L.reduce((a,r)=>a+f(r),0)/L.length; return bShr(sp.A.length)*(m(sp.A)-m(sp.P)); }
 function bEstimate(g){ const H=bPrior(g.h,g.d), A=bPrior(g.a,g.d), L=bLeague(g.d); if(!H||!A||!L||H.n<5||A.n<5) return null;
-  return {ph:H.pf+A.pa-L.pts, pa:A.pf+H.pa-L.pts, rh:H.rf+A.ra-L.reb, ra:A.rf+H.ra-L.reb, ah:H.af+A.aa-L.ast, aa:A.af+H.aa-L.ast, th:H.tf+A.ta-L.tpm, ta:A.tf+H.ta-L.tpm};}
+  const e={ph:H.pf+A.pa-L.pts, pa:A.pf+H.pa-L.pts, rh:H.rf+A.ra-L.reb, ra:A.rf+H.ra-L.reb, ah:H.af+A.aa-L.ast, aa:A.af+H.aa-L.ast, th:H.tf+A.ta-L.tpm, ta:A.tf+H.ta-L.tpm};
+  if(S.bAbs===false) return e;
+  const {SUM}=bilanData(), aH=bAbsents(g.h,g.d,g.a).map(x=>x.id), aA=bAbsents(g.a,g.d,g.h).map(x=>x.id);
+  const of=(k)=>r=>k==="pts"?r[2]:((SUM[r[0]+"|"+r[4]]||{})[k]||0);           /* stat marquée par l'équipe */
+  const df=(t,k)=>r=>k==="pts"?r[3]:((SUM[r[0]+"|"+t]||{})[k]||0);          /* stat concédée par l'équipe */
+  const adj=(me,mine,opp,theirs,k)=>bTeamEff(me,g.d,mine,of(k))+bTeamEff(opp,g.d,theirs,df(opp,k));
+  e.ph+=adj(g.h,aH,g.a,aA,"pts"); e.pa+=adj(g.a,aA,g.h,aH,"pts");
+  e.rh+=adj(g.h,aH,g.a,aA,"reb"); e.ra+=adj(g.a,aA,g.h,aH,"reb");
+  e.ah+=adj(g.h,aH,g.a,aA,"ast"); e.aa+=adj(g.a,aA,g.h,aH,"ast");
+  e.th+=adj(g.h,aH,g.a,aA,"tpm"); e.ta+=adj(g.a,aA,g.h,aH,"tpm");
+  e.absH=aH; e.absA=aA; return e;}
 const dLab=d=>{const t=new Date(2026,0,1+d).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}); return t.charAt(0).toUpperCase()+t.slice(1);};
 const BBASE={s:"saison",10:"10 derniers",5:"5 derniers"};
-function bPlayerRows(g,opp,base){ const {PG}=bilanData(); return (PG[g.d+"|"+opp]||[]).map(({p,r})=>{ const all=p.g.filter(x=>x[3]===0&&x[0]<g.d).sort((a,b)=>a[0]-b[0]); if(all.length<3) return null;
-    const pr=base==="s"?all:all.slice(-(+base)); const m=(rows,i)=>rows.reduce((a,x)=>a+x[i],0)/rows.length; return {p,r,n:pr.length,min:m(all,4),e:[m(pr,5),m(pr,6),m(pr,7),m(pr,8)]};}).filter(Boolean).sort((a,b)=>b.min-a.min).slice(0,6);}
+function bPlayerRows(g,opp,base,noAbs){ const {PG}=bilanData(); return (PG[g.d+"|"+opp]||[]).map(({p,r})=>{ const all=p.g.filter(x=>x[3]===0&&x[0]<g.d).sort((a,b)=>a[0]-b[0]); if(all.length<3) return null;
+    const pr=base==="s"?all:all.slice(-(+base)); const m=(rows,i)=>rows.reduce((a,x)=>a+x[i],0)/rows.length; const e=[m(pr,5),m(pr,6),m(pr,7),m(pr,8)];
+    if(S.bAbs!==false&&!noAbs){ const t=bTeamOf(g,opp), mates=bAbsents(t,g.d,opp).map(x=>x.id), them=bAbsents(opp,g.d,t).map(x=>x.id);
+      /* coéquipiers absents : écart du joueur lui-même sur ses matchs sans eux */
+      if(mates.length){ const tr=bTeamPrior(t,g.d).filter(r=>all.some(x=>x[0]===r[0])); let sp=bSplit(tr,t,mates); if(sp.A.length<1&&mates.length>1) sp=bSplit(tr,t,[mates[0]]);
+        if(sp.A.length&&sp.P.length>=3){ const byD=new Map(all.map(x=>[x[0],x])), mm=(L,i)=>L.reduce((a,r)=>a+byD.get(r[0])[i],0)/L.length, w=bShr(sp.A.length); for(let i=0;i<4;i++) e[i]+=w*(mm(sp.A,5+i)-mm(sp.P,5+i)); } }
+      /* adversaires absents : ce que l'adversaire concède en plus ou en moins sans eux, réparti selon la part du joueur dans son équipe */
+      if(them.length){ const {SUM}=bilanData(), K=["pts","reb","ast","tpm"], T=bPrior(t,g.d);
+        const tm=T?[T.pf,T.rf,T.af,T.tf]:null; if(tm) for(let i=0;i<4;i++){ const k=K[i], dlt=bTeamEff(opp,g.d,them,r=>k==="pts"?r[3]:((SUM[r[0]+"|"+opp]||{})[k]||0)); if(tm[i]>0) e[i]+=dlt*(m(all,5+i)/tm[i]); } } }
+    return {p,r,n:pr.length,min:m(all,4),e:e.map(v=>Math.max(0,v))};}).filter(Boolean).sort((a,b)=>b.min-a.min).slice(0,6);}
+function bTeamOf(g,opp){ return opp===g.h?g.a:g.h; }
 function bPlayers(g,t,opp){ const L=bPlayerRows(g,opp,S.bBase||"s");
   if(!L.length) return "";
   const c=(real,est)=>{const d=real-est, cl=Math.abs(d)<Math.max(1,est*0.15)?"":d>0?"up":"dn"; return `<td class="num ${cl}"><b>${real}</b><span class="muted"> / ${f1(est)}</span></td>`;};
@@ -447,8 +483,10 @@ function viewBilan(){
   const all=G.map(g=>({g,e:bEstimate(g)})).filter(x=>x.e), ok=x=>(x.e.ph>x.e.pa)===(x.g.ph>x.g.pa);
   const sm=L=>L.length?{n:L.length,w:L.filter(ok).length,mae:L.reduce((a,x)=>a+Math.abs((x.e.ph+x.e.pa)-(x.g.ph+x.g.pa)),0)/L.length,mp:L.reduce((a,x)=>a+Math.abs(x.e.ph-x.g.ph)+Math.abs(x.e.pa-x.g.pa),0)/(2*L.length)}:null;
   const day=all.filter(x=>x.g.d===d), S1=sm(day), S2=sm(all);
+  const wasAbs=S.bAbs; S.bAbs=false; const all0=G.map(g=>({g,e:bEstimate(g)})).filter(x=>x.e), S0=sm(all0.filter(x=>x.g.d===d)), S0s=sm(all0); S.bAbs=wasAbs;
   h+=`<div class="ctl"><label>Journée<select id="bday">${days.slice(0,40).map(x=>`<option value="${x}" ${x===d?"selected":""}>${esc(dLab(x))}</option>`).join("")}</select></label></div>`;
   const box=(lab,S)=>S?`<div class="card"><b>${lab}</b> <span class="muted small">(${S.n} match${S.n>1?"s":""})</span><div class="small num" style="margin-top:4px">Vainqueur annoncé juste : <b>${S.w}/${S.n}</b> (${fp(S.w/S.n)}) · Écart moyen sur le total du match : <b>${f1(S.mae)} pts</b> · sur les points d'une équipe : <b>${f1(S.mp)} pts</b></div></div>`:"";
+  h+=`<div class="card"><label class="chk" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="babs" ${S.bAbs!==false?"checked":""}> <b>Tenir compte des absences du match</b></label><div class="small muted" style="margin-top:4px">Coéquipiers et adversaires qui jouent d'habitude (15 min et plus) mais n'ont pas joué ce soir-là. L'effet vient des matchs précédents où ils manquaient déjà, pondéré selon leur nombre.</div>${S.bAbs!==false&&S0&&S1?`<div class="small num" style="margin-top:4px">Avec / sans les absences — cette journée : vainqueur juste <b>${S1.w}</b> / ${S0.w}, écart sur les points d'une équipe <b>${f1(S1.mp)}</b> / ${f1(S0.mp)} · saison : vainqueur juste <b>${S2.w}</b> / ${S0s.w}, écart <b>${f1(S2.mp)}</b> / ${f1(S0s.mp)}.</div>`:""}</div>`;
   h+=`<div class="two">${box("Cette journée",S1)}${box("Depuis le début de la saison",S2)}</div>`;
   const bb=S.bBase||"s", err={};
   for(const k of ["s","10","5"]){ let n=0; const e=[0,0,0,0]; for(const g of G.filter(x=>x.d===d)) for(const opp of [g.h,g.a]) for(const x of bPlayerRows(g,opp,k)){ n++; for(let i=0;i<4;i++) e[i]+=Math.abs(x.r[5+i]-x.e[i]); } err[k]=n?e.map(v=>v/n):null; }
@@ -461,12 +499,14 @@ function viewBilan(){
     const row=(lab,ea,ra,eh,rh)=>{const cc=(r,e)=>{const d=r-e; return `<td class="num ${Math.abs(d)<Math.max(1,e*0.05)?"":d>0?"up":"dn"}"><b>${r}</b><span class="muted"> / ${f1(e)}</span></td>`;}; return `<tr><td>${lab}</td>${cc(ra,ea)}${cc(rh,eh)}</tr>`;};
     const z=k=>{const {SUM}=bilanData(); return [(SUM[g.d+"|"+g.h]||{})[k]||0,(SUM[g.d+"|"+g.a]||{})[k]||0];}; const [rA,rH]=z("reb"),[aA,aH]=z("ast"),[tA,tH]=z("tpm");
     const fav=e.ph>=e.pa?H:A, win=g.ph>g.pa?H:A, good=fav===win;
+    const nm=id=>esc(PID[id].n.replace(/\s+(Jr\.?|Sr\.?|II|III|IV)$/,"").split(" ").slice(-1)[0]);
+    if(e.absA||e.absH) h+=`<div class="small muted">Absents : ${esc(A)} ${e.absA.length?e.absA.map(nm).join(", "):"aucun"} · ${esc(H)} ${e.absH.length?e.absH.map(nm).join(", "):"aucun"}</div>`;
     h+=`<table class="btab"><thead><tr><td><span class="muted small">réel / estimé</span></td><td>${esc(A)}</td><td>${esc(H)}</td></tr></thead><tbody>
       ${row("Points",e.pa,g.pa,e.ph,g.ph)}${row("Rebonds",e.ra,rA,e.rh,rH)}${row("Passes",e.aa,aA,e.ah,aH)}${row("Paniers à 3 pts",e.ta,tA,e.th,tH)}</tbody></table>
       <div class="small num" style="margin-top:4px">Total : <b>${g.ph+g.pa}</b> <span class="muted">/ ${f1(e.ph+e.pa)} estimé (${(g.ph+g.pa)-(e.ph+e.pa)>=0?"+":""}${f1((g.ph+g.pa)-(e.ph+e.pa))})</span> · Favori : <b>${esc(fav)}</b> de ${f1(Math.abs(e.ph-e.pa))} pts → ${good?'<b class="up">gagné</b>':'<b class="dn">perdu</b>'} (${esc(win)} de ${Math.abs(g.ph-g.pa)})</div>
       <details style="margin-top:6px" ${V.bopen?"open":""}><summary class="small"><b>Joueurs</b> : réel / moyenne ${esc(BBASE[S.bBase||"s"])} avant le match</summary>${bPlayers(g,g.a,g.h)}${bPlayers(g,g.h,g.a)}</details></div>`;
   }
-  return h+`<p class="muted small">Estimations recalculées comme avant le match : uniquement avec les matchs joués avant ce jour-là (même méthode que la Soirée : attaque de l'équipe + défense adverse − moyenne de la ligue). Pour les joueurs, l'estimation est sa moyenne avant le match, sur la saison ou sur ses 10 ou 5 derniers matchs selon ton choix. En vert : au-dessus de l'estimation, en rouge : en dessous.</p>`;
+  return h+`<p class="muted small">Estimations recalculées comme avant le match : uniquement avec les matchs joués avant ce jour-là (même méthode que la Soirée : attaque de l'équipe + défense adverse − moyenne de la ligue). Pour les joueurs, l'estimation est sa moyenne avant le match, sur la saison ou sur ses 10 ou 5 derniers matchs selon ton choix ; avec les absences, elle est corrigée par son propre écart sur ses matchs sans les coéquipiers absents, et par ce que l'adversaire concède sans ses absents (au prorata de la part du joueur dans les stats de son équipe). En vert : au-dessus de l'estimation, en rouge : en dessous.</p>`;
 }
 function viewSoiree(){
   let h=`<h2>Matchs à venir</h2>`;
@@ -901,6 +941,7 @@ $("#view").addEventListener("change",e=>{
   else if(id==="mpg"){S.mpg=Math.min(48,nN(e.target.value,20));saveS();rerender();}
   else if(id==="scope"){V.topScope=e.target.value;rerender();}
   else if(id==="kind"){V.topK=+e.target.value;rerender();}
+  else if(id==="babs"){S.bAbs=e.target.checked; for(const k in _bAb) delete _bAb[k]; saveS(); rerender();}
   else if(id==="bday"){V.bday=+e.target.value;rerender();}
   else if(id==="am_g"){V.amg=e.target.value;V.amo=true;rerender();}
   else if(id==="nmatch"){S.nMatch=+e.target.value||0;saveS();rerender();}
