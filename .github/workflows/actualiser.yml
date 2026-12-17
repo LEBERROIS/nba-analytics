@@ -2,7 +2,7 @@ name: Actualiser et publier l'application NBA
 
 on:
   schedule:
-    - cron: "7 11-23 * * *"   # toutes les heures de 12h a 00h (heure de Paris en hiver)
+    - cron: "7 */2 * * *"   # toutes les 2 heures, jour et nuit (1h07, 3h07... 23h07 heure de Paris en hiver)
   workflow_dispatch:
 
 permissions:
