@@ -109,6 +109,10 @@ if _fa.exists() or _fe.exists():
             E_["abbr"]=E_.equipe.map(_n2a)
             _dt=pd.to_datetime(E_.maj,errors="coerce"); _rec=_dt>=pd.Timestamp.now().normalize()-pd.Timedelta(days=3)
             E_["statut"]=np.where(E_.statut_espn=="Out","Out",np.where((E_.statut_espn=="Day-To-Day")&_rec,"Questionable",""))   # Day-To-Day ESPN = « Incertain », gardé seulement si mis à jour depuis 3 jours
+            # ESPN marque parfois « Out » un joueur que sa propre note dit seulement incertain : on suit la note
+            _txt=E_.raison.astype(str).str.lower(); _sur=_txt.str.contains(r"ruled out|will not|will miss|won't play|out for|out indefinitely|is out",regex=True)
+            E_.loc[(E_.statut=="Out")&~_sur&_txt.str.contains(r"\bdoubtful\b",regex=True),"statut"]="Doubtful"
+            E_.loc[(E_.statut=="Out")&~_sur&_txt.str.contains(r"\bquestionable\b|game-time decision",regex=True),"statut"]="Questionable"
             E_=E_[(E_.statut!="")&E_.abbr.notna()]
             _new=[]
             for g in _f.itertuples():
