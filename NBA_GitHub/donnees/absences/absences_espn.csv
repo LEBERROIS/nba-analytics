@@ -1,5 +1,5 @@
 ﻿equipe,joueur,statut_espn,retour,raison,maj,source
-Atlanta Hawks,Jock Landale,Day-To-Day,2027-01-02,Knee Inflammation Left : Landale (knee) has been ruled out for Thursday's game against the Bucks.,2026-12-31,ESPN
+Atlanta Hawks,Jock Landale,Out,2027-01-04,Knee Inflammation Left : Landale (knee) is listed as out ahead of Saturday's game against Dallas.,2027-01-01,ESPN
 Atlanta Hawks,Mouhamed Gueye,Out,2027-01-11,"Foot Fracture Left : Gueye (foot) will be re-evaluated in approximately two weeks, Brad Rowland of the Locked On Podcast Network reports.",2026-12-28,ESPN
 Atlanta Hawks,Aaron Wiggins,Out,2027-01-07,"Achilles Tendinitis Left : Wiggins (left Achilles tendinitis) is progressing in his rehabilitation and will be re-evaluated in approximately seven to 10 days, per Brad Rowland of the Locked On Podcast Network.",2026-12-28,ESPN
 Atlanta Hawks,Jalen Johnson,Out,2027-01-07,"Ankle Sprain Left : Johnson (ankle) has progressed to on-court activities and he'll be re-evaluated in 7-10 days, Brad Rowland of the Locked On Podcast Network reports.",2026-12-28,ESPN
@@ -12,10 +12,12 @@ Brooklyn Nets,Nolan Traore,Out,2027-01-27,"Hamstring Strain Right : Traore will 
 Charlotte Hornets,Grant Williams,Day-To-Day,2027-01-02,Personal : Williams (personal) has been ruled out for Thursday's game against the Spurs.,2026-12-31,ESPN
 Charlotte Hornets,Kon Knueppel,Out,2027-01-07,"Hamstring Strain Left : Knueppel (hamstring) is now practicing with the Hornets after progressing from individual activities, per Nick Carboni of WCNC Charlotte.",2026-12-29,ESPN
 Charlotte Hornets,Coby White,Out,2027-01-07,"Groin Strain Left : White (groin strain) will be re-evaluated in two weeks, per Nick Carboni of WCNC Charlotte.",2026-12-29,ESPN
+Chicago Bulls,Josh Giddey,Day-To-Day,2027-01-02,Back : Giddey (right low back spasms) is questionable for Saturday's game against the Lakers.,2027-01-01,ESPN
 Chicago Bulls,Tobe Awaka,Day-To-Day,2027-01-01,Shoulder Sprain Right : Awaka did not see the floor in Saturday's 115-106 loss to the Pistons.,2026-12-31,ESPN
 Chicago Bulls,Jalen Smith,Out,2027-01-04,"Calf Strain Left : Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago Sports Network reports.",2026-12-27,ESPN
+Cleveland Cavaliers,Jaylon Tyson,Out,2027-01-02,Ankle Right : Tyson (right ankle injury management) is questionable for Saturday's game against the Hornets.,2027-01-01,ESPN
+Cleveland Cavaliers,Jarrett Allen,Day-To-Day,2027-01-02,Knee : Allen (right knee injury management) is questionable for Saturday's game against the Hornets.,2027-01-01,ESPN
 Cleveland Cavaliers,Ernest Udeh Jr.,Day-To-Day,2027-01-02,Personal,2027-01-01,ESPN
-Cleveland Cavaliers,Jaylon Tyson,Out,2027-01-07,Ankle Right : Tyson (ankle) will remain on the inactive list for Thursday's game against the Clippers.,2026-12-30,ESPN
 Cleveland Cavaliers,Nae'Qwan Tomlin,Out,2027-01-06,Back : Tomlin (back) has been ruled out for Tuesday's game against the Spurs.,2026-12-14,ESPN
 Dallas Mavericks,Tobi Lawal,Out,2027-01-02,Ankle Pinched Nerve Right : Lawal (ankle) has been ruled out for Friday's game against the Rockets.,2026-12-31,ESPN
 Dallas Mavericks,Cooper Flagg,Day-To-Day,2027-01-01,Arm Strain Right : Flagg (arm) is listed as doubtful for Friday's game against the Rockets.,2026-12-31,ESPN
@@ -50,9 +52,9 @@ LA Clippers,Bradley Beal,Out,2027-01-05,"Knee Inflammation Right : Beal (knee) w
 LA Clippers,Jordan Miller,Out,2027-03-02,"Shoulder Surgery Left : Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic.",2026-08-26,ESPN
 Los Angeles Lakers,Walker Kessler,Out,2027-01-02,"Illness : Kessler (illness) is listed as out for Thursday's game versus New Orleans, Khobi Price of The California Post reports.",2026-12-31,ESPN
 Los Angeles Lakers,Chris Manon,Day-To-Day,2027-01-03,"Knee Left : Manon recorded 12 points (2-3 FG, 8-10 FT), five rebounds, one assist, one steal and one block in 12 minutes during Monday's 127-103 preseason win over Sacramento.",2026-12-31,ESPN
+Memphis Grizzlies,Karim Lopez,Out,2027-07-01,"Hamstring Strain Right : Lopez underwent successful surgery to repair a high-grade musculotendinous right hamstring injury and will miss the rest of the regular season, Michael Scotto of HoopsHype.com reports.",2027-01-01,ESPN
 Memphis Grizzlies,Kris Murray,Day-To-Day,2027-01-03,Back Soreness : Murray (back) has been ruled out for Tuesday's game against the Spurs.,2026-12-30,ESPN
 Memphis Grizzlies,Quinten Post,Out,2027-01-05,Ankle Sprain Left : Post (ankle) has been ruled out for Tuesday's game against the Spurs.,2026-12-28,ESPN
-Memphis Grizzlies,Karim Lopez,Out,2027-01-05,Hamstring Strain Right : Lopez (hamstring) has been ruled out for Monday's game at New Orleans.,2026-12-21,ESPN
 Memphis Grizzlies,Lawson Lovering,Day-To-Day,2027-01-02,Toe Sprain Right : Lovering will come off the bench in Tuesday's tilt with the 76ers.,2026-12-15,ESPN
 Memphis Grizzlies,Ty Jerome,Out,2027-01-05,"Hamstring Strain Right : Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports.",2026-12-10,ESPN
 Memphis Grizzlies,GG Jackson,Out,2027-01-18,Foot Surgery Left : Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re-evaluated in approximately three months.,2026-11-17,ESPN
@@ -62,11 +64,11 @@ Milwaukee Bucks,Ryan Rollins,Day-To-Day,2027-01-01,Back : Rollins (lumbar spine 
 Milwaukee Bucks,Kyle Kuzma,Out,2027-01-03,Abdomen Soreness Not Specified : Kuzma (right external oblique muscle strain) is out for Friday's game against the 76ers.,2027-01-01,ESPN
 Milwaukee Bucks,Jaime Jaquez Jr.,Out,2027-01-05,Ankle Inflammation Left : Jaquez (ankle) has been ruled out for Tuesday's game against the Thunder.,2026-12-28,ESPN
 Milwaukee Bucks,Myles Turner,Out,2027-01-12,"Knee Sprain Right : The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma City. An MRI confirmed the injury, and Turner will undergo treatment before being re-evaluated in six weeks.",2026-11-30,ESPN
+Minnesota Timberwolves,Terrence Shannon Jr.,Out,2027-01-02,Wrist Bruise Left : Shannon (wrist) is listed as questionable for Saturday's game versus the Pacers.,2027-01-01,ESPN
+Minnesota Timberwolves,Bones Hyland,Out,2027-01-05,Ankle Sprain Right : Hyland (ankle) is out for Saturday's game against the Pacers.,2027-01-01,ESPN
 Minnesota Timberwolves,Jaylen Clark,Out,2027-01-05,Hamstring Strain Right : Clark (hamstring) is out for Thursday's game against Denver.,2026-12-30,ESPN
-Minnesota Timberwolves,Bones Hyland,Out,2027-01-02,Ankle Sprain Right : Hyland (ankle) has been ruled out for Thursday's game against the Nuggets.,2026-12-30,ESPN
 Minnesota Timberwolves,Jonathan Kuminga,Out,2027-01-27,"Shoulder Sprain Right : Kuminga (right shoulder AC joint sprain) is expected to miss three to four weeks, per Shams Charania of ESPN.",2026-12-28,ESPN
 Minnesota Timberwolves,Joan Beringer,Out,2027-01-05,Knee Sprain Left : Beringer (knee) has been ruled out for Monday's game at Denver.,2026-12-28,ESPN
-Minnesota Timberwolves,Terrence Shannon Jr.,Out,2027-01-05,"Wrist Bruise Left : Shannon (wrist) remains out for Monday's game against Minnesota, per Vinny Benedetto of The Denver Gazette.",2026-12-28,ESPN
 Minnesota Timberwolves,Anthony Edwards,Out,2027-01-18,"Knee Surgery Right : Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports.",2026-12-24,ESPN
 New Orleans Pelicans,Zion Williamson,Day-To-Day,2027-01-02,Back : Williamson (lower back pain) is out for Thursday's game against the Lakers.,2027-01-01,ESPN
 New Orleans Pelicans,Michael Porter Jr.,Day-To-Day,2027-01-02,Illness : Porter (illness) has been ruled out for Thursday's game against the Lakers.,2027-01-01,ESPN
@@ -120,11 +122,10 @@ Utah Jazz,Jusuf Nurkic,Out,2027-01-02,Foot Right : Nurkic (foot) has been ruled 
 Utah Jazz,Chucky Hepburn,Day-To-Day,2027-01-02,"Undisclosed : The Raptors waived Hepburn (hamstring) on Monday, per Ryan Wolstat of the Toronto Sun.",2026-12-31,ESPN
 Utah Jazz,Harrison Ingram,Day-To-Day,2027-01-02,"Undisclosed : Ingram was converted to a two-way contract by the Jazz on Saturday, Keith Smith of Spotrac.com reports.",2026-12-31,ESPN
 Utah Jazz,Darryn Peterson,Out,2027-01-04,Groin Strain Right : Peterson (adductor) will be re-evaluated in one week.,2026-12-26,ESPN
+Washington Wizards,Will Riley,Out,2027-01-03,Head : Riley (head) is listed as out for Friday's game against the Spurs.,2027-01-01,ESPN
 Washington Wizards,Draymond Green,Out,2027-01-05,"Not Injury Related : The Wizards will allow Green to remain away from the team while both sides navigate a potential trade, Shams Charania of ESPN reports.",2026-12-31,ESPN
 Washington Wizards,Tristan Vukcevic,Out,2027-01-05,"Hip Pinched Nerve Left : Vukcevic (hip) was waived by the Wizards on Thursday, per Josh Robbins of The Athletic.",2026-12-31,ESPN
 Washington Wizards,Kristaps Porzingis,Out,2027-01-15,"Illness : Porzingis and the Wizards are working on and expected to finalize a contract buyout in the coming days, per Shams Charania of ESPN.",2026-12-31,ESPN
-Washington Wizards,Will Riley,Day-To-Day,2027-01-01,Head : Riley (head) is listed as questionable for Friday's game against the Spurs.,2026-12-31,ESPN
-Washington Wizards,Alex Sarr,Day-To-Day,2027-01-01,Thumb Sprain Right : Sarr (thumb) is listed as questionable for Friday's game against the Spurs.,2026-12-31,ESPN
 Washington Wizards,Kyshawn George,Out,2027-01-03,Groin Soreness Right : George (right groin strain) is out for Friday's game against the Spurs.,2026-12-31,ESPN
 Washington Wizards,Moses Moody,Out,2027-01-15,"Knee Surgery Left : Moody was traded by the Warriors to Washington as part of the deal for Anthony Davis, per Brett Siegel of ClutchPoints.com.",2026-12-29,ESPN
 Washington Wizards,Justin Champagnie,Out,2027-02-25,"Foot Not Specified Right : Champagnie (foot) is expected to miss several months, per Josh Robbins of The Athletic.",2026-10-28,ESPN
